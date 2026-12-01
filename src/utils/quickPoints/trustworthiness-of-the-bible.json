@@ -4,26 +4,18 @@
   "basePath": "/discover/trustworthiness-of-the-bible",
   "status": "complete",
   "progress": {
-    "approved": 79,
-    "total": 79,
+    "approved": 53,
+    "total": 53,
     "orderedByImpact": true,
     "polished": true,
-    "polishedCount": 79,
+    "polishedCount": 53,
     "refsAdded": true,
-    "refsCount": 68
+    "refsCount": 53
   },
   "groups": [
     {
       "category": "Early manuscripts",
       "points": [
-        {
-          "id": "p66-bodmer-papyrus-ii",
-          "statement": "A 150-page papyrus of John, dated before the Council of Nicaea, reads 'the Word was God'",
-          "target": "/discover/trustworthiness-of-the-bible#p66-bodmer-papyrus-ii",
-          "role": "lead",
-          "impactScore": 9,
-          "ref": "P66, c. AD 175–250"
-        },
         {
           "id": "great-isaiah-scroll-1qisaa",
           "statement": "The Great Isaiah Scroll, copied before Jesus, preserves all 66 chapters, including Isaiah 53",
@@ -33,32 +25,40 @@
           "ref": "1QIsaᵃ, c. 125 BC"
         },
         {
-          "id": "stage1-classical-comparison",
-          "statement": "Over 5,800 Greek New Testament manuscripts survive, far outnumbering copies of major ancient histories",
-          "target": "/discover/trustworthiness-of-the-bible#stage1-classical-comparison",
+          "id": "p66-bodmer-papyrus-ii",
+          "statement": "A 150-page copy of John’s Gospel, usually dated AD 175–250, reads “the Word was God”",
+          "target": "/discover/trustworthiness-of-the-bible#p66-bodmer-papyrus-ii",
           "role": "lead",
-          "impactScore": 8,
-          "ref": null
+          "impactScore": 9,
+          "ref": "P66, c. AD 175–250, wider 2nd–4th c.; John 1:1"
         },
         {
           "id": "p46-chester-beatty-ii",
-          "statement": "A manuscript of Paul's letters from around AD 200 says Christ existed in the form of God",
+          "statement": "A manuscript of Paul’s letters from around AD 200 says Christ “existed in the form of God”",
           "target": "/discover/trustworthiness-of-the-bible#p46-chester-beatty-ii",
           "role": "lead",
           "impactScore": 8,
           "ref": "P46, Philippians 2:6"
         },
         {
+          "id": "stage1-classical-comparison",
+          "statement": "Over 5,800 Greek New Testament manuscripts, mostly medieval, far outnumber copies of ancient histories",
+          "target": "/discover/trustworthiness-of-the-bible#stage1-classical-comparison",
+          "role": "lead",
+          "impactScore": 8,
+          "ref": "c. 140 papyri; NT gap after writing: 100–250 yrs; Herodotus, Tacitus, Caesar: 700–1,400 yrs"
+        },
+        {
           "id": "codex-sinaiticus-01",
-          "statement": "Codex Sinaiticus, a fourth-century manuscript, preserves the oldest surviving complete copy of the 27-book New Testament",
+          "statement": "Fourth-century Codex Sinaiticus holds the oldest known complete New Testament and two extra writings",
           "target": "/discover/trustworthiness-of-the-bible#codex-sinaiticus-01",
           "role": "lead",
           "impactScore": 8,
-          "ref": "Codex Sinaiticus, c. AD 330-360"
+          "ref": "Codex Sinaiticus, c. AD 330–360; 27 NT books + Epistle of Barnabas, Shepherd of Hermas"
         },
         {
           "id": "codex-vaticanus-b",
-          "statement": "Codex Vaticanus, a fourth-century manuscript, preserves the Greek Old Testament and most of the New Testament",
+          "statement": "Codex Vaticanus, a fourth-century manuscript, preserves most of the Greek Old and New Testaments",
           "target": "/discover/trustworthiness-of-the-bible#codex-vaticanus-b",
           "role": "lead",
           "impactScore": 8,
@@ -66,83 +66,43 @@
         },
         {
           "id": "p72-bodmer-vii-ix",
-          "statement": "2 Peter's earliest surviving manuscript, from around AD 250–325, calls Jesus 'our God and Savior'",
+          "statement": "The earliest copy of 2 Peter, from the third or fourth century, reads “our God and Savior Jesus Christ”",
           "target": "/discover/trustworthiness-of-the-bible#p72-bodmer-vii-ix",
           "role": "support",
           "impactScore": 7,
-          "ref": "P72, 2 Peter 1:1"
-        },
-        {
-          "id": "p75-bodmer-papyrus-xiv-xv",
-          "statement": "Luke and John papyrus dated AD 175–225 closely matches a 300s copy, challenging 300s rewrite claims",
-          "target": "/discover/trustworthiness-of-the-bible#p75-bodmer-papyrus-xiv-xv",
-          "role": "support",
-          "impactScore": 7,
-          "ref": "P75, c. AD 175–225"
+          "ref": "P72, 3rd–4th c. AD; 2 Peter 1:1"
         },
         {
           "id": "p52-rylands-papyrus",
-          "statement": "Lines from John's Gospel survive on a Greek papyrus from the second or early third century",
+          "statement": "A papyrus fragment from the second or early third century preserves lines of Jesus’s trial in John",
           "target": "/discover/trustworthiness-of-the-bible#p52-rylands-papyrus",
           "role": "support",
           "impactScore": 7,
-          "ref": "P52, Rylands Gr. P. 457"
+          "ref": "P52, Rylands Gr. P. 457; John 18:31–33, 37–38"
         },
         {
           "id": "ketef-hinnom-silver-scrolls",
-          "statement": "Two silver amulets preserve Hebrew Bible wording from about four centuries before the Dead Sea Scrolls",
+          "statement": "Two silver amulets from around 600 BC carry a shorter Hebrew blessing paralleling Numbers 6",
           "target": "/discover/trustworthiness-of-the-bible#ketef-hinnom-silver-scrolls",
           "role": "support",
           "impactScore": 7,
-          "ref": "Ketef Hinnom Silver Scrolls, c. 600-586 BC"
+          "ref": "Ketef Hinnom Scrolls, c. 600–586 BC; Numbers 6:24–26"
         },
         {
-          "id": "11q5-great-psalms-scroll",
-          "statement": "Forty-one biblical Psalms survive on a first-century leather scroll with largely stable wording",
-          "target": "/discover/trustworthiness-of-the-bible#11q5-great-psalms-scroll",
+          "id": "p75-bodmer-papyrus-xiv-xv",
+          "statement": "A Luke and John papyrus, usually dated around AD 200, closely matches fourth-century Codex Vaticanus",
+          "target": "/discover/trustworthiness-of-the-bible#p75-bodmer-papyrus-xiv-xv",
           "role": "support",
           "impactScore": 7,
-          "ref": "11Q5, c. AD 30–50"
+          "ref": "P75, c. AD 175–225, wider 3rd–4th c.; Vat. Hanna Pap. 1"
         },
         {
           "id": "codex-alexandrinus-02",
-          "statement": "Codex Alexandrinus, a fifth-century manuscript, preserves nearly the whole Greek Old and New Testaments",
+          "statement": "Fifth-century Codex Alexandrinus holds nearly all of both Greek Testaments, plus two extra writings",
           "target": "/discover/trustworthiness-of-the-bible#codex-alexandrinus-02",
           "role": "support",
           "impactScore": 6,
-          "ref": "Codex Alexandrinus, c. AD 400-440"
-        },
-        {
-          "id": "p47-chester-beatty-iii",
-          "statement": "Chapters of Revelation, including 666, survive on a papyrus from around AD 250–300",
-          "target": "/discover/trustworthiness-of-the-bible#p47-chester-beatty-iii",
-          "role": "support",
-          "impactScore": 6,
-          "ref": "P47, c. AD 250–300"
-        },
-        {
-          "id": "codex-ephraemi-rescriptus-04",
-          "statement": "Overwritten fifth-century manuscript: close inspection separates 1 Timothy 3:16's original \"He who\" from a corrector's \"God\"",
-          "target": "/discover/trustworthiness-of-the-bible#codex-ephraemi-rescriptus-04",
-          "role": "support",
-          "impactScore": 4,
-          "ref": "Codex Ephraemi Rescriptus, c. AD 425-450"
-        },
-        {
-          "id": "p115-papyrus-115-revelation",
-          "statement": "A third-century Revelation papyrus reads 616 instead of 666, a variant Bishop Irenaeus rejected around AD 180",
-          "target": "/discover/trustworthiness-of-the-bible#p115-papyrus-115-revelation",
-          "role": "support",
-          "impactScore": 4,
-          "ref": "P115, c. AD 225–275"
-        },
-        {
-          "id": "codex-bezae-05",
-          "statement": "Codex Bezae, a fifth-century manuscript, expands Acts about 8–10% with paraphrase yet preserves the core story",
-          "target": "/discover/trustworthiness-of-the-bible#codex-bezae-05",
-          "role": "caveat",
-          "impactScore": 3,
-          "ref": "Codex Bezae (D / 05), c. AD 400-450"
+          "ref": "Codex Alexandrinus, c. AD 400–440; incl. 1–2 Clement"
         }
       ]
     },
@@ -151,75 +111,51 @@
       "points": [
         {
           "id": "pliny-the-younger-christians",
-          "statement": "Roman governor Pliny, around AD 112, reported Christians singing hymns to Christ 'as to a god'",
+          "statement": "Roman governor Pliny, around AD 112, reported Christians singing hymns to Christ “as to a god”",
           "target": "/discover/trustworthiness-of-the-bible#pliny-the-younger-christians",
           "role": "lead",
           "impactScore": 9,
-          "ref": "Pliny, Ep. 10.96"
+          "ref": "Pliny, Letters 10.96"
         },
         {
           "id": "tacitus-annals-christus",
-          "statement": "Tacitus, a Roman senator, wrote that Christ was executed under Pontius Pilate in Judea",
+          "statement": "Roman senator Tacitus wrote around AD 116 that Christ was executed under Pontius Pilate in Judea",
           "target": "/discover/trustworthiness-of-the-bible#tacitus-annals-christus",
           "role": "lead",
           "impactScore": 8,
           "ref": "Tacitus, Annals 15.44"
         },
         {
-          "id": "celsus-contra-celsum-resurrection",
-          "statement": "Celsus, a 2nd-century pagan critic, treated the Gospels as accounts written by Jesus's disciples",
-          "target": "/discover/trustworthiness-of-the-bible#celsus-contra-celsum-resurrection",
-          "role": "support",
-          "impactScore": 7,
-          "ref": null
+          "id": "josephus-testimonium-flavianum",
+          "statement": "First-century Jewish historian Josephus calls James “the brother of Jesus, who was called Christ”",
+          "target": "/discover/trustworthiness-of-the-bible#josephus-testimonium-flavianum",
+          "role": "lead",
+          "impactScore": 8,
+          "ref": "Josephus, Antiquities 20.9.1, AD 93–94"
         },
         {
           "id": "lucian-of-samosata-peregrinus",
-          "statement": "Lucian, a Greek satirist, mocked Christians for worshipping the man crucified in Palestine",
+          "statement": "Greek satirist Lucian mocked Christians around AD 165 for worshiping the man crucified in Palestine",
           "target": "/discover/trustworthiness-of-the-bible#lucian-of-samosata-peregrinus",
           "role": "support",
           "impactScore": 7,
-          "ref": "Lucian, Peregrinus 11-13"
+          "ref": "Lucian, Peregrinus 11–13"
         },
         {
-          "id": "josephus-testimonium-flavianum",
-          "statement": "Josephus, a first-century Jewish historian, identifies James as the brother of Jesus, who was called Christ",
-          "target": "/discover/trustworthiness-of-the-bible#josephus-testimonium-flavianum",
+          "id": "celsus-contra-celsum-resurrection",
+          "statement": "Pagan critic Celsus, quoted by Christian writer Origen, called Jesus’s reported miracles sorcery",
+          "target": "/discover/trustworthiness-of-the-bible#celsus-contra-celsum-resurrection",
           "role": "support",
-          "impactScore": 6,
-          "ref": "Josephus, Ant. 20.9.1"
-        },
-        {
-          "id": "mara-bar-serapion-letter",
-          "statement": "Mara bar Serapion, a non-Christian prisoner, wrote about the execution of the Jews' wise king",
-          "target": "/discover/trustworthiness-of-the-bible#mara-bar-serapion-letter",
-          "role": "support",
-          "impactScore": 6,
-          "ref": "Mara bar Serapion, Syriac Letter to His Son"
-        },
-        {
-          "id": "babylonian-talmud-sanhedrin-43a",
-          "statement": "The Talmud, a later rabbinic text, says Jesus practiced sorcery and was hanged on Passover eve",
-          "target": "/discover/trustworthiness-of-the-bible#babylonian-talmud-sanhedrin-43a",
-          "role": "caveat",
-          "impactScore": 5,
-          "ref": "Babylonian Talmud, Sanhedrin 43a"
-        },
-        {
-          "id": "thallus-histories",
-          "statement": "Thallus, a Greek chronicler, reportedly called the darkness at Jesus's crucifixion a solar eclipse",
-          "target": "/discover/trustworthiness-of-the-bible#thallus-histories",
-          "role": "caveat",
-          "impactScore": 4,
-          "ref": "Julius Africanus, Chronographiae F93"
+          "impactScore": 7,
+          "ref": "Origen, Contra Celsum 1.28, 38; Celsus c. AD 177"
         },
         {
           "id": "suetonius-claudius-chrestus",
-          "statement": "Roman biographer Suetonius says Claudius expelled Rome's Jews over 'Chrestus,' which most historians take as Christ",
+          "statement": "Roman writer Suetonius says Claudius expelled Rome’s Jews over “Chrestus,” read by most historians as Christ",
           "target": "/discover/trustworthiness-of-the-bible#suetonius-claudius-chrestus",
-          "role": "caveat",
-          "impactScore": 3,
-          "ref": "Suetonius, Claudius 25.4"
+          "role": "support",
+          "impactScore": 6,
+          "ref": "Suetonius, Claudius 25.4, c. AD 120; Acts 18:2"
         }
       ]
     },
@@ -227,8 +163,16 @@
       "category": "Early church & canon",
       "points": [
         {
+          "id": "canon-1tim-2pet-scripture",
+          "statement": "Paul quotes a resurrection creed most scholars date within a few years of the crucifixion",
+          "target": "/discover/trustworthiness-of-the-bible#canon-1tim-2pet-scripture",
+          "role": "lead",
+          "impactScore": 9,
+          "ref": "1 Corinthians 15:3–7, c. AD 53–55; P46"
+        },
+        {
           "id": "canon-refuting-constantine-myth",
-          "statement": "The Council of Nicaea's twenty rules contain no decision on the books of the Bible",
+          "statement": "The Council of Nicaea’s twenty rules contain no decision on the books of the Bible",
           "target": "/discover/trustworthiness-of-the-bible#canon-refuting-constantine-myth",
           "role": "lead",
           "impactScore": 8,
@@ -236,141 +180,109 @@
         },
         {
           "id": "patristic-irenaeus-lyons",
-          "statement": "Irenaeus, a second-century bishop, named Matthew, Mark, Luke, and John as the four Gospel writers",
+          "statement": "Bishop Irenaeus named Matthew, Mark, Luke, and John as the four Gospel writers around AD 180",
           "target": "/discover/trustworthiness-of-the-bible#patristic-irenaeus-lyons",
           "role": "lead",
           "impactScore": 8,
           "ref": "Irenaeus, Against Heresies 3.1.1"
         },
         {
-          "id": "patristic-total-quotations",
-          "statement": "Seven early Christian writers cited the New Testament over 36,000 times before AD 325",
-          "target": "/discover/trustworthiness-of-the-bible#patristic-total-quotations",
-          "role": "support",
-          "impactScore": 8,
-          "ref": null
-        },
-        {
           "id": "patristic-justin-martyr",
-          "statement": "Justin Martyr wrote around AD 155 that the Gospels were read in Sunday worship",
+          "statement": "Around AD 155, Christian writer Justin Martyr wrote that Gospels were read in Sunday worship",
           "target": "/discover/trustworthiness-of-the-bible#patristic-justin-martyr",
           "role": "support",
           "impactScore": 7,
-          "ref": "Justin Martyr, First Apology 66-67"
-        },
-        {
-          "id": "canon-muratorian-fragment",
-          "statement": "A Christian book list, usually dated around AD 170–200, already accepts most New Testament books",
-          "target": "/discover/trustworthiness-of-the-bible#canon-muratorian-fragment",
-          "role": "support",
-          "impactScore": 7,
-          "ref": "Muratorian Fragment, c. AD 170-200"
-        },
-        {
-          "id": "patristic-tertullian-carthage",
-          "statement": "Tertullian, around AD 200, named churches like Corinth and Rome still reading the apostles' \"authentic writings\"",
-          "target": "/discover/trustworthiness-of-the-bible#patristic-tertullian-carthage",
-          "role": "support",
-          "impactScore": 7,
-          "ref": "Tertullian, De Praescriptione 36"
-        },
-        {
-          "id": "patristic-origen-alexandria",
-          "statement": "Origen of Alexandria cited nearly 18,000 New Testament passages decades before the Council of Nicaea",
-          "target": "/discover/trustworthiness-of-the-bible#patristic-origen-alexandria",
-          "role": "support",
-          "impactScore": 7,
-          "ref": null
+          "ref": "Justin Martyr, First Apology 66–67"
         },
         {
           "id": "patristic-clement-alexandria",
-          "statement": "Clement of Alexandria, writing around AD 200, cited New Testament writings 2,406 times.",
+          "statement": "Around AD 200, Christian teacher Clement set “the four Gospels” apart from the Gospel of the Egyptians",
           "target": "/discover/trustworthiness-of-the-bible#patristic-clement-alexandria",
           "role": "support",
-          "impactScore": 6,
-          "ref": null
+          "impactScore": 7,
+          "ref": "Clement of Alexandria, Stromata 3.13.93"
         },
         {
-          "id": "canon-1tim-2pet-scripture",
-          "statement": "1 Timothy and 2 Peter, despite disputed dates, call a Gospel saying and Paul's letters Scripture",
-          "target": "/discover/trustworthiness-of-the-bible#canon-1tim-2pet-scripture",
-          "role": "caveat",
-          "impactScore": 6,
-          "ref": "1 Timothy 5:18; 2 Peter 3:15–16"
+          "id": "patristic-origen-alexandria",
+          "statement": "Christian scholar Origen called the four Gospels “indisputable” around AD 244",
+          "target": "/discover/trustworthiness-of-the-bible#patristic-origen-alexandria",
+          "role": "support",
+          "impactScore": 7,
+          "ref": "Origen in Eusebius, Church History 6.25"
+        },
+        {
+          "id": "patristic-total-quotations",
+          "statement": "Textual scholars Metzger and Ehrman say early church writers cited nearly the entire New Testament",
+          "target": "/discover/trustworthiness-of-the-bible#patristic-total-quotations",
+          "role": "support",
+          "impactScore": 7,
+          "ref": "Metzger & Ehrman 2005, p. 126; Geisler & Nix 1986: 36,289 pre-AD 325"
         }
       ]
     },
     {
-      "category": "Copying errors & variants",
+      "category": "Manuscript variants",
       "points": [
         {
           "id": "variant-cat4-meaningful-and-viable",
-          "statement": "Under 1% of New Testament manuscript differences affect meaning and are early enough to consider",
+          "statement": "Evangelical scholar Daniel Wallace says under 1% of New Testament variants are meaningful and early",
           "target": "/discover/trustworthiness-of-the-bible#variant-cat4-meaningful-and-viable",
           "role": "lead",
           "impactScore": 8,
-          "ref": null
+          "ref": "Daniel B. Wallace, 2011; 300,000–400,000 variants"
         },
         {
           "id": "variant-cat1-spelling",
-          "statement": "Most New Testament manuscript variants are Greek spelling differences or obvious slips that leave translations unchanged",
+          "statement": "Daniel Wallace says most New Testament variants are spelling or slips that do not affect translation",
           "target": "/discover/trustworthiness-of-the-bible#variant-cat1-spelling",
           "role": "lead",
           "impactScore": 8,
-          "ref": null
+          "ref": "Daniel B. Wallace, 2011"
         },
         {
           "id": "variant-cat2-synonyms",
-          "statement": "Greek word-order swaps and writing \"the Jesus\" swell the second-largest variant group without changing the translation",
+          "statement": "Greek word-order swaps and writing “the Jesus” add variants without changing English translation",
           "target": "/discover/trustworthiness-of-the-bible#variant-cat2-synonyms",
           "role": "support",
           "impactScore": 7,
-          "ref": null
-        },
-        {
-          "id": "variant-cat3-meaningful-not-viable",
-          "statement": "1 Thess 2:9: every early copy reads “gospel of God,” versus one late “gospel of Christ.”",
-          "target": "/discover/trustworthiness-of-the-bible#variant-cat3-meaningful-not-viable",
-          "role": "support",
-          "impactScore": 5,
-          "ref": "1 Thessalonians 2:9"
+          "ref": "Daniel B. Wallace, 2011; John 3:16"
         },
         {
           "id": "bracketed-comma-johanneum",
-          "statement": "1 John 5:7's Trinity addition isn't in early Greek manuscripts, so major modern Bibles exclude it",
+          "statement": "Most modern Bibles omit 1 John 5:7’s Trinity line because no Greek copy before the 1300s has it",
           "target": "/discover/trustworthiness-of-the-bible#bracketed-comma-johanneum",
-          "role": "caveat",
+          "role": "support",
           "impactScore": 6,
-          "ref": "1 John 5:7-8"
+          "ref": "1 John 5:7–8"
         },
         {
           "id": "bracketed-longer-ending-mark",
-          "statement": "Mark's disputed longer ending is set off with brackets or explanatory notes in modern Bibles",
+          "statement": "Most modern Bibles bracket or note Mark’s last 12 verses, absent from the earliest complete copies",
           "target": "/discover/trustworthiness-of-the-bible#bracketed-longer-ending-mark",
-          "role": "caveat",
+          "role": "support",
           "impactScore": 6,
-          "ref": "Mark 16:9–20"
+          "ref": "Mark 16:9–20; Sinaiticus, Vaticanus"
         },
         {
           "id": "bracketed-pericope-adulterae",
-          "statement": "The woman caught in adultery story, which early Greek manuscripts omit, is bracketed in modern Bibles",
+          "statement": "Most modern Bibles bracket or note the woman caught in adultery, absent from early Greek copies",
           "target": "/discover/trustworthiness-of-the-bible#bracketed-pericope-adulterae",
-          "role": "caveat",
+          "role": "support",
           "impactScore": 6,
           "ref": "John 7:53–8:11"
         }
       ]
     },
     {
-      "category": "Gospel honesty & claims",
+      "category": "Socially costly Gospel details",
       "points": [
         {
           "id": "embarrass-women-first-witnesses",
-          "statement": "Mary Magdalene witnesses the empty tomb first in all four Gospels, though courts discounted women's testimony",
+          "statement": "All four Gospels name Mary Magdalene first at the empty tomb, though Jewish law limited women’s testimony",
           "target": "/discover/trustworthiness-of-the-bible#embarrass-women-first-witnesses",
           "role": "lead",
           "impactScore": 8,
-          "ref": "Luke 24:10-11; Josephus, Antiquities 4.219"
+          "ref": "Luke 24:10–11; Josephus, Antiquities 4.219"
         },
         {
           "id": "embarrass-peters-denials",
@@ -382,7 +294,7 @@
         },
         {
           "id": "embarrass-disciples-fleeing",
-          "statement": "Jesus's eleven apostles all abandoned him and fled at his arrest, Mark reports",
+          "statement": "Mark reports that Jesus’s male disciples all abandoned him and fled at his arrest",
           "target": "/discover/trustworthiness-of-the-bible#embarrass-disciples-fleeing",
           "role": "support",
           "impactScore": 7,
@@ -390,35 +302,19 @@
         },
         {
           "id": "embarrass-jesus-family-insane",
-          "statement": "Mark's Gospel records Jesus's relatives saying he had lost his senses",
+          "statement": "Mark records Jesus’s relatives trying to take custody of him, saying “He has lost His senses”",
           "target": "/discover/trustworthiness-of-the-bible#embarrass-jesus-family-insane",
           "role": "support",
           "impactScore": 7,
-          "ref": "Mark 3:21"
+          "ref": "Mark 3:21; cf. John 7:5"
         },
         {
           "id": "embarrass-cry-of-dereliction",
-          "statement": "Jesus's cry of abandonment was kept by Mark and Matthew, though ancient execution stories prized calm",
+          "statement": "Mark and Matthew record Jesus’s cry of abandonment on the cross, though noble-death stories prized calm",
           "target": "/discover/trustworthiness-of-the-bible#embarrass-cry-of-dereliction",
           "role": "support",
           "impactScore": 6,
-          "ref": "Mark 15:34; Matthew 27:46"
-        },
-        {
-          "id": "verdict-who-do-you-say-that-i-am",
-          "statement": "Jesus asks, “Who do you say that I am?” and Peter answers, “You are the Christ”",
-          "target": "/discover/trustworthiness-of-the-bible#verdict-who-do-you-say-that-i-am",
-          "role": "support",
-          "impactScore": 4,
-          "ref": "Mark 8:29"
-        },
-        {
-          "id": "verdict-cs-lewis-trilemma",
-          "statement": "If Jesus claimed to forgive sins, he was lying, deluded, or truthful—not just a moral teacher",
-          "target": "/discover/trustworthiness-of-the-bible#verdict-cs-lewis-trilemma",
-          "role": "caveat",
-          "impactScore": 4,
-          "ref": "Mark 2:5–10"
+          "ref": "Mark 15:34; Matthew 27:46; Psalm 22:1"
         }
       ]
     },
@@ -426,72 +322,72 @@
       "category": "Archaeology & inscriptions",
       "points": [
         {
-          "id": "sennacherib-taylor-prism-jerusalem",
-          "statement": "Assyrian King Sennacherib recorded shutting Hezekiah in Jerusalem like a caged bird, never claiming Jerusalem fell",
-          "target": "/discover/trustworthiness-of-the-bible#sennacherib-taylor-prism-jerusalem",
-          "role": "support",
-          "impactScore": 7,
-          "ref": "Taylor Prism, 691 BC"
-        },
-        {
-          "id": "mesha-stele-moabite-stone",
-          "statement": "The Moabite Stone from biblical King Mesha mentions Israel's King Omri and God's name, Yahweh",
-          "target": "/discover/trustworthiness-of-the-bible#mesha-stele-moabite-stone",
-          "role": "support",
-          "impactScore": 7,
-          "ref": "Mesha Stele, c. 840 BC"
-        },
-        {
           "id": "pilate-stone-caesarea",
-          "statement": "Pontius Pilate is named as Prefect of Judea on a limestone block from Caesarea",
+          "statement": "Pontius Pilate is named as Prefect of Judea on a first-century limestone block from Caesarea",
           "target": "/discover/trustworthiness-of-the-bible#pilate-stone-caesarea",
-          "role": "support",
-          "impactScore": 6,
-          "ref": "AE 1963, no. 104"
-        },
-        {
-          "id": "caiaphas-ossuary-jerusalem",
-          "statement": "High priest Caiaphas's name appears on a first-century Jerusalem bone box inscribed 'Joseph, son of Caiaphas'",
-          "target": "/discover/trustworthiness-of-the-bible#caiaphas-ossuary-jerusalem",
-          "role": "support",
-          "impactScore": 6,
-          "ref": "Caiaphas Ossuary, IAA 1991-468"
+          "role": "lead",
+          "impactScore": 8,
+          "ref": "Pilate Stone, AD 26–36; AE 1963, no. 104"
         },
         {
           "id": "tel-dan-stele-david",
-          "statement": "The 'House of David' is carved on a Damascus king's victory stone from around 840 BC",
+          "statement": "Most inscription scholars read “House of David” on a Damascus king’s victory stone from around 840 BC",
           "target": "/discover/trustworthiness-of-the-bible#tel-dan-stele-david",
-          "role": "support",
-          "impactScore": 6,
+          "role": "lead",
+          "impactScore": 8,
           "ref": "Tel Dan Stele, c. 840 BC"
         },
         {
-          "id": "gallio-inscription-delphi",
-          "statement": "Emperor Claudius's inscription names Gallio, dating Paul's appearance before him in Acts to AD 51–52",
-          "target": "/discover/trustworthiness-of-the-bible#gallio-inscription-delphi",
-          "role": "support",
-          "impactScore": 6,
-          "ref": "SIG³ 801D"
+          "id": "sennacherib-taylor-prism-jerusalem",
+          "statement": "Assyrian King Sennacherib wrote he trapped King Hezekiah in Jerusalem without claiming to take it",
+          "target": "/discover/trustworthiness-of-the-bible#sennacherib-taylor-prism-jerusalem",
+          "role": "lead",
+          "impactScore": 8,
+          "ref": "Taylor Prism, 691 BC; 2 Kings 18–19"
         },
         {
-          "id": "pool-of-bethesda-jerusalem",
-          "statement": "Jerusalem's Pool of Bethesda was uncovered with a twin-basin layout fitting John's five covered walkways",
-          "target": "/discover/trustworthiness-of-the-bible#pool-of-bethesda-jerusalem",
+          "id": "mesha-stele-moabite-stone",
+          "statement": "The Moabite Stone of biblical King Mesha mentions Israel’s King Omri and the divine name Yahweh",
+          "target": "/discover/trustworthiness-of-the-bible#mesha-stele-moabite-stone",
+          "role": "support",
+          "impactScore": 7,
+          "ref": "Mesha Stele, c. 840 BC; 2 Kings 3:4–5"
+        },
+        {
+          "id": "gallio-inscription-delphi",
+          "statement": "Emperor Claudius’s inscription names governor Gallio, dating Paul’s appearance in Acts to AD 51–52",
+          "target": "/discover/trustworthiness-of-the-bible#gallio-inscription-delphi",
+          "role": "support",
+          "impactScore": 7,
+          "ref": "Delphi Inscription, SIG³ 801D; Acts 18:12–17"
+        },
+        {
+          "id": "caiaphas-ossuary-jerusalem",
+          "statement": "A first-century Jerusalem bone box reads “Joseph, son of Caiaphas,” fitting the Gospels’ high priest",
+          "target": "/discover/trustworthiness-of-the-bible#caiaphas-ossuary-jerusalem",
           "role": "support",
           "impactScore": 6,
-          "ref": "John 5:2"
+          "ref": "Caiaphas Ossuary, IAA 1991-468; Matthew 26:57; Josephus, Antiquities 18.35"
         },
         {
           "id": "temple-warning-inscription-soreg",
-          "statement": "Stones from Herod's Temple warn non-Jews of death for crossing inside, explaining the riot against Paul",
+          "statement": "Herod’s Temple stones warn non-Jews of death for entering, matching the charge against Paul in Acts",
           "target": "/discover/trustworthiness-of-the-bible#temple-warning-inscription-soreg",
           "role": "support",
           "impactScore": 6,
-          "ref": "OGIS 598, pre-AD 70"
+          "ref": "OGIS 598, pre-AD 70; Acts 21:28–31"
+        },
+        {
+          "id": "politarch-inscriptions-thessalonica",
+          "statement": "Dozens of Macedonian inscriptions confirm the rare title “politarchs” for Thessalonica’s rulers in Acts",
+          "target": "/discover/trustworthiness-of-the-bible#politarch-inscriptions-thessalonica",
+          "role": "support",
+          "impactScore": 6,
+          "ref": "Acts 17:6; Vardar Gate Inscription, CIG 1967"
         },
         {
           "id": "merneptah-stele-israel",
-          "statement": "Pharaoh Merneptah's granite monument records Israel as a people in Canaan",
+          "statement": "Around 1208 BC, Pharaoh Merneptah’s granite monument records Israel as a people in Canaan",
           "target": "/discover/trustworthiness-of-the-bible#merneptah-stele-israel",
           "role": "support",
           "impactScore": 6,
@@ -503,180 +399,76 @@
           "target": "/discover/trustworthiness-of-the-bible#hezekiah-bulla-jerusalem",
           "role": "support",
           "impactScore": 6,
-          "ref": "Ophel Royal Bulla of Hezekiah, c. 727-698 BC"
-        },
-        {
-          "id": "nabonidus-chronicle-belshazzar",
-          "statement": "Daniel's Belshazzar is confirmed in British Museum records as the crown prince governing Babylon",
-          "target": "/discover/trustworthiness-of-the-bible#nabonidus-chronicle-belshazzar",
-          "role": "support",
-          "impactScore": 6,
-          "ref": "Nabonidus Cylinder, BM 91128; Nabonidus Chronicle, BM 35382"
-        },
-        {
-          "id": "pool-of-siloam-jerusalem",
-          "statement": "The Pool of Siloam in John's Gospel is identified with a first-century pool uncovered in Jerusalem",
-          "target": "/discover/trustworthiness-of-the-bible#pool-of-siloam-jerusalem",
-          "role": "support",
-          "impactScore": 5,
-          "ref": "John 9:7; Reich & Shukron, 2004"
-        },
-        {
-          "id": "politarch-inscriptions-thessalonica",
-          "statement": "Thessalonica's Roman arch and dozens of Macedonian inscriptions confirm Luke's unusual title 'politarchs' for city officials",
-          "target": "/discover/trustworthiness-of-the-bible#politarch-inscriptions-thessalonica",
-          "role": "support",
-          "impactScore": 5,
-          "ref": "Vardar Gate Inscription, CIG 1967"
+          "ref": "Ophel Royal Bulla of Hezekiah, c. 727–698 BC"
         },
         {
           "id": "black-obelisk-shalmaneser-jehu",
           "statement": "The Assyrian Black Obelisk shows Israelite King Jehu bowing and paying tribute",
           "target": "/discover/trustworthiness-of-the-bible#black-obelisk-shalmaneser-jehu",
           "role": "support",
-          "impactScore": 5,
+          "impactScore": 6,
           "ref": "Black Obelisk, 841 BC"
         },
         {
           "id": "kurkh-monolith-ahab",
-          "statement": "Israel's King Ahab is named on an 853 BC Assyrian monument listing his chariots and soldiers",
+          "statement": "Israel’s King Ahab is named on an 853 BC Assyrian monument listing his chariots and soldiers",
           "target": "/discover/trustworthiness-of-the-bible#kurkh-monolith-ahab",
           "role": "support",
-          "impactScore": 5,
+          "impactScore": 6,
           "ref": "Kurkh Monolith, BM 118884"
         },
         {
-          "id": "coinage-tribute-penny-tiberius",
-          "statement": "Roman silver coins of Tiberius Caesar bear the portrait and inscription Jesus asked about",
-          "target": "/discover/trustworthiness-of-the-bible#coinage-tribute-penny-tiberius",
+          "id": "pool-of-bethesda-jerusalem",
+          "statement": "An excavated Jerusalem pool has two basins split by a wall, fitting the five colonnades in John’s Gospel",
+          "target": "/discover/trustworthiness-of-the-bible#pool-of-bethesda-jerusalem",
           "role": "support",
-          "impactScore": 4,
-          "ref": "RIC I² Tiberius 26–30"
+          "impactScore": 5,
+          "ref": "John 5:2"
         },
         {
-          "id": "synagogue-of-magdala",
-          "statement": "A first-century synagogue uncovered at Magdala confirms the Gospels' account of synagogues in Galilee",
-          "target": "/discover/trustworthiness-of-the-bible#synagogue-of-magdala",
+          "id": "pool-of-siloam-jerusalem",
+          "statement": "Excavators identify a first-century stepped pool uncovered in Jerusalem with John’s Pool of Siloam",
+          "target": "/discover/trustworthiness-of-the-bible#pool-of-siloam-jerusalem",
           "role": "support",
-          "impactScore": 3,
-          "ref": "Matthew 4:23"
-        },
-        {
-          "id": "erastus-inscription-corinth",
-          "statement": "A stone pavement in Corinth names Erastus, possibly the city treasurer Paul mentions in Romans",
-          "target": "/discover/trustworthiness-of-the-bible#erastus-inscription-corinth",
-          "role": "caveat",
-          "impactScore": 4,
-          "ref": "Corinth VIII.3, no. 232"
-        },
-        {
-          "id": "cyrus-cylinder-babylon",
-          "statement": "Cyrus's clay cylinder records returning Mesopotamian exiles, though historians debate parallels to the Jerusalem decree",
-          "target": "/discover/trustworthiness-of-the-bible#cyrus-cylinder-babylon",
-          "role": "caveat",
-          "impactScore": 4,
-          "ref": "Cyrus Cylinder, line 32; Ezra 1:1–4"
+          "impactScore": 5,
+          "ref": "John 9:7; Reich & Shukron, 2004"
         }
       ]
     },
     {
-      "category": "Names & eyewitness clues",
+      "category": "Jewish names & interlocking details",
       "points": [
         {
-          "id": "onomastics-gnostic-apocryphal-failure",
-          "statement": "Later non-biblical Christian stories introduce mostly Greek, Roman, or eastern names, not Palestinian Jewish ones",
-          "target": "/discover/trustworthiness-of-the-bible#onomastics-gnostic-apocryphal-failure",
-          "role": "support",
-          "impactScore": 7,
-          "ref": null
-        },
-        {
-          "id": "undesigned-destroy-this-temple-trial",
-          "statement": "Only John records Jesus saying 'Destroy this temple,' which witnesses misquote at His trial in Mark",
-          "target": "/discover/trustworthiness-of-the-bible#undesigned-destroy-this-temple-trial",
-          "role": "support",
-          "impactScore": 7,
-          "ref": "John 2:19; Mark 14:58"
-        },
-        {
-          "id": "undesigned-herods-servants-joanna",
-          "statement": "Matthew quotes Herod addressing his servants, and Luke says Joanna, wife of Herod's steward, supported Jesus",
-          "target": "/discover/trustworthiness-of-the-bible#undesigned-herods-servants-joanna",
-          "role": "support",
-          "impactScore": 7,
-          "ref": "Matthew 14:1-2; Luke 8:3"
-        },
-        {
           "id": "onomastics-male-names-simon-joseph",
-          "statement": "Simon and Joseph were about 18% of ancient Palestinian Jewish men's names, matching the Gospels and Acts",
+          "statement": "Simon and Joseph were about 18% of Palestinian Jewish men’s names, matching the Gospels and Acts",
           "target": "/discover/trustworthiness-of-the-bible#onomastics-male-names-simon-joseph",
           "role": "support",
-          "impactScore": 6,
-          "ref": null
+          "impactScore": 7,
+          "ref": "Ilan 2002, p. 56; Bauckham 2006, Tables 6 & 8; 17.6% of 2,625 vs. 18.2% of 77"
         },
         {
           "id": "undesigned-philip-bethsaida-bread",
-          "statement": "In John, Jesus asks Philip where to buy bread, fitting Luke's setting at Philip's hometown Bethsaida",
+          "statement": "In John, Jesus asks Philip where to buy bread, fitting Luke’s setting at Philip’s hometown Bethsaida",
           "target": "/discover/trustworthiness-of-the-bible#undesigned-philip-bethsaida-bread",
           "role": "support",
-          "impactScore": 6,
-          "ref": "John 6:5; Luke 9:10"
+          "impactScore": 7,
+          "ref": "John 6:5; John 1:44; Luke 9:10"
+        },
+        {
+          "id": "undesigned-herods-servants-joanna",
+          "statement": "Matthew quotes Herod to his servants, and Luke says Joanna, wife of Herod’s steward, supported Jesus",
+          "target": "/discover/trustworthiness-of-the-bible#undesigned-herods-servants-joanna",
+          "role": "support",
+          "impactScore": 7,
+          "ref": "Matthew 14:1–2; Luke 8:3"
         },
         {
           "id": "undesigned-green-grass-passover",
-          "statement": "In Mark, Jesus seats 5,000 on green grass, matching John's Passover timing after Galilee's winter rains",
+          "statement": "In Mark, Jesus seats 5,000 on green grass, matching John’s Passover timing after Galilee’s winter rains",
           "target": "/discover/trustworthiness-of-the-bible#undesigned-green-grass-passover",
           "role": "support",
           "impactScore": 6,
           "ref": "Mark 6:39; John 6:4"
-        },
-        {
-          "id": "onomastics-female-names-mary-salome",
-          "statement": "Mary and Salome topped women's names in Judea and Galilee, matching multiple Marys in the Gospels",
-          "target": "/discover/trustworthiness-of-the-bible#onomastics-female-names-mary-salome",
-          "role": "support",
-          "impactScore": 5,
-          "ref": "Ilan 2002, p. 57; John 19:25"
-        },
-        {
-          "id": "onomastics-disambiguation-principle",
-          "statement": "Common Gospel names like Simon usually carry nicknames, though scholars debate whether name patterns prove history",
-          "target": "/discover/trustworthiness-of-the-bible#onomastics-disambiguation-principle",
-          "role": "caveat",
-          "impactScore": 5,
-          "ref": null
-        },
-        {
-          "id": "undesigned-evening-sabbath-healings",
-          "statement": "Mark and Luke's Sabbath setting explains why townspeople in Matthew waited until evening with the sick",
-          "target": "/discover/trustworthiness-of-the-bible#undesigned-evening-sabbath-healings",
-          "role": "caveat",
-          "impactScore": 3,
-          "ref": "Matthew 8:16; Mark 1:21, 32"
-        },
-        {
-          "id": "undesigned-james-john-first-cousins",
-          "statement": "Women near the cross: linking Salome to Jesus's aunt across three different Gospel lists is debated",
-          "target": "/discover/trustworthiness-of-the-bible#undesigned-james-john-first-cousins",
-          "role": "caveat",
-          "impactScore": 2,
-          "ref": "Mark 15:40; John 19:25"
-        },
-        {
-          "id": "undesigned-blindfolded-prophesy",
-          "statement": "Jesus's blindfold in Mark and Luke explains Matthew's 'who hit you?' question, though Greek wording overlaps",
-          "target": "/discover/trustworthiness-of-the-bible#undesigned-blindfolded-prophesy",
-          "role": "caveat",
-          "impactScore": 2,
-          "ref": "Matthew 26:68; Luke 22:64"
-        },
-        {
-          "id": "undesigned-mending-nets-miraculous-catch",
-          "statement": "A net-breaking catch in Luke may explain James and John mending nets in Matthew and Mark",
-          "target": "/discover/trustworthiness-of-the-bible#undesigned-mending-nets-miraculous-catch",
-          "role": "caveat",
-          "impactScore": 2,
-          "ref": "Matthew 4:21; Luke 5:6"
         }
       ]
     }

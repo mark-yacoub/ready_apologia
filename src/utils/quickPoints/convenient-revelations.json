@@ -4,37 +4,37 @@
   "basePath": "/discover/convenient-revelations",
   "status": "complete",
   "progress": {
-    "approved": 12,
-    "total": 12,
+    "approved": 8,
+    "total": 8,
     "orderedByImpact": true,
     "polished": true,
-    "polishedCount": 12,
+    "polishedCount": 8,
     "refsAdded": true,
-    "refsCount": 12
+    "refsCount": 8
   },
   "groups": [
     {
-      "category": "Marriage exemptions",
+      "category": "Muhammad's marriages",
       "points": [
         {
           "id": "wives-turns-33-51",
-          "statement": "Aisha told Muhammad his Lord hastens to fulfill his desires after a verse made his wives' turns optional",
+          "statement": "When a verse let Muhammad postpone a wife's turn, his wife Aisha said his Lord hastens to fulfill his desires",
           "target": "/discover/convenient-revelations/sexual-privileges#wives-turns-33-51",
           "role": "lead",
           "impactScore": 9,
-          "ref": "Bukhari 4788"
+          "ref": "Quran 33:51; Bukhari 4788; Muslim 1464a"
         },
         {
           "id": "zaynab-marriage-33-37",
-          "statement": "After Muhammad's adopted son divorced Zaynab, a Quranic verse married her to Muhammad",
+          "statement": "After Muhammad proposed to his adopted son's ex-wife Zaynab, Quran 33:37 said God married her to him",
           "target": "/discover/convenient-revelations/sexual-privileges#zaynab-marriage-33-37",
           "role": "lead",
           "impactScore": 9,
-          "ref": "Quran 33:37"
+          "ref": "Quran 33:37; Muslim 1428b; Bukhari 4782"
         },
         {
           "id": "four-wife-limit-33-50",
-          "statement": "The Quran's four-wife limit applies to Muslim men, while Muhammad had nine or eleven",
+          "statement": "Quran 4:3 limits Muslim men to four wives, while Muhammad had nine or eleven",
           "target": "/discover/convenient-revelations/sexual-privileges#four-wife-limit-33-50",
           "role": "lead",
           "impactScore": 8,
@@ -47,85 +47,48 @@
       "points": [
         {
           "id": "wedding-guests-33-53",
-          "statement": "Quran 33:53 dismissed Muhammad's lingering wedding guests and barred anyone from ever marrying his widows",
+          "statement": "After Muhammad's wedding guests stayed on, Quran 33:53 barred lingering in his houses and marrying his widows",
           "target": "/discover/convenient-revelations/spoils-and-etiquette#wedding-guests-33-53",
           "role": "lead",
           "impactScore": 9,
-          "ref": "Bukhari 4793"
+          "ref": "Quran 33:53; Bukhari 4793; Muslim 1428g"
         },
         {
           "id": "forbidding-the-lawful-66-1",
-          "statement": "Surah 66 releases Muhammad's oath after he forbade himself honey or his concubine",
+          "statement": "When Muhammad swore an oath to please his wives, Quran 66:1-5 set a rule to dissolve oaths and warned them",
           "target": "/discover/convenient-revelations/evading-accountability#forbidding-the-lawful-66-1",
           "role": "support",
           "impactScore": 8,
-          "ref": "Quran 66:1-2"
-        },
-        {
-          "id": "wives-choice-33-28",
-          "statement": "Muhammad's wives faced a Quran command to choose between divorce and staying after a month apart",
-          "target": "/discover/convenient-revelations/wealth-and-power#wives-choice-33-28",
-          "role": "support",
-          "impactScore": 4,
-          "ref": "Quran 33:28-29; Muslim 1478"
+          "ref": "Quran 66:1-5; Bukhari 6691; Nasai 3959"
         }
       ]
     },
     {
-      "category": "Community & timing",
+      "category": "Companions, captives & timing",
       "points": [
         {
           "id": "umar-and-the-hijab-33-53",
-          "statement": "Umar says three revelations came down matching what he proposed, including veiling Muhammad's wives",
+          "statement": "Umar, a close companion, said three Quran verses came down matching his words, one to veil Muhammad's wives",
           "target": "/discover/convenient-revelations/spoils-and-etiquette#umar-and-the-hijab-33-53",
           "role": "lead",
           "impactScore": 8,
-          "ref": "Bukhari 4483"
+          "ref": "Bukhari 402; Muslim 2399a"
         },
-        {
-          "id": "accusation-and-witnesses-24",
-          "statement": "Aisha was cleared after a month, yet a husband protesting the four-witness rule got verses immediately",
-          "target": "/discover/convenient-revelations/evading-accountability#accusation-and-witnesses-24",
-          "role": "caveat",
-          "impactScore": 5,
-          "ref": "Bukhari 4750; Bukhari 4747"
-        },
-        {
-          "id": "ramadan-nights-2-187",
-          "statement": "Quran 2:187 eased Ramadan night rules for everyone after a fasting worker fainted",
-          "target": "/discover/convenient-revelations/evading-accountability#ramadan-nights-2-187",
-          "role": "caveat",
-          "impactScore": 2,
-          "ref": "Bukhari 1915"
-        }
-      ]
-    },
-    {
-      "category": "War captives & spoils",
-      "points": [
         {
           "id": "captives-of-awtas-4-24",
-          "statement": "Muslim soldiers hesitated over captive women with living husbands until Quran 4:24 permitted relations",
+          "statement": "Muslim soldiers held back from captive women with living husbands until Quran 4:24 allowed relations",
           "target": "/discover/convenient-revelations/spoils-and-etiquette#captives-of-awtas-4-24",
           "role": "lead",
           "impactScore": 8,
-          "ref": "Muslim 1456a"
+          "ref": "Quran 4:24; Muslim 1456a"
         },
         {
-          "id": "captives-and-slaves-33-50",
-          "statement": "War-captive concubines are allowed for Muhammad in Quran 33:50, commentators say, with no separate backstory",
-          "target": "/discover/convenient-revelations/wealth-and-power#captives-and-slaves-33-50",
-          "role": "caveat",
-          "impactScore": 4,
-          "ref": "Tabari on Quran 33:50"
-        },
-        {
-          "id": "spoils-and-fay-8-1",
-          "statement": "War spoils went to Muhammad to manage, though Islamic reports say he divided them among Muslims",
-          "target": "/discover/convenient-revelations/wealth-and-power#spoils-and-fay-8-1",
-          "role": "caveat",
-          "impactScore": 2,
-          "ref": "Quran 8:1"
+          "id": "accusation-and-witnesses-24",
+          "statement": "Quran 24 cleared Aisha of adultery after a month, but answered a husband's four-witness protest at once",
+          "target": "/discover/convenient-revelations/evading-accountability#accusation-and-witnesses-24",
+          "role": "support",
+          "impactScore": 5,
+          "ref": "Quran 24:4, 6-9, 11-20; Bukhari 4750, 4747"
         }
       ]
     }

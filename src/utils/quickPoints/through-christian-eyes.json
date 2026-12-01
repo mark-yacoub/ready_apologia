@@ -10,7 +10,7 @@
     "polished": true,
     "polishedCount": 5,
     "refsAdded": true,
-    "refsCount": 3
+    "refsCount": 5
   },
   "groups": [
     {
@@ -18,19 +18,19 @@
       "points": [
         {
           "id": "which-gospel",
-          "statement": "The Quran tells Christians to judge by the Gospel, which already had Jesus' crucifixion and resurrection",
+          "statement": "The Quran tells Christians to judge by what God sent in the Gospel, and pre-Islam copies show Jesus crucified",
           "target": "/discover/through-christian-eyes#which-gospel",
           "role": "lead",
           "impactScore": 10,
-          "ref": "Quran 5:47"
+          "ref": "Quran 5:47; Codex Sinaiticus (c. AD 330–360)"
         },
         {
           "id": "why-we-worship-jesus",
-          "statement": "Witnesses who saw Jesus risen went to their deaths proclaiming him Lord and God",
+          "statement": "Around AD 112, Roman governor Pliny wrote that Christians sang “a hymn to Christ as to a god”",
           "target": "/discover/through-christian-eyes#why-we-worship-jesus",
           "role": "lead",
           "impactScore": 8,
-          "ref": null
+          "ref": "Pliny, Letters 10.96"
         }
       ]
     },
@@ -39,27 +39,27 @@
       "points": [
         {
           "id": "kept-letter-for-letter",
-          "statement": "Muhammad's closest companions differed on which words and chapters belonged in the Quran",
+          "statement": "In Sahih Muslim, Muhammad's wife Aisha reports a Quran verse recited when he died that is not in today's Quran",
           "target": "/discover/through-christian-eyes#kept-letter-for-letter",
           "role": "lead",
           "impactScore": 9,
-          "ref": "Bukhari 4977; Bukhari 4695"
+          "ref": "Muslim 1452a"
         },
         {
           "id": "way-of-the-prophets",
-          "statement": "Muhammad kept nine wives under special Quranic exemptions for him alone",
+          "statement": "The Quran caps Muslim men at four wives, while Muhammad had nine, with Quranic exemptions for him alone",
           "target": "/discover/through-christian-eyes#way-of-the-prophets",
           "role": "lead",
           "impactScore": 9,
-          "ref": null
+          "ref": "Quran 4:3, 33:50–51; Bukhari 5068"
         },
         {
           "id": "how-revelation-came",
-          "statement": "Muhammad said the angel pressed him past bearing, whereas Gabriel in the Gospel calms fear",
+          "statement": "In Bukhari, a top Sunni book, an angel seized Muhammad three times at his first revelation and left him afraid",
           "target": "/discover/through-christian-eyes#how-revelation-came",
           "role": "lead",
           "impactScore": 8,
-          "ref": "Bukhari 3; Luke 1:13, 30"
+          "ref": "Bukhari 3"
         }
       ]
     }

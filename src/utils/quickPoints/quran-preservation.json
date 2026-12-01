@@ -4,13 +4,13 @@
   "basePath": "/discover/quran-preservation",
   "status": "complete",
   "progress": {
-    "approved": 18,
-    "total": 18,
+    "approved": 17,
+    "total": 17,
     "orderedByImpact": true,
     "polished": true,
-    "polishedCount": 18,
+    "polishedCount": 17,
     "refsAdded": true,
-    "refsCount": 18
+    "refsCount": 17
   },
   "groups": [
     {
@@ -18,7 +18,7 @@
       "points": [
         {
           "id": "uthman-copies",
-          "statement": "Uthman ordered all other Quran copies burned when Muslims differed over recitation",
+          "statement": "Caliph Uthman sent official Quran copies and ordered the rest burned over differences in recitation",
           "target": "/discover/quran-preservation#uthman-copies",
           "role": "lead",
           "impactScore": 10,
@@ -26,7 +26,7 @@
         },
         {
           "id": "hafs-warsh-readings",
-          "statement": "Hafs and Warsh, today's most printed Quran readings, differ in wording, like 'fought' versus 'was killed'",
+          "statement": "Hafs and Warsh, today's two most printed Quran readings, differ in wording, like \"fought\" versus \"was killed\"",
           "target": "/discover/quran-preservation#hafs-warsh-readings",
           "role": "lead",
           "impactScore": 9,
@@ -34,15 +34,15 @@
         },
         {
           "id": "sanaa-lower-text",
-          "statement": "In the early Sanaa manuscript, erased text differs from today's Quran in wording and chapter order",
+          "statement": "In an early Yemen manuscript, erased Quran text differs from today's in wording and chapter order",
           "target": "/discover/quran-preservation#sanaa-lower-text",
           "role": "lead",
           "impactScore": 9,
-          "ref": "Sanaa Palimpsest, 1st-century AH"
+          "ref": "Sanaa Palimpsest, 1st Islamic century; Sadeghi & Bergmann 2010"
         },
         {
           "id": "umar-hisham-furqan",
-          "statement": "Umar and Hisham recited one Quran chapter differently, and Muhammad said both readings were revealed",
+          "statement": "Future caliph Umar and a fellow tribesman recited the Quran differently, and Muhammad called both revealed",
           "target": "/discover/quran-preservation#umar-hisham-furqan",
           "role": "lead",
           "impactScore": 8,
@@ -51,100 +51,92 @@
       ]
     },
     {
-      "category": "Missing verses & chapters",
+      "category": "Passages not in today's Quran",
       "points": [
         {
+          "id": "aisha-suckling-verse",
+          "statement": "One report from Muhammad's wife Aisha says a breastfeeding verse absent today was still recited when he died",
+          "target": "/discover/quran-preservation#aisha-suckling-verse",
+          "role": "lead",
+          "impactScore": 10,
+          "ref": "Muslim 1452a; cf. 1452b"
+        },
+        {
           "id": "umar-stoning-verse",
-          "statement": "Umar says a stoning verse was revealed and recited, but it's not in today's written Quran",
+          "statement": "Caliph Umar says a stoning verse was revealed and recited, but it is not in today's written Quran",
           "target": "/discover/quran-preservation#umar-stoning-verse",
           "role": "lead",
           "impactScore": 9,
-          "ref": "Bukhari 6830"
+          "ref": "Bukhari 6829, 6830"
         },
         {
           "id": "abu-musa-two-surahs",
-          "statement": "Abu Musa told 300 reciters about two chapters they used to recite, neither in today's Quran",
+          "statement": "Reciter Abu Musa, praised by Muhammad, told 300 others he was made to forget two chapters not in today's Quran",
           "target": "/discover/quran-preservation#abu-musa-two-surahs",
           "role": "lead",
           "impactScore": 9,
-          "ref": "Muslim 1050"
+          "ref": "Muslim 1050; Bukhari 5048"
         },
         {
           "id": "naskh-recitation-removed",
-          "statement": "Stoning and five-suckling verses aren't in today's Qur'an, yet classical scholar al-Nawawi says both rules remain",
+          "statement": "Sunni scholar al-Nawawi says God withdrew the stoning and breastfeeding verses but cites no report of it",
           "target": "/discover/quran-preservation#naskh-recitation-removed",
           "role": "support",
           "impactScore": 7,
-          "ref": "Bukhari 6829; Muslim 1452a"
+          "ref": "Sharh Muslim, IslamWeb 53/4327"
         },
         {
           "id": "ubayy-valley-of-gold",
-          "statement": "Ubayy ibn Ka'b says Muhammad's companions once considered a valley-of-gold saying part of the Quran",
+          "statement": "Ubayy, a Quran teacher Muhammad chose, says followers saw a valley-of-gold saying as Quran until chapter 102",
           "target": "/discover/quran-preservation#ubayy-valley-of-gold",
           "role": "support",
           "impactScore": 6,
-          "ref": "Bukhari 6440"
-        },
-        {
-          "id": "aisha-suckling-verse",
-          "statement": "Aisha reports a nursing verse recited as Quran at Muhammad's death, absent from today's Quran",
-          "target": "/discover/quran-preservation#aisha-suckling-verse",
-          "role": "caveat",
-          "impactScore": 5,
-          "ref": "Muslim 1452a"
+          "ref": "Bukhari 6440, 3808"
         }
       ]
     },
     {
-      "category": "Companion Quran differences",
+      "category": "Early followers' Quran differences",
       "points": [
         {
-          "id": "ibn-masud-muawwidhatayn",
-          "statement": "Ibn Mas'ud, a Quran teacher Muhammad chose, erased the last two chapters",
-          "target": "/discover/quran-preservation#ibn-masud-muawwidhatayn",
-          "role": "lead",
-          "impactScore": 9,
-          "ref": "Bukhari 4977; Musnad Ahmad"
-        },
-        {
           "id": "abu-darda-92-3",
-          "statement": "Quran collector Abu al-Darda swears Muhammad recited 92:3 without today's \"and by Him Who created\"",
+          "statement": "Quran memorizer Abu al-Darda swears Muhammad recited 92:3 without today's \"and by Him Who created\"",
           "target": "/discover/quran-preservation#abu-darda-92-3",
           "role": "lead",
-          "impactScore": 8,
-          "ref": "Muslim 824a"
-        },
-        {
-          "id": "ubayy-left-out",
-          "statement": "Umar called Ubayy ibn Ka'b the best reciter, yet set aside some of his recitation",
-          "target": "/discover/quran-preservation#ubayy-left-out",
-          "role": "support",
-          "impactScore": 7,
-          "ref": "Bukhari 5005"
+          "impactScore": 9,
+          "ref": "Muslim 824a; Bukhari 5004"
         },
         {
           "id": "aisha-afternoon-prayer",
-          "statement": "Aisha dictated a verse for her Quran copy with afternoon-prayer words not in today's text",
+          "statement": "Aisha dictated 2:238 with \"and the afternoon prayer,\" absent today, saying she heard it from Muhammad",
           "target": "/discover/quran-preservation#aisha-afternoon-prayer",
-          "role": "support",
-          "impactScore": 7,
-          "ref": "Muslim 629"
+          "role": "lead",
+          "impactScore": 8,
+          "ref": "Muslim 629; cf. 630"
+        },
+        {
+          "id": "ibn-masud-muawwidhatayn",
+          "statement": "Sunni scholar Ibn Hajar accepts reports that Quran teacher Ibn Mas'ud erased his copy's last two chapters",
+          "target": "/discover/quran-preservation#ibn-masud-muawwidhatayn",
+          "role": "lead",
+          "impactScore": 8,
+          "ref": "Ibn Hajar, Fath al-Bari; Musnad Ahmad; Bukhari 3808, 4977"
         },
         {
           "id": "muslim-26-214",
-          "statement": "Ibn Abbas, Muhammad's cousin, quotes Surah 26:214 as revealed with a phrase not in today's Quran",
+          "statement": "Ibn Abbas, Muhammad's cousin, quotes verse 26:214 as revealed with a phrase not in today's Quran",
           "target": "/discover/quran-preservation#muslim-26-214",
           "role": "support",
           "impactScore": 7,
           "ref": "Muslim 208a"
         },
         {
-          "id": "ibn-abbas-18-79",
-          "statement": "Ibn Abbas recited \"every serviceable boat,\" wording today's Qur'an lacks — possibly an explanation, a scholar suggests",
-          "target": "/discover/quran-preservation#ibn-abbas-18-79",
-          "role": "caveat",
+          "id": "ubayy-left-out",
+          "statement": "Umar called Ubayy their best reciter, saying they leave parts Ubayy would not drop, citing God removing verses",
+          "target": "/discover/quran-preservation#ubayy-left-out",
+          "role": "support",
           "impactScore": 6,
-          "ref": "Bukhari 4727"
+          "ref": "Bukhari 5005; Quran 2:106"
         }
       ]
     },
@@ -153,27 +145,27 @@
       "points": [
         {
           "id": "abu-khuzaima-last-verses",
-          "statement": "Zayd, who collected the Quran, says he found Surah al-Tawbah's last verse with only one man",
+          "statement": "Collecting the Quran from writing and memory, Zayd says he found the end of chapter 9 with one man alone",
           "target": "/discover/quran-preservation#abu-khuzaima-last-verses",
           "role": "support",
           "impactScore": 7,
           "ref": "Bukhari 4986"
         },
         {
-          "id": "prophet-reminded-of-verses",
-          "statement": "A man's recitation reminded Muhammad of Quranic verses he missed or was caused to forget",
-          "target": "/discover/quran-preservation#prophet-reminded-of-verses",
-          "role": "support",
-          "impactScore": 7,
-          "ref": "Bukhari 5038; Muslim 788a"
-        },
-        {
           "id": "readers-lists",
-          "statement": "Muhammad's list of Quran teachers in Bukhari leaves out Zayd, who later compiled the Quran",
+          "statement": "In two differing lists, Muhammad's servant Anas says just four men collected the Quran before Muhammad died",
           "target": "/discover/quran-preservation#readers-lists",
           "role": "support",
+          "impactScore": 7,
+          "ref": "Bukhari 5003, 5004; cf. 3808"
+        },
+        {
+          "id": "prophet-reminded-of-verses",
+          "statement": "Aisha's reports say Muhammad blessed a man who reminded him of verses he \"missed\" or was \"caused to forget\"",
+          "target": "/discover/quran-preservation#prophet-reminded-of-verses",
+          "role": "support",
           "impactScore": 6,
-          "ref": "Bukhari 3808"
+          "ref": "Bukhari 5038; Muslim 788a"
         }
       ]
     }
