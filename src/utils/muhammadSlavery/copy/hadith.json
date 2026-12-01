@@ -34,7 +34,7 @@
       },
       "in-law": {
         "question": "What do the reports say about slaves in law?",
-        "dek": "Rulings in which a slave is paid as compensation, sold, warned against running away, assigned a child, given a prize from the booty, offered as ransom, freed as an expiation, and owed duties; the story of Barīra, a slave-woman ʿĀʾishah bought and freed, comes last."
+        "dek": "Rulings in which a slave is paid as compensation, sold, warned against running away, assigned a child, given a prize from the booty, offered as ransom, freed as an expiation, and owed duties, along with the story of Barīra, a slave-woman ʿĀʾishah bought and freed."
       }
     }
   },
@@ -215,8 +215,8 @@
     },
     "household-slaves": {
       "title": "4 Reports Cited on Both Sides: ‘His Slave Tailor’, an Abyssinian Maid, and What He Left at His Death",
-      "context": "Bukhārī and Muslim: placed at the close of this section because they weigh on both sides of the question—household reports where the Arabic can mean a freedman, beside ʿAmr ibn al-Ḥārith's statement that the Prophet left no slave when he died ([Bukhārī 2739](https://sunnah.com/bukhari:2739)).",
-      "hook": "To give the full picture at the end of Section 1, these four reports gather the household texts that point in different directions: Anas goes with the Prophet to ‘the house of his slave tailor’ (where Bukhārī 5433 has mawlā lahu, which often means a freed slave, and 5435 has ghulām lahu); ʿĀʾishah calls over an Abyssinian maid who prepared the Prophet's date-or-raisin drink (nabīdh); and ʿAmr ibn al-Ḥārith states that when the Prophet died he left neither a male nor a female slave.",
+      "context": "Bukhārī and Muslim: household reports where the Arabic can mean a freedman, beside ʿAmr ibn al-Ḥārith's statement that the Prophet left no slave when he died ([Bukhārī 2739](https://sunnah.com/bukhari:2739)).",
+      "hook": "Four household reports point in different directions: Anas goes with the Prophet to ‘the house of his slave tailor’ (where Bukhārī 5433 has mawlā lahu, which often means a freed slave, and 5435 has ghulām lahu); ʿĀʾishah calls over an Abyssinian maid who prepared the Prophet's date-or-raisin drink (nabīdh); and ʿAmr ibn al-Ḥārith, brother of the Prophet's wife Juwayriyya, states that when the Prophet died he left neither a male nor a female slave.",
       "takeaway": "Sunnah.com's English calls the tailor ‘his slave tailor’ (Bukhārī 5433, 5435), while the Arabic of 5433 (mawlā lahu) can mean a freed slave, and ʿAmr ibn al-Ḥārith states that when the Prophet died he did not leave ‘a slave or a slave woman’ (Bukhārī 2739).",
       "showcase": {
         "type": "confrontation",
@@ -249,7 +249,7 @@
         "ref": "bukhari:2739"
       },
       "classical": null,
-      "comparison": "These four reports point two ways, and both belong on the page. Anas's English speaks of the Prophet visiting “his slave tailor”, though the Arabic of 5433, mawlā lahu, can also mean a freed slave, and the reports do not settle whose man he was. ʿĀʾishah's maid is not said to belong to the Prophet. Of the end of his life, ʿAmr ibn al-Ḥārith, his brother-in-law, says: “he did not leave any Dirham or Dinar (i.e. money), a slave or a slave woman” (Bukhārī 2739)."
+      "comparison": "These four reports point two ways. Anas's English speaks of the Prophet visiting “his slave tailor”, though the Arabic of 5433, mawlā lahu, can also mean a freed slave, and the reports do not settle whose man he was. ʿĀʾishah's maid is not said to belong to the Prophet. Of the end of his life, ʿAmr ibn al-Ḥārith, his brother-in-law, says: “he did not leave any Dirham or Dinar (i.e. money), a slave or a slave woman” (Bukhārī 2739)."
     },
     "right-hand-touch": {
       "title": "ʿĀʾishah on the Women's Pledge: No Woman's Hand Touched ‘Except the Hand of That Woman His Right Hand Possessed’",
@@ -294,10 +294,10 @@
       "comparison": "Al-Nawawī's disjoint reading is made for another wording, *illā an yaʾkhudha ʿalayhā*, except that he took her pledge. Bukhārī 7214 has a different exception, *illā imraʾatan yamlikuhā*, except a woman he owned. It names a woman out of the women whose hands he did not touch, so it reads as an exception taken from that group, not a disjoint one. To read the woman he owned as his wives, the verb *yamliku*, to own, would have to cover marriage; Ibn Ḥajar does not gloss it that way here or on the report of the women's pledge in Sūrat al-Mumtaḥina ([Bukhārī 4891](https://sunnah.com/bukhari:4891)).\n\nThe witness is ʿĀʾishah, his wife, who swears in Bukhārī 4891 that his hand never touched a woman's hand at the pledge.\n\nEither the exception names his wives, in a verb of ownership (*yamlikuhā*) that Ibn Ḥajar does not apply to them, or it names women he owned, as the verb says. On the second reading, ʿĀʾishah's sentence counts a woman he owned among those whose hand he touched: “the hand of Allah's Messenger (ﷺ) did not touch any woman's hand except the hand of that woman his right hand possessed” ([Bukhārī 7214](https://sunnah.com/bukhari:7214))."
     },
     "karkara": {
-      "title": "Karkara, ‘a Man Who Looked After the Family and the Belongings of the Prophet’ (a Contrast Case)",
-      "context": "Bukhārī 3074: included at the close of Section 1 to distinguish a baggage-attendant whom Bukhārī calls ‘a man’ (rajul) from Midʿam in Account 1, whom Bukhārī and Muslim explicitly call the Prophet's slave (ʿabd / ghulām).",
-      "hook": "Readers comparing the Khaybar accounts often meet Karkara alongside Midʿam (Account 1), since both looked after the Prophet's riding-beasts or baggage and both died with a cloak taken from the war spoils before distribution. Unlike Midʿam, however, Bukhārī 3074 calls Karkara ‘a man’ (rajul) in charge of the Prophet's family and belongings and does not call him a slave—showing that the hadith collections distinguish between a free attendant and an owned slave.",
-      "takeaway": "Unlike Midʿam in Account 1, Bukhārī 3074 calls Karkara ‘a man who looked after the family and the belongings of the Prophet’ and does not call him a slave.",
+      "title": "Karkara, ‘a Man Who Looked After the Family and the Belongings of the Prophet’, Not Called a Slave",
+      "context": "Bukhārī 3074: a baggage-attendant named Karkara whom Bukhārī calls ‘a man’ (rajul), contrasting with Midʿam ([Bukhārī 4234](https://sunnah.com/bukhari:4234)), whom Bukhārī and Muslim call the Prophet's slave (ʿabd / ghulām).",
+      "hook": "Both Karkara (Bukhārī 3074) and Midʿam ([Bukhārī 4234](https://sunnah.com/bukhari:4234)) looked after the Prophet's baggage or riding-beasts and died with a garment taken from the war spoils before distribution—Midʿam with a sheet, Karkara with a cloak. Unlike Midʿam, whom Bukhārī and Muslim call the Prophet's slave (ʿabd / ghulām), Bukhārī 3074 calls Karkara ‘a man’ (rajul) in charge of the Prophet's family and belongings and does not call him a slave.",
+      "takeaway": "Unlike Midʿam (Bukhārī 4234), Bukhārī 3074 calls Karkara ‘a man who looked after the family and the belongings of the Prophet’ and does not call him a slave.",
       "showcase": {
         "type": "facts",
         "note": "Arabic: kāna ʿalā thaqal al-nabī, he was in charge of the Prophet's baggage.",
@@ -317,7 +317,7 @@
         "ref": "bukhari:3074"
       },
       "classical": null,
-      "comparison": "Setting Karkara (Bukhārī 3074) beside Midʿam (Bukhārī 4234, Account 1) shows why the Arabic terms in the first five accounts matter: where Midʿam is called the Prophet's slave (*ʿabd* / *ghulām*) who had been gifted to him, Karkara is called simply “a man who looked after the family and the belongings of the Prophet (ﷺ)” (Bukhārī 3074), and is therefore not counted here as proof of slave ownership."
+      "comparison": "Set beside Midʿam (Bukhārī 4234), Bukhārī 3074 highlights the difference in Arabic wording: Midʿam is called the Prophet's slave (*ʿabd* / *ghulām*) who had been presented to him, whereas Karkara is called “a man who looked after the family and the belongings of the Prophet (ﷺ)” (Bukhārī 3074) and is not identified as a slave."
     },
     "mudabbar-sold": {
       "title": "One Sale in 8 Reports: A Slave Promised Freedom at His Owner's Death Is Sold for 800 Dirhams",
@@ -786,7 +786,7 @@
         "ref": "bukhari:4201"
       },
       "classical": {
-        "text": "Al-Nawawī files these reports under the merit of a man freeing his slave-woman and then marrying her. He explains the Prophet's taking her from Diḥya as preventing harm, given her rank as the daughter of the chiefs, and notes that Diḥya was compensated. On “her self was her mahr” he prefers the reading that the Prophet freed her without condition and then married her with her consent and without a dower, a privilege particular to him; and he explains that she spent her waiting period at the house of Umm Sulaym, Anas's mother, because a captive's waiting period was required. Outside the Ṣaḥīḥ, Ibn Saʿd (Ṭabaqāt 8/97) records a report on a family chain through al-Wāqidī—whom the hadith critics including Ibn Ḥajar and al-Dhahabī left—in which the Prophet offers her a choice between Islam and marriage to him or remaining Jewish and being freed to rejoin her people.",
+        "text": "Al-Nawawī files these reports under the merit of a man freeing his slave-woman and then marrying her. He explains the Prophet's taking her from Diḥya as preventing harm, given her rank as the daughter of the chiefs, and notes that Diḥya was compensated. On “her self was her mahr” he prefers the reading that the Prophet freed her without condition and then married her with her consent and without a dower, a privilege particular to him; and he explains that she spent her waiting period at the house of Umm Sulaym, Anas's mother, because a captive's waiting period was required. Outside the Ṣaḥīḥ, the early biographer Ibn Saʿd (d. 230 AH, Ṭabaqāt 8/97) records a report on a family chain through al-Wāqidī—whom the hadith critics including Ibn Ḥajar and al-Dhahabī left—in which the Prophet offers her a choice between Islam and marriage to him or remaining Jewish and being freed to rejoin her people.",
         "sources": [
           {
             "label": "al-Nawawī, Sharḥ Ṣaḥīḥ Muslim (IslamWeb)",
@@ -927,8 +927,8 @@
     },
     "ali-khums": {
       "title": "ʿAlī Takes a Captive Girl From the Khumus, Burayda Complains, and the Prophet Answers",
-      "context": "Bukhārī 4350: sent to collect the fifth of the war spoils (khumus) from Khālid ibn al-Walīd's campaign in Yemen, ʿAlī takes a captive girl from the khumus and bathes; when Burayda complains, the Prophet answers that ʿAlī's right in the khumus is greater than that.",
-      "hook": "Burayda, a Companion who carried the banner at Khaybar and at the conquest of Mecca ([Siyar](https://www.islamweb.net/ar/library/content/60/225/)), complained to the Prophet after ʿAlī collected the fifth of the war spoils (khumus). In Bukhārī 4350's terse wording, the Arabic says that ʿAlī bathed (wa-qad ightasala) and leaves the reason in the translator's bracket—‘(after a sexual act with a slave-girl from the Khumus)’—while the fuller versions of the same report in al-Ismāʿīlī and Aḥmad's Musnad (cited by Ibn Ḥajar in Fatḥ al-Bārī) state directly that ʿAlī chose a captive girl from the khumus and slept with her, and the Prophet answered Burayda that ʿAlī deserved more than that from the khumus.",
+      "context": "Bukhārī 4350 and fuller versions cited by Ibn Ḥajar: sent to collect the fifth of the war spoils (khumus) from the commander Khālid ibn al-Walīd in Yemen, ʿAlī bathes (after taking and sleeping with a captive girl from the khumus in those fuller reports); when Burayda complains, the Prophet answers that ʿAlī's right in the khumus is greater than that.",
+      "hook": "Burayda, a Companion who carried the banner at Khaybar and at the conquest of Mecca ([Siyar](https://www.islamweb.net/ar/library/content/60/225/)), complained to the Prophet after ʿAlī collected the fifth of the war spoils (khumus). In Bukhārī 4350's terse wording, the Arabic says that ʿAlī bathed (wa-qad ightasala) without stating why; the English supplies the reason in brackets: ‘(after a sexual act with a slave-girl from the Khumus)’. Fuller versions of the same report—in the collection of al-Ismāʿīlī (d. 371 AH), who gathered parallel chains for Bukhārī's reports, and in Imam Aḥmad ibn Ḥanbal's hadith collection (the Musnad), both cited by Ibn Ḥajar in Fatḥ al-Bārī—state directly that ʿAlī chose a captive girl from the khumus and slept with her, and the Prophet answered Burayda that ʿAlī deserved more than that from the khumus.",
       "takeaway": "In Bukhārī 4350 the Prophet answers Burayda's complaint by saying ʿAlī's due from the khumus was more than that; while 4350's Arabic says that ʿAlī bathed, the fuller versions cited by Ibn Ḥajar record that he took a captive girl from the khumus.",
       "showcase": {
         "type": "facts",
@@ -953,7 +953,7 @@
         "ref": "bukhari:4350"
       },
       "classical": {
-        "text": "Ibn Ḥajar supplies what Bukhārī 4350's abbreviated wording leaves out. In the versions of al-Ismāʿīlī and in Aḥmad ibn Ḥanbal's Musnad, ʿAlī chose a captive girl from the khumus for himself, and the Prophet answered that the share of ʿAlī's family in the khumus was greater than one slave-girl. Abū Dharr al-Harawī, a transmitter of Bukhārī's Ṣaḥīḥ, noted that Burayda thought ʿAlī had taken from the booty unlawfully and came to love him once the Prophet told him ʿAlī had taken less than his right. Classical commentators also debated how ʿAlī could sleep with her before the formal division and without waiting one menstrual cycle (istibrāʾ): Ibn Ḥajar suggests that she was either an unmarried virgin who had not reached puberty (whom ʿAlī held needed no waiting period) or that her menstrual cycle began immediately upon her capture and ended within a day and a night, while al-Khaṭṭābī added that ʿAlī may have acted on his own independent legal judgment (ijtihād). On taking from the khumus before the return to Medina, Ibn Ḥajar answers that one who is authorized to divide a share in which he has a right may allot from it, as the ruler (imam) does.",
+        "text": "Ibn Ḥajar supplies what Bukhārī 4350's abbreviated wording leaves out. In the versions of al-Ismāʿīlī and in Aḥmad ibn Ḥanbal's Musnad, ʿAlī chose a captive girl from the khumus for himself, and the Prophet answered that the share of ʿAlī's family in the khumus was greater than one slave-girl. Abū Dharr al-Harawī, a transmitter of Bukhārī's Ṣaḥīḥ, noted that Burayda thought ʿAlī had taken from the booty unlawfully and came to love him once the Prophet told him ʿAlī had taken less than his right. Classical commentators also debated how ʿAlī could sleep with her before the formal division and without waiting one menstrual cycle (istibrāʾ): Ibn Ḥajar suggests that she was either an unmarried virgin who had not reached puberty (whom ʿAlī held needed no waiting period) or that her menstrual cycle began immediately upon her capture and ended within a day and a night, while al-Khaṭṭābī (d. 388 AH), author of an early commentary on Bukhārī, added that ʿAlī may have acted on his own independent legal judgment (ijtihād). On taking from the khumus before the return to Medina, Ibn Ḥajar answers that one who is authorized to divide a share in which he has a right may allot from it, as the ruler (imam) does.",
         "sources": [
           {
             "label": "Ibn Ḥajar, Fatḥ al-Bārī (IslamWeb)",
@@ -965,7 +965,7 @@
     },
     "captives-ghulul": {
       "title": "A Sermon on War Spoils in Muslim: A Stolen Captive (‘a Person Crying Loudly’) Listed Beside Livestock and Goods",
-      "context": "Muslim 1831a, from Abū Hurayra: placed at the close of the war-captives section because the Prophet's sermon against stealing from the war spoils before distribution (ghulūl) lists ‘a Person crying loudly’ (nafsun lahā ṣiyāḥ, glossed by Ibn Ḥajar as a stolen slave) alongside a camel, a ewe, clothes, and gold.",
+      "context": "Muslim 1831a, from Abū Hurayra: in a sermon against stealing from the war spoils before distribution (ghulūl), the Prophet lists ‘a Person crying loudly’ (nafsun lahā ṣiyāḥ, glossed by Ibn Ḥajar as a stolen slave) alongside a camel, a ewe, clothes, and gold.",
       "hook": "In Muslim 1831a, the Prophet warns his soldiers against taking from the war spoils before the formal division (ghulūl) and lists each category of stolen booty mounted on the thief's neck on the Day of Judgment: a growling camel, a bleating ewe, ‘a Person crying loudly’ (nafsun lahā ṣiyāḥ, which Ibn Ḥajar glosses as a stolen slave, a woman or a boy), fluttering clothes, and gold and silver.",
       "takeaway": "In Muslim 1831a's warning against stealing from the war booty before distribution, the Prophet lists ‘a Person crying loudly’ (nafsun lahā ṣiyāḥ) beside a camel, a ewe, clothes, and gold; Ibn Ḥajar glosses the soul as a slave (raqīq)—a woman or a boy—stolen from the spoils.",
       "showcase": {
@@ -1011,13 +1011,13 @@
           }
         ]
       },
-      "comparison": "The sermon condemns stealing from the common war chest before the division of spoils, which is a grave sin in Islamic law. What places the report in this inquiry is the inventory of war booty itself: between “a bleating ewe” and “fluttering clothes,” the Prophet names “a Person crying loudly” (*nafsun lahā ṣiyāḥ*)—which Ibn Ḥajar glosses as a slave woman or boy stolen from the war spoils ([Fatḥ al-Bārī](https://www.islamweb.net/ar/library/content/52/5589/))—as one of the items of booty a soldier might unlawfully take before distribution (Muslim 1831a)."
+      "comparison": "The sermon condemns stealing from the common war chest before the division of spoils, a grave sin in Islamic law. In its inventory of war booty, between “a bleating ewe” and “fluttering clothes,” the Prophet names “a Person crying loudly” (*nafsun lahā ṣiyāḥ*)—which Ibn Ḥajar glosses as a slave woman or boy stolen from the war spoils ([Fatḥ al-Bārī](https://www.islamweb.net/ar/library/content/52/5589/))—as one of the items of booty a soldier might unlawfully take before distribution (Muslim 1831a)."
     },
     "hawazin-captives": {
       "title": "One Event in 5 Texts: The Captives of Hawāzin, Returned by Soldiers ‘Willingly as a Favor’",
       "context": "Bukhārī: after the Battle of Ḥunayn, a delegation of Hawāzin, the tribe defeated there, now Muslims, asks for their captives and property back.",
       "hook": "Bukhārī records how the captives of Hawāzin were returned, in five texts filed under ten numbers. The tribe's delegation came as Muslims; the Prophet offered them their captives or their property, and asked the soldiers who held the captives as their shares to give them up as a favor or be paid from later booty.",
-      "takeaway": "Bukhārī's reports say the Prophet returned Hawāzin's captives after the tribe came as Muslims, once their holders agreed ‘willingly as a favor’ or were promised compensation from later booty; Ibn Kathīr puts the captives at six thousand women and children.",
+      "takeaway": "Bukhārī's reports say that after Hawāzin came as Muslims and chose their captives over their property, the Prophet offered compensation from later booty to any soldier wishing to keep his share, the soldiers answered ‘willingly as a favor’, and their leaders reported that all had agreed; Ibn Kathīr puts the captives at six thousand women and children.",
       "showcase": {
         "type": "timeline",
         "note": "5 texts under 10 numbers: 2584, 2608, 3132, 4319 and 7177 are Sunnah.com combined entries.",
@@ -1386,8 +1386,8 @@
     "master-duties": {
       "title": "6 Reports on Owners and Their Slaves: Earnings, Reward, Duty and False Accusation",
       "context": "Bukhārī: sayings about slaves and their owners, from Abū Hurayra; Abū Mūsā al-Ashʿarī, whom the Prophet sent to govern part of Yemen ([Bukhārī 4341](https://sunnah.com/bukhari:4341)); Ibn ʿUmar; and another Companion, ʿAbdallāh ibn Zamʿa.",
-      "hook": "Six sayings in Bukhārī concern the earnings of slave-women, a double reward for freeing and marrying one, a slave as guardian of his master's property, an owner who falsely accuses his slave, and a husband who lashes his wife ‘like a slave’. One line usually quoted with them is Abū Hurayra's own.",
-      "takeaway": "Bukhārī records the Prophet forbidding the earnings of slave-women (5348), warning an owner who slanders his slave of a flogging on the Day of Resurrection (6858), and comparing the lashing of a wife to that of a slave (4942); the upkeep line in 5355 is Abū Hurayra's own.",
+      "hook": "Six sayings in Bukhārī concern the earnings of slave-women, a double reward for freeing and marrying one, a slave as guardian of his master's property, an owner who falsely accuses his slave, and counsel against lashing a wife ‘like a slave’. One line usually quoted with them is Abū Hurayra's own.",
+      "takeaway": "Bukhārī records the Prophet forbidding the earnings of slave-women (5348), warning an owner who slanders his slave of a flogging on the Day of Resurrection (6858), and advising men not to lash a wife ‘like a slave’ (4942); the upkeep line in 5355 is Abū Hurayra's own.",
       "showcase": {
         "type": "facts",
         "note": "Bukhārī 5348: “by prostitution” is the translator's gloss; the Arabic reads the earnings of slave-women (kasb al-imāʾ).",

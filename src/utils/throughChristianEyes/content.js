@@ -117,7 +117,7 @@ export const SECTIONS = [
       {
         kind: 'entry',
         lead: 'Ibn Masʿūd',
-        text: ', the first of four men the Prophet named to learn the Qurʾān from ([Bukhārī 3808](/discover/quran-preservation#ibn-masud-muawwidhatayn)), held that Sūrahs 113 and 114 were not part of it ([Bukhārī 4977](/discover/quran-preservation#ibn-masud-muawwidhatayn)). In reports Ibn Ḥajar (al-Bukhārī’s chief commentator) calls authentic, he erased them from his copy: “they are not from Allah’s Book” ([Fatḥ al-Bārī](/discover/quran-preservation#ibn-masud-muawwidhatayn)).',
+        text: ', the first of four men the Prophet named to learn the Qurʾān from ([Bukhārī 3808](/discover/quran-preservation#ibn-masud-muawwidhatayn)), differed over Sūrahs 113 and 114: [Bukhārī 4977](/discover/quran-preservation#ibn-masud-muawwidhatayn) gives his words as “so-and-so”; in reports Ibn Ḥajar (al-Bukhārī’s chief commentator) calls authentic, he erased them from his copy: “they are not from Allah’s Book” ([Fatḥ al-Bārī](/discover/quran-preservation#ibn-masud-muawwidhatayn)).',
       },
       {
         kind: 'entry',
@@ -150,7 +150,7 @@ export const SECTIONS = [
       {
         kind: 'entry',
         lead: 'A rabbi on his own studies.',
-        text: ' Rabbi Eliezer (1st–2nd century; Talmud, [*Shabbat* 11a](https://www.sefaria.org/Shabbat.11a?lang=bi); [*Song of Songs Rabbah* 1:3](https://www.sefaria.org/Shir_HaShirim_Rabbah.1.3?lang=bi)): “If all the seas were ink, … the swamps were quills, the heavens and the earth were scrolls, and all people were scribes, they would not suffice to write the matters of Torah that I have learned.” **[Qurʾān 31:27](/quran/31/27/sources)**, as God’s speech: “Even if all the trees on the earth were pens, and the sea (were ink) – (and) extending it (were) seven seas after it – the words of God would (still) not give out.”',
+        text: ' Rabbi Eliezer (1st–2nd century, quoted in [*Song of Songs Rabbah* 1:3](https://www.sefaria.org/Shir_HaShirim_Rabbah.1.3?lang=bi), c. 6th century): “If all the seas were ink, … the swamps were quills, the heavens and the earth were scrolls, and all people were scribes, they would not suffice to write the matters of Torah that I have learned.” **[Qurʾān 31:27](/quran/31/27/sources)**, as God’s speech: “Even if all the trees on the earth were pens, and the sea (were ink) – (and) extending it (were) seven seas after it – the words of God would (still) not give out.”',
       },
       {
         kind: 'entry',
@@ -179,7 +179,7 @@ export const SECTIONS = [
       {
         kind: 'entry',
         lead: 'When revelation paused',
-        text: ', Muhammad “became so sad as we have heard that he intended several times to throw himself from the tops of high mountains”; the report says that each time, Gabriel appeared and calmed him ([Bukhārī 6982](/discover/origins-of-revelation#after-hira)).',
+        text: ', a passage added without a chain of narrators by the early narrator al-Zuhrī says Muhammad “became so sad as we have heard that he intended several times to throw himself from the tops of high mountains”, and that each time Gabriel appeared and calmed him ([Bukhārī 6982](/discover/origins-of-revelation#after-hira)).',
       },
       {
         kind: 'entry',
@@ -189,7 +189,7 @@ export const SECTIONS = [
       {
         kind: 'entry',
         lead: '[Qurʾān 22:52](/discover/origins-of-revelation#quran-22-52):',
-        text: ' with every messenger and prophet, “Satan cast (something) into his wishful thinking. But God cancels what Satan casts”—for Ibn ʿAbbās (in al-Bukhārī), “When he spoke, the Shaytan threw (some falsehood) into his speech”.',
+        text: ' with every earlier messenger and prophet, “Satan cast (something) into his wishful thinking. But God cancels what Satan casts”—for Ibn ʿAbbās (in al-Bukhārī’s chapter heading on 22:52, without a chain), “When he spoke, the Shaytan threw … into his speech, but Allah abolished that which the Shaytan threw in”.',
       },
       {
         kind: 'answer',
@@ -256,25 +256,25 @@ export const SECTIONS = [
       { kind: 'deeper', link: 'claims', label: 'His divinity, verse by verse', side: 'right', pdfSize: 0.60, slidesSize: 42 },
       {
         kind: 'list',
-        lead: 'His first followers worshipped him as God, long before Nicaea (325).',
+        lead: 'Early Christians worshipped him as God, long before Nicaea (325).',
         text: ' Friends, enemies and the ground itself agree:',
         items: [
-          'Ignatius, bishop of Antioch, on his way to martyrdom, c. AD 107: “our God, Jesus Christ” ([Ephesians 18](/discover/divinity-timeline#witness-ignatius_epistles)).',
-          'Pliny, a Roman governor, c. AD 112: Christians sang “a hymn to Christ as to a god” ([Letters 10.96](/discover/divinity-timeline#witness-pliny_epistles_10_96)).',
+          'Ignatius, bishop of Antioch, on his way to martyrdom, c. AD 107–115: “our God, Jesus Christ” ([To the Romans 3.3](/discover/divinity-timeline#witness-ignatius_epistles)).',
+          'Pliny, a Roman governor prosecuting Christians, c. AD 112: they sang “a hymn to Christ as to a god” ([Letters 10.96](/discover/divinity-timeline#witness-pliny_epistles_10_96)).',
           '[A Roman wall-carving](/discover/divinity-timeline#event-alexamenos_graffito) mocking a Christian before a crucified figure, c. AD 200: “Alexamenos worships [his] god.”',
-          '[A prayer hall at Megiddo](/discover/divinity-timeline#event-megiddo_mosaic), c. AD 230: a table offered “to God Jesus Christ”.',
+          '[A prayer hall at Megiddo](/discover/divinity-timeline#event-megiddo_mosaic), sealed c. AD 305 (excavators: c. AD 230): a table offered “to God Jesus Christ”.',
         ],
       },
       { kind: 'deeper', link: 'divinity', label: 'Inscriptions, papyri and worship before Nicaea', side: 'left', pdfSize: 0.60, slidesSize: 42 },
       {
         kind: 'entry',
-        lead: 'His death on the cross is history, told by enemies of Christianity who had no reason to invent it.',
-        text: ' Tacitus, Roman historian, c. AD 116: “Christus… suffered the extreme penalty during the reign of Tiberius at the hands of one of our procurators, Pontius Pilatus” ([Annals 15.44](/discover/extrabiblical-evidence-for-jesus#evidence-tacitus-annals-15-44)). The Babylonian Talmud: “On the eve of Passover they hanged Yeshu the Nazarene” ([Sanhedrin 43a](/discover/extrabiblical-evidence-for-jesus#evidence-babylonian-talmud-sanhedrin-43a)). The Qurʾān, some 600 years after Jesus: “they did not kill him, nor did they crucify him” ([4:157](/quran/4/157/tafsir/tabari)).',
+        lead: 'His death on the cross is history, told by critics of Christianity who had no reason to invent it.',
+        text: ' Tacitus, Roman historian, c. AD 116: “Christus… suffered the extreme penalty during the reign of Tiberius at the hands of one of our procurators, Pontius Pilatus” ([Annals 15.44](/discover/extrabiblical-evidence-for-jesus#evidence-tacitus-annals-15-44)). Lucian, Greek satirist, c. AD 165–170, mocks Christians who “worship the crucified sage” ([Peregrinus 13](/discover/extrabiblical-evidence-for-jesus#evidence-lucian-peregrinus)). The Qurʾān, some 600 years after Jesus: “they did not kill him, nor did they crucify him” ([4:157](/quran/4/157/tafsir/tabari)).',
       },
-      { kind: 'deeper', link: 'history', label: 'Roman and Jewish sources on Jesus', side: 'right', pdfSize: 0.60, slidesSize: 42 },
+      { kind: 'deeper', link: 'history', label: 'Roman, Greek and Jewish sources on Jesus', side: 'right', pdfSize: 0.60, slidesSize: 42 },
       {
         kind: 'answer',
-        text: 'Jesus claimed what belongs to God, died on the cross under Pontius Pilate, and rose from the dead on the third day ([1 Corinthians 15:3–8](/bible/1cor/15#3))—and the witnesses who saw Him risen went to their deaths proclaiming Him Lord and God. That is why we worship Him.',
+        text: 'Jesus claimed what belongs to God, died on the cross under Pilate, and rose on the third day, appearing to witnesses ([1 Corinthians 15:3–8](/bible/1cor/15#3)). Two of those witnesses, Peter and Jesus’s brother James, were later put to death ([1 Clement 5](https://www.newadvent.org/fathers/1010.htm); [Josephus, Antiquities 20.9.1](/discover/extrabiblical-evidence-for-jesus#evidence-josephus-antiquities-20-9-1)), and early Christians worshipped Him as God under threat of death ([Ignatius](/discover/divinity-timeline#witness-ignatius_epistles); [Pliny, Letters 10.96](/discover/divinity-timeline#witness-pliny_epistles_10_96)). That is why we worship Him.',
       },
     ],
   },

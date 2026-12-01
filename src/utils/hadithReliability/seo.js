@@ -56,7 +56,7 @@ export const SEO_CASES = {
   "farewell_sermon_bequest_three_versions": {
     "slug": "farewell-sermon-versions",
     "title": "What Did the Prophet Bequeath in the Farewell Sermon?",
-    "description": "Sahih Muslim records 'the Book of God' and 'the Book of God and my household'; 'and my Sunnah' appears in Malik's Muwatta without a chain."
+    "description": "Sahih Muslim records 'the Book of God' and 'the Book of God and my household'; 'and the Sunnah of His Prophet' appears in Malik's Muwatta without a chain."
   },
   "early_prohibitions_burning_umayyad_coercion": {
     "slug": "bans-on-writing-hadith",
@@ -66,7 +66,7 @@ export const SEO_CASES = {
   "quranic_epistemology_vs_ilm_al_rijal_and_zann": {
     "slug": "ilm-al-rijal-vs-quran",
     "title": "Certainty or Probability? Classical Views on Hadith",
-    "description": "Al-Shafi'i, al-Ghazali and Ibn al-Salah said single-chain reports yield probable belief (zann), read here beside Quran 9:101 and 10:36."
+    "description": "Al-Shafi'i and al-Ghazali said single-chain reports yield probable belief (zann), a baseline Ibn al-Salah also cites, read beside Quran 9:101 and 10:36."
   },
   "unfulfilled_eschatological_horizon_800ce_cutoff": {
     "slug": "hour-before-boy-grows-old",
@@ -76,7 +76,7 @@ export const SEO_CASES = {
   "second_fitnah_eschatology_ibn_al_zubayr": {
     "slug": "army-swallowed-by-desert",
     "title": "The Army Swallowed by the Desert (Muslim 2882-2884)",
-    "description": "In Sahih Muslim 2882-2884, people in Ibn al-Zubayr's Mecca apply the report of an army swallowed by the desert to their day; Bukhari 2118 omits that setting."
+    "description": "Muslim 2882-2884 sets the desert-army report in Ibn al-Zubayr's Mecca (denied in 2883b); Ibn Majah 4063 says 'we thought' it was al-Hajjaj; Bukhari 2118 omits it."
   },
   "constantinople_and_basra_banu_qantura_traditions": {
     "slug": "basra-constantinople-prophecies",
@@ -106,7 +106,7 @@ export const SEO_CASES = {
   "sahifat_ali_divergent_scrolls_and_mount_thawr": {
     "slug": "mount-thawr-in-medina",
     "title": "Ali's Scroll and Mount Thawr in Sahih Muslim 1370a",
-    "description": "Five chains give different contents for the scroll in Ali's scabbard; Muslim 1370a names Mount Thawr, while Bukhari 1870 reads 'such-and-such.'"
+    "description": "Four chains give differing contents for Ali's short scroll (in his scabbard in three); Muslim 1370a names Mount Thawr, while Bukhari 1870 reads 'such-and-such.'"
   },
   "editorial_redaction_cave_hira_and_ten_promised_paradise": {
     "slug": "cave-hira-story-hadith",
@@ -115,13 +115,13 @@ export const SEO_CASES = {
   },
   "empirical_proof_of_retrojection_raf_across_compilations": {
     "slug": "scholar-quotes-become-hadith",
-    "title": "Sayings in Early Collections and Later Prophetic Chains",
-    "description": "The early Musannaf of Abd al-Razzaq records some sayings as al-Zuhri's or a Companion's; later collections such as Bukhari 7118 attribute them to the Prophet."
+    "title": "Scholar and Companion Sayings Beside Prophetic Chains",
+    "description": "Abd al-Razzaq's early Musannaf records the Hijaz fire saying as al-Zuhri's words, while Bukhari 7118 attributes it to the Prophet; also compares Bukhari 5427."
   },
   "green_arabia_hadith_classical_raf_doubt_and_translation_shift": {
     "slug": "green-arabia-hadith",
     "title": "How Classical Scholars Read the 'Green Arabia' Hadith",
-    "description": "Sufyan al-Thawri was unsure Suhayl attributed Sahih Muslim 157c to the Prophet, and classical commentators read its verb ta'ud as 'becomes.'"
+    "description": "Sahih Muslim 157c passes through one narrator whose memory an illness altered; Ibn Hibban read 'becoming,' al-Qurtubi cultivation, and al-Nawawi neglected land."
   },
   "hafs_ibn_sulayman_rijal_condemnation": {
     "slug": "hafs-ibn-sulayman",

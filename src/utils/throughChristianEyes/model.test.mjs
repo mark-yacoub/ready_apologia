@@ -176,6 +176,20 @@ test('Print HTML and Slides runs compile cleanly from content.js with 100% secti
   });
 });
 
+test('Print HTML and Slides runs compile single and semicolon-separated multi-link citations consistently', () => {
+  const sample = 'Witnesses ([1 Corinthians 15:3–8](/bible/1cor/15#3)) and ([Ignatius](/a); [Pliny, Letters 10.96](/b)).';
+  const printHtml = compilePrintInline(sample);
+  assert.equal(
+    printHtml,
+    'Witnesses <cite>(1 Corinthians 15:3–8)</cite> and <cite>(Ignatius; Pliny, Letters 10.96)</cite>.',
+  );
+  const slideRuns = compileSlidesRuns(sample);
+  assert.deepEqual(
+    slideRuns.filter((r) => r.s === 'c').map((r) => r.t),
+    ['(1 Corinthians 15:3–8)', '(Ignatius; Pliny, Letters 10.96)'],
+  );
+});
+
 test('pure-Node QR PNG encoder emits a valid lossless indexed PNG without spawning Chrome', () => {
   const png = encodeQrPng('https://readyapologia.com/discover/quran-preservation');
   assert.deepEqual([...png.subarray(0, 8)], [137, 80, 78, 71, 13, 10, 26, 10]); // PNG magic bytes

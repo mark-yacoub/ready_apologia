@@ -90,6 +90,18 @@ export const PRE_610_MSS = {
   '042': '6th century',
 };
 
+/**
+ * Supplemental replacement leaves (`Suppl` in the scan filename) were written by a later hand than
+ * the main codex — for example, Codex Washingtonianus (032)'s first quire of John (1:1–5:11) is a
+ * 7th-century replacement quire (`032_57r Suppl.jpg`), not part of the late 4th–5th century codex.
+ * Both the filename rule and the explicit per-verse exclusion keep such leaves out of pre-610 counts
+ * and carousels while leaving the codex's original-hand leaves (e.g. Mark 15:39, Matthew 28:19) in.
+ */
+export const SUPPLEMENTAL_SCAN_RE = /(?:^|[\s_-])suppl(?:$|[\s_.-])/i;
+export const PRE_610_EXCLUDED_BY_VERSE = {
+  jn_1_1: new Set(['032']),
+};
+
 // ---- routes (every internal href includes BASE) -------------------------------------------------
 export const discoverHref = () => `${BASE}/discover`;
 /** Qurʾān verse → this site's tafsir page (the playbook's single Qurʾān link target). */

@@ -108,7 +108,8 @@ test('Droge text in copy.js matches the repo translation the /quran pages use', 
 
 test('every flow_stage has a stage label, and labels for unknown stages fail', () => {
   for (const t of themes) {
-    for (const s of t.orthodox_sources) assert.ok(CONFIG.ITEMS[t.theme].copy.stageLabels[s.flow_stage], `${t.theme}: "${s.flow_stage}"`);
+    const extra = CONFIG.ITEMS[t.theme].copy.extraSources || [];
+    for (const s of [...t.orthodox_sources, ...extra]) assert.ok(CONFIG.ITEMS[t.theme].copy.stageLabels[s.flow_stage], `${t.theme}: "${s.flow_stage}"`);
   }
   const bad = clone(CONFIG.ITEMS);
   bad.Theme_09_Fasting_Relaxations.copy.stageLabels['9. Not a stage'] = 'x';
@@ -175,12 +176,15 @@ test('all hrefs are https:// or site-relative (/ or #)', () => {
   assert.ok(!hrefs.some(h => /sunnah\.com\/nasai:3169/.test(h)), 'Nasāʾī 3169 is not the cited report');
 });
 
-test('counts match the data: 87 source cards, 89 citations once compound refs are split', () => {
-  const sources = themes.reduce((n, t) => n + t.orthodox_sources.length, 0);
+test('counts match the data (+ extraSources): 88 source cards, 90 citations once compound refs are split', () => {
+  const extraCount = Object.values(CONFIG.ITEMS).reduce((n, c) => n + (c.copy.extraSources?.length || 0), 0);
+  const sources = themes.reduce((n, t) => n + t.orthodox_sources.length, 0) + extraCount;
   assert.equal(model.counts.sources, sources);
-  assert.equal(sources, 87);
-  assert.equal(model.counts.citations, 89);
-  const nonEmptyArabic = themes.flatMap(t => t.orthodox_sources).filter(s => cleanSource(s).arabic).length;
+  assert.equal(sources, 88);
+  assert.equal(model.counts.citations, 90);
+  const populatedArabicFixes = Object.values(CONFIG.QUOTE_FIXES).flat().filter(f => f.field === 'arabic' && f.find === '' && f.replace).length;
+  const extraArabic = Object.values(CONFIG.ITEMS).flatMap(c => c.copy.extraSources || []).filter(s => cleanSource(s).arabic).length;
+  const nonEmptyArabic = themes.flatMap(t => t.orthodox_sources).filter(s => cleanSource(s).arabic).length + populatedArabicFixes + extraArabic;
   assert.equal(model.counts.arabic, nonEmptyArabic);
 });
 
@@ -278,14 +282,71 @@ test('nested source quotes inside a showcase <q> render as ‘…’ (display on
 });
 
 test('a restoring quote fix already applied upstream fails the build (no doubled sentence)', () => {
-  const key = Object.keys(CONFIG.QUOTE_FIXES).find(k => CONFIG.QUOTE_FIXES[k].some(f => f.replace && f.replace.includes(f.find)));
+  const key = Object.keys(CONFIG.QUOTE_FIXES).find(k => CONFIG.QUOTE_FIXES[k].some(f => f.find && f.replace && f.replace.includes(f.find)));
   assert.ok(key, 'expected at least one restoring quote fix');
   const [theme, src] = key.split(':');
-  const fx = CONFIG.QUOTE_FIXES[key].find(f => f.replace && f.replace.includes(f.find));
+  const fx = CONFIG.QUOTE_FIXES[key].find(f => f.find && f.replace && f.replace.includes(f.find));
   const d = clone(data);
   const s = d.dataset.find(x => x.theme === theme).orthodox_sources[Number(src)];
   s[fx.field || 'english'] = s[fx.field || 'english'].split(fx.find).join(fx.replace);
   assert.throws(() => buildModel(d, CONFIG), /already applied upstream/);
+});
+
+test('extraSources and empty-field quoteFixes match repo Qurʾān corpora and fail once absorbed upstream', () => {
+  const droge = JSON.parse(fs.readFileSync('src/data/quran/english/droge_translation.json', 'utf8'));
+  const s66 = JSON.parse(fs.readFileSync('src/data/quran/arabic/surahs/66.json', 'utf8')).verses;
+  const s33 = JSON.parse(fs.readFileSync('src/data/quran/arabic/surahs/33.json', 'utf8')).verses;
+  const card = (theme, i) => {
+    const it = model.items.find(x => x.theme === theme);
+    return [...it.sources.open, ...it.sources.drawer].flatMap(c => [c, ...c.nested]).find(c => c.index === i);
+  };
+  // Theme_04 src[3]: full 66:1–5 English + Arabic
+  const c66 = card('Theme_04_Safe_Harbor_Oaths', 3);
+  assert.equal(c66.reference, 'Qurʾān 66:1–5');
+  assert.equal(c66.english, [1, 2, 3, 4, 5].map(a => droge[`66:${a}`].text).join(' '));
+  assert.equal(c66.arabic, [1, 2, 3, 4, 5].map(a => s66[String(a)]).join(' * '));
+  // Theme_06 src[4]: standalone 33:53 English + Arabic
+  const c33 = card('Theme_06_Etiquette_Interventions', 4);
+  assert.equal(c33.reference, 'Qurʾān 33:53');
+  assert.equal(c33.english, droge['33:53'].text);
+  assert.equal(c33.arabic, s33['53']);
+  // Theme_08 src[9]: full Droge 24:6–9 including 24:8–9 counter-oaths
+  const c24 = card('Theme_08_Aisha_Ifk', 9);
+  for (const v of ['24:6', '24:7', '24:8', '24:9']) assert.ok(c24.english.includes(droge[v].text), `missing Droge ${v}`);
+  // Theme_07 src[12,13,14]: Arabic matns match sahih_fulltext.json for wāfaqtu rabbī / wāfaqanī rabbī
+  const sf = JSON.parse(fs.readFileSync('src/data/hadith/sahih_fulltext.json', 'utf8'));
+  const normAr = s => s.replace(/\u200f/g, '').replace(/\s+/g, ' ').replace(/\s+\./g, '.').trim();
+  const c402 = card('Theme_07_Umar_Hijab', 12);
+  const c4483 = card('Theme_07_Umar_Hijab', 13);
+  const c2399 = card('Theme_07_Umar_Hijab', 14);
+  assert.ok(normAr(sf['bukhari:402'].arabic).includes(c402.arabic), 'Bukhari 402 Arabic mismatch');
+  assert.ok(c402.arabic.includes('وَافَقْتُ رَبِّي فِي ثَلاَثٍ'));
+  assert.ok(normAr(sf['bukhari:4483'].arabic).includes('وَافَقْتُ اللَّهَ فِي ثَلاَثٍ ـ أَوْ وَافَقَنِي رَبِّي فِي ثَلاَثٍ ـ'));
+  assert.ok(c4483.arabic.includes('وَافَقْتُ اللَّهَ فِي ثَلاَثٍ ـ أَوْ وَافَقَنِي رَبِّي فِي ثَلاَثٍ ـ'));
+  assert.ok(normAr(sf['muslim:6206'].arabic).includes(c2399.arabic), 'Muslim 2399a Arabic mismatch');
+  assert.ok(c2399.arabic.includes('وَافَقْتُ رَبِّي فِي ثَلاَثٍ'));
+  // Theme_12 src[3]: Muslim 1478 Arabic matn + literal Arabic glosses for bint Khārijah / she
+  const c1478 = card('Theme_12_Wives_Demanding_Wealth', 3);
+  assert.ok(normAr(sf['muslim:3690'].arabic).includes(c1478.arabic), 'Muslim 1478 Arabic mismatch');
+  assert.ok(c1478.arabic.includes('بِنْتَ خَارِجَةَ سَأَلَتْنِي النَّفَقَةَ'));
+  assert.ok(c1478.english.includes('daughter of Khadija [Ar. bint Khārijah] when you [Ar. she] asked me some money'));
+  // Upstream-absorption checks
+  const dAr = clone(data);
+  dAr.dataset.find(x => x.theme === 'Theme_04_Safe_Harbor_Oaths').orthodox_sources[3].arabic = c66.arabic;
+  assert.throws(() => buildModel(dAr, CONFIG), /already applied upstream/);
+  const dEx = clone(data);
+  dEx.dataset.find(x => x.theme === 'Theme_06_Etiquette_Interventions').orthodox_sources.push({
+    flow_stage: '2b. The Revelation: Quran 33:53', reference: 'Quran 33:53', english: c33.english, arabic: c33.arabic,
+  });
+  assert.throws(() => buildModel(dEx, CONFIG), /already applied upstream/);
+});
+
+test('known upstream Sunnah.com OCR typos are fixed in rendered cards', () => {
+  const all = model.items.flatMap(it => [...it.sources.open, ...it.sources.drawer].flatMap(c => [c, ...c.nested]));
+  const joined = all.map(c => c.english).join('\n');
+  for (const typo of ['may peace te upon him', 'whom you right hands posses', 'not put in down', 'daughter ofKhadija', 'mav peace', 'Holy Piophet', 'what wakes you weep', 'Ceasar and Closroes', 'if youhave']) {
+    assert.ok(!joined.includes(typo), `OCR typo still rendered: "${typo}"`);
+  }
 });
 
 test('a ref fix whose target the dataset now cites fails the build', () => {

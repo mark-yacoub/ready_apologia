@@ -39,7 +39,7 @@ export const PAGE_FRAMING = Object.freeze({
     {
       tier: 'tier-b',
       bodyMarkdown:
-        'Directs communal **prayer, liturgical hymnody, or exclusive divine prerogatives** (such as YHWH’s oath in [Isaiah 45:23](/bible/is/45#23) or “First and Last” in [Isaiah 44:6](/bible/is/44#6)) to Jesus without applying the noun `θεός` directly on the preserved object—including Pliny’s *quasi deo* report, *Marana tha*, [1 Corinthians 8:6](/bible/1cor/8#6), [Philippians 2:6–11](/bible/phil/2#6), the Frankfurt silver foil, Dura-Europos petitions, the Pereire gem, **𝔓98**, and the Oxyrhynchus hymn.',
+        'Directs communal **prayer, liturgical hymnody, or exclusive divine prerogatives** (such as YHWH’s oath in [Isaiah 45:23](/bible/is/45#23) or “First and Last” in [Isaiah 44:6](/bible/is/44#6)) to Jesus without applying the noun `θεός` directly on the preserved object—including Pliny’s *quasi deo* report, *Marana tha*, [1 Corinthians 8:6](/bible/1cor/8#6), [Philippians 2:6–11](/bible/phil/2#6), the Frankfurt silver foil, Dura-Europos petitions, the Pereire gem, **𝔓98** (fragmentary; “First and Last” restored), and the Oxyrhynchus hymn.',
     },
     {
       tier: 'tier-c',
@@ -59,14 +59,14 @@ export const TIMELINE_SHOWCASE = Object.freeze({
       date: 'AD 30–62',
       label: 'First-Century Prayer & Creedal Hymns',
       detail:
-        'the Palestinian Aramaic prayer *Marana tha* (1 Cor 16:22), the reformulated *Shema* (1 Cor 8:6), and the *Carmen Christi* hymn (Phil 2:6–11) are attested in, or predate, Paul’s letters.',
+        'The Palestinian Aramaic prayer *Marana tha* (1 Cor 16:22), the reformulated *Shema* (1 Cor 8:6), and the *Carmen Christi* hymn (Phil 2:6–11) are attested in, or predate, Paul’s letters.',
       href: '#first-century-creeds',
     },
     {
       date: 'c. AD 100–250',
       label: 'Early Papyri & Palatine Graffito',
       detail:
-        'Papyri 𝔓66, 𝔓75, and 𝔓46 (𝔓 = New Testament papyrus siglum) transmit divine titles written as *nomina sacra*, 𝔓98 preserves “First and Last” (Rev 1:17–18), 𝔓52 (Rylands fragment of John 18) and 𝔓104 attest second-century circulation of the Gospels, and Rome’s Palatine graffito (c. AD 200) mocks worship of a crucified god.',
+        'Papyri 𝔓66, 𝔓75, and 𝔓46 (𝔓 = New Testament papyrus siglum) transmit divine titles written as *nomina sacra*, 𝔓98 preserves fragmentary left-edge lines of Revelation 1:13–2:1 (with “First and Last” in 1:17 restored across a gap, or lacuna), 𝔓52 (Rylands fragment of John 18) and 𝔓104 attest second-century circulation of the Gospels, and Rome’s Palatine graffito (c. AD 200) mocks worship of a crucified god.',
       href: '#earliest-biblical-papyri',
     },
     {
@@ -390,7 +390,7 @@ export const SECTIONS = Object.freeze([
         '1. **Methodological precision on hand ranges:** As Nongbri emphasizes, paleography compares undated bookhands with dated documentary papyri and yields probability windows of several decades rather than exact calendar years; later scribes also copied *nomina sacra* by trained habit.\n' +
         '2. **Critique of theological palaeography & documentary anchors:** Greek paleographers **Pasquale Orsini and Willy Clarysse** (*“Early New Testament Manuscripts and Their Dates: A Critique of Theological Palaeography,”* *ETL* 88 [2012], pp. 443–474, final summary table) rejected proposed dates earlier than AD 125 and moved several manuscripts later, while assigning second- or third-century windows to **𝔓104** (AD 100–200), **𝔓52** (AD 125–175), **𝔓98** (AD 200–250), **𝔓46** (AD 200–225), **𝔓66** (AD 200–250), and **𝔓75** (AD 200–250); independently, **𝔓10** (*P.Oxy.* II 209) sits inside a dated archival bundle of **c. AD 316** (**AnneMarie Luijendijk**, *JBL* 129 [2010]).\n' +
         '3. **Origin of the four-term sacred register:** Irrespective of the habits of later copyists, the second-century standardization of the core four-noun contraction set (**Θ̅Ϲ̅** *Theos*, **Κ̅Ϲ̅** *Kyrios*, **Ι̅Η̅Ϲ̅** *Iēsous*, and **Χ̅Ϲ̅** *Christos*) across early Christian centers visually grouped Jesus’s personal name and messianic title with `Θεός` and `Κύριος` (**Larry W. Hurtado**, *The Earliest Christian Artifacts*, 2006, ch. 3).\n' +
-        '4. **Scope vs. limits of extant papyri:** Individual verses show second- and third-century textual variation, such as `[ὁ] μονογενὴς Θ̅Ϲ̅` (`μονογενὴς Θ̅Ϲ̅` in **𝔓66**, `ὁ μονογενὴς Θ̅Ϲ̅` in **𝔓75**, `[ὁ] μονογενὴς θεός` in NA28) versus `ὁ μονογενὴς υἱός` (Old Latin, Curetonian Syriac, Alexandrinus; **Bart D. Ehrman**, 1993; 2nd ed. 2011, ch. 2) at [John 1:18](/bible/jn/1#18). Nevertheless, the one or two pre-Nicene papyri that preserve each key passage (**𝔓46** for [Philippians 2:6–11](/bible/phil/2#6), [1 Corinthians 8:6](/bible/1cor/8#6), [Colossians 1:16–20](/bible/col/1#16), and Hebrews 1:8; **𝔓66** and **𝔓75** for [John 1:1](/bible/jn/1#1); **𝔓98**, fragmentarily, for [Revelation 1:17–18](/bible/rv/1#17)) attest the same high-Christology wording found in later manuscripts, within the paleographical date ranges noted above.',
+        '4. **Scope vs. limits of extant papyri:** Individual verses show second- and third-century textual variation, such as `[ὁ] μονογενὴς Θ̅Ϲ̅` (`μονογενὴς Θ̅Ϲ̅` in **𝔓66**, `ὁ μονογενὴς Θ̅Ϲ̅` in **𝔓75**, `[ὁ] μονογενὴς θεός` in NA28) versus `ὁ μονογενὴς υἱός` (Old Latin, Curetonian Syriac, Alexandrinus; **Bart D. Ehrman**, 1993; 2nd ed. 2011, ch. 2) at [John 1:18](/bible/jn/1#18), and fragmentary witnesses such as **𝔓98** attest early circulation of [Revelation 1:13–2:1](/bible/rv/1#13) with “First and Last” in [1:17](/bible/rv/1#17) restored by line-length count across a right-hand gap (lacuna). Nevertheless, the surviving pre-Nicene papyri that physically preserve key Christological passages (**𝔓46** for [Philippians 2:6–11](/bible/phil/2#6), [1 Corinthians 8:6](/bible/1cor/8#6), [Colossians 1:16–20](/bible/col/1#16), and Hebrews 1:8; **𝔓66** and **𝔓75** for [John 1:1](/bible/jn/1#1)) transmit substantially the same Greek wording found in later manuscripts within those paleographical date ranges.',
     }),
   },
 

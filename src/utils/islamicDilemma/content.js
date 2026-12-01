@@ -14,6 +14,7 @@
  *      source: { tafsir: 'ibn_kathir'|'tabari', key } → substring of the repo tafsir JSON
  *      source: { nasb: 'book', ch, v | [v, …] }       → NASB data in src/data/scripture/nasb
  *      source: { droge: 'S:A' | ['S:A', …] }          → src/data/quran/english/droge_translation.json
+ *      source: { nickel: 'S:A' }                      → src/data/quran/commentary/nickel_annotations.json
  *    `…` marks an omission: each part between ellipses must appear, in order. `model.test.mjs`
  *    enforces all of this. `q` = Qurʾān reference "S:A" (links to al-Ṭabarī).
  *  - Words quoted inside our own sentences use “…” (curly double quotes), so the tone gate can tell
@@ -40,9 +41,9 @@ export const LABELS = {
   chipTabari: 'al-Ṭabarī on {ref}',
   chipContext: 'Read {ref} in context',
   chipBible: 'Open {ref}',
-  chipMss: 'All {m} manuscripts on this site',
-  countChip: '{n} copies on this site are dated before 610',
-  scansSummary: 'See the scans of these {n} copies older than 610',
+  chipMss: 'All {m} manuscripts of {ref}',
+  countChip: '{n} copies of {ref} on this site are dated before 610',
+  scansSummary: 'See the scans of these {n} copies of {ref}',
   scansLoading: 'Loading the scans…',
   timelineCaption: 'Timeline',
   timelineAria: 'Dated New Testament copies and the years of the first revelation and of Sūrat al-Māʾida',
@@ -413,13 +414,13 @@ export const TEXT_HISTORY = {
     {
       scholar: 'Ibn ʿAbbās (in Ṣaḥīḥ al-Bukhārī)',
       deathAh: null,
-      work: 'd. 687 · chapter heading in al-Bukhārī (d. 870), Book of Tawḥīd, ch. 55, quoted by Ibn Kathīr on 3:78',
+      work: "d. 687 · the Prophet's cousin · chapter heading in al-Bukhārī (d. 870), Book of Oneness (*Tawḥīd*), ch. 55, quoted by Ibn Kathīr on 3:78",
       position: 'Meaning distorted, wording kept',
       quoteLead: "Ibn Kathīr's report of it:",
       quote: { text: '…none among Allah’s creation can remove the Words of Allah from His Books, they alter and distort their apparent meanings.', source: { tafsir: 'ibn_kathir', key: '3:78' } },
       arabic: 'وليس أحد من خلق الله يزيل لفظ كتاب من كتب الله ، لكنهم يحرفونه : يتأولونه على غير تأويله',
       ref: { label: 'Ibn Kathīr on 3:78', target: 'ibnkathir://3/78' },
-      moreRefs: [{ label: 'Bukhārī, Book of Tawḥīd, ch. 55', target: 'https://sunnah.com/bukhari:7553' }],
+      moreRefs: [{ label: 'Bukhārī, Book of Oneness (Tawḥīd), ch. 55', target: 'https://sunnah.com/bukhari:7553' }],
     },
     {
       scholar: 'Wahb ibn Munabbih',
@@ -456,8 +457,8 @@ export const TEXT_HISTORY = {
       position: 'Wording changed',
       paraphrase: "Argued that the Torah and the four Gospels held by Jews and Christians had been altered in their wording, pointing to passages such as the account of Moses' death at the end of Deuteronomy (34:5) and differences between the genealogies of Jesus in Matthew 1 and Luke 3.",
       support: {
-        lead: 'A. J. Droge’s study note on 5:43 (*The Qurʾān: A New Annotated Translation*, 2013) says',
-        quote: { text: 'Many scholars locate the first major development of the accusation in the writings of Ibn Ḥazm (d. 1064) of Cordoba.', source: { droge: '5:43' } },
+        lead: 'Gordon Nickel, a scholar of early Qurʾān commentaries (*The Quran with Christian Commentary*, 2020), writes:',
+        quote: { text: 'Many scholars locate the first major development of the accusation in the writings of Ibn Ḥazm (d. 1064) of Cordoba.', source: { nickel: '5:43' } },
       },
       ref: null,
     },
@@ -509,7 +510,7 @@ export const TEXT_HISTORY = {
 
 /** §5 intro. Answer headings and bodies are md-derived and live in overrides.js (ANSWERS). */
 export const ANSWERS = {
-  introMd: 'Three answers are common among Muslim writers: that the Injīl given to Jesus was not the four Gospels, that the Qurʾān confirms the original revelation rather than the later copies, and that Paul or the Council of Nicaea changed the Gospel before Islam. If any of them holds, the verses in section 1 do not point to the Gospel Christians had, so each is stated in its defenders\' words and tested against the texts.',
+  introMd: 'Three answers are common among Muslim writers: that the Gospel (*Injīl*) given to Jesus was not the four Gospels, that the Qurʾān confirms the original revelation rather than the later copies, and that Paul or the Council of Nicaea changed the Gospel before Islam. If any of them holds, the verses in section 1 do not point to the Gospel Christians had, so each is stated in its defenders\' words and tested against the texts.',
 };
 
 /** §6 Sources, references, further reading and the closing. */

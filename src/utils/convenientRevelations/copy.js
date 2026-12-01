@@ -849,7 +849,7 @@ export const ITEMS = {
       "1. The Context (The Problem/Complaint)": "Ḥafṣah’s complaint, in a weak report (al-ʿAwfī) that Ibn Kathīr lists",
       "2. The Oath": "Anas’s report on the concubine he forbade himself (al-Nasāʾī 3959, sound chain)",
       "3. The Secret Disclosed": "An early commentator, Qatādah, in al-Ṭabarī: the secret told",
-      "4. The Revelation": "The verses on the oath (66:1–2)",
+      "4. The Revelation": "The verses on the oath and the wives (66:1–5)",
       "5. Implementation": "The Prophet’s cousin Ibn ʿAbbās, in al-Ṭabarī: the oath expiated",
       "6. Alternate Hadith Context (The Honey Trick)": "The honey report (Bukhārī 6691), Ibn Kathīr’s preferred view"
     },
@@ -900,6 +900,22 @@ export const ITEMS = {
         "replace": "and they both used to help each other against the wives of the Prophet, may Allah bless him and grant him peace. God made lawful what he had forbidden himself, he was ordered to expiate his oath, and he was rebuked for it.",
         "reason": "factcheck T04 src[2]: Qatādah's report is cut before «فأحلّ الله له ما حرَّم على نفسه، فأُمر أن يكفر عن يمينه، وعوتب في ذلك» (verified in tafsir_tabari_arabic.json 66:1); restored with the factcheck's translation.",
         "sourceUrl": "https://quran.ksu.edu.sa/tafseer/tabary/sura66-aya1.html"
+      },
+      {
+        "src": 3,
+        "field": "english",
+        "find": "God is your Protector. He is the Knowing, the Wise.",
+        "replace": "God is your Protector. He is the Knowing, the Wise. When the prophet confided a (certain) story to one of his wives, and when she informed (another) about it and God disclosed it to him, he made known part of it, and avoided a part. And when he informed her about it, she said, ‘Who informed you of this?’ He said, ‘The Knowing (and) the Aware informed me.’ If both of you turn to God (in repentance), both your hearts are (well) inclined, but if both of you support each other against him, surely God – He is his Protector, and Gabriel (too), and the righteous among the believers, and beyond that the angels are (his) supporters. It may be that, if he divorces you, his Lord will give him in exchange better wives than you – women who have submitted, believing, obedient, repentant, worshipping, fasting – (both) previously married and virgins.",
+        "reason": "Review R3-1: provenance, hook, takeaway and comparing rely on 66:3–5 (the secret and the warning to the wives), while src[3] stopped at 66:2. Restored verbatim from Droge (src/data/quran/english/droge_translation.json) for 66:1–5.",
+        "sourceUrl": "/quran/66/1/tafsir/tabari"
+      },
+      {
+        "src": 3,
+        "field": "arabic",
+        "find": "",
+        "replace": "يَـٰٓأَيُّهَا ٱلنَّبِيُّ لِمَ تُحَرِّمُ مَآ أَحَلَّ ٱللَّهُ لَكَۖ تَبۡتَغِي مَرۡضَاتَ أَزۡوَٰجِكَۚ وَٱللَّهُ غَفُورٞ رَّحِيمٞ * قَدۡ فَرَضَ ٱللَّهُ لَكُمۡ تَحِلَّةَ أَيۡمَٰنِكُمۡۚ وَٱللَّهُ مَوۡلَىٰكُمۡۖ وَهُوَ ٱلۡعَلِيمُ ٱلۡحَكِيمُ * وَإِذۡ أَسَرَّ ٱلنَّبِيُّ إِلَىٰ بَعۡضِ أَزۡوَٰجِهِۦ حَدِيثٗا فَلَمَّا نَبَّأَتۡ بِهِۦ وَأَظۡهَرَهُ ٱللَّهُ عَلَيۡهِ عَرَّفَ بَعۡضَهُۥ وَأَعۡرَضَ عَنۢ بَعۡضٖۖ فَلَمَّا نَبَّأَهَا بِهِۦ قَالَتۡ مَنۡ أَنۢبَأَكَ هَٰذَاۖ قَالَ نَبَّأَنِيَ ٱلۡعَلِيمُ ٱلۡخَبِيرُ * إِن تَتُوبَآ إِلَى ٱللَّهِ فَقَدۡ صَغَتۡ قُلُوبُكُمَاۖ وَإِن تَظَٰهَرَا عَلَيۡهِ فَإِنَّ ٱللَّهَ هُوَ مَوۡلَىٰهُ وَجِبۡرِيلُ وَصَٰلِحُ ٱلۡمُؤۡمِنِينَۖ وَٱلۡمَلَـٰٓئِكَةُ بَعۡدَ ذَٰلِكَ ظَهِيرٌ * عَسَىٰ رَبُّهُۥٓ إِن طَلَّقَكُنَّ أَن يُبۡدِلَهُۥٓ أَزۡوَٰجًا خَيۡرٗا مِّنكُنَّ مُسۡلِمَٰتٖ مُّؤۡمِنَٰتٖ قَٰنِتَٰتٖ تَـٰٓئِبَٰتٍ عَٰبِدَٰتٖ سَـٰٓئِحَٰتٖ ثَيِّبَٰتٖ وَأَبۡكَارٗا",
+        "reason": "Review R3-1: supply full Arabic of 66:1–5 (src/data/quran/arabic/surahs/66.json) on src[3].",
+        "sourceUrl": "/quran/66/1/tafsir/tabari"
       }
     ],
     "refFixes": [
@@ -907,12 +923,12 @@ export const ITEMS = {
         "src": 3,
         "primary": [
           {
-            "label": "Qurʾān 66:1–2",
+            "label": "Qurʾān 66:1–5",
             "href": "/quran/66/1/tafsir/tabari"
           }
         ],
         "secondary": [],
-        "reason": "factcheck link fixes: the text is 66:1–2.",
+        "reason": "factcheck link fixes / Review R3-1: src[3] quotes 66:1–5.",
         "sourceUrl": "/quran/66/1/tafsir/tabari"
       },
       {
@@ -1034,7 +1050,7 @@ export const ITEMS = {
           "lines": [
             {
               "src": 5,
-              "excerpt": "the Companions of Allah's Messenger (may peace te upon him) seemed to refrain from having intercourse with captive women because of their husbands being polytheists."
+              "excerpt": "the Companions of Allah's Messenger (may peace be upon him) seemed to refrain from having intercourse with captive women because of their husbands being polytheists."
             }
           ]
         },
@@ -1099,12 +1115,36 @@ export const ITEMS = {
     ],
     "quoteFixes": [
       {
+        "src": 0,
+        "field": "english",
+        "find": "whom you right hands posses",
+        "replace": "whom your right hands possess",
+        "reason": "Review R2-4: fix upstream Sunnah.com/Siddiqui OCR typos (“you” → “your”, “posses” → “possess”).",
+        "sourceUrl": "https://sunnah.com/muslim:1456d"
+      },
+      {
         "src": 3,
         "field": "english",
         "find": "أن هذه الآية نزلت فيمن سبي من أوطاس",
         "replace": "كيف نقع على نساء قد عرفنا أنسابهن وأزواجهن",
         "reason": "factcheck T05 src[3] (Arabic mismatch): the embedded “Arabic Reference” is al-Ṭabarī’s framing sentence, not this report; the report’s own words are «كيف نقع على نساء قد عرفنا أنسابهن وأزواجهن». (Applies to the raw field before model.js splits “Arabic Reference:” into `arabic`.)",
         "sourceUrl": "https://quran.ksu.edu.sa/tafseer/tabary/sura4-aya24.html"
+      },
+      {
+        "src": 5,
+        "field": "english",
+        "find": "Battle of Hanin",
+        "replace": "Battle of Hanain",
+        "reason": "Fix dataset typo (“Hanin” → “Hanain”, matching Sunnah.com/Siddiqui Muslim 1456a).",
+        "sourceUrl": "https://sunnah.com/muslim:1456a"
+      },
+      {
+        "src": 5,
+        "field": "english",
+        "find": "may peace te upon him",
+        "replace": "may peace be upon him",
+        "reason": "Review R1-4/R2-4/R3-4: fix upstream Sunnah.com/Siddiqui OCR typo (“te” → “be”), visible in the showcase.",
+        "sourceUrl": "https://sunnah.com/muslim:1456a"
       }
     ],
     "refFixes": [],
@@ -1119,9 +1159,9 @@ export const ITEMS = {
   },
   "Theme_06_Etiquette_Interventions": {
     "title": "33:53 and the Guests at the Prophet’s Wedding: Anas’s Account in Bukhārī and Muslim",
-    "hook": "Anas, who served the Prophet ten years, reports in Bukhārī and Muslim that 33:53 came down the evening three guests lingered chatting in the Prophet’s house after his wedding to Zaynab. In a single verse, revelation dismisses the guests (“he is ashamed of you”), places his wives behind a curtain (ḥijāb), and forbids anyone from ever marrying his widows.",
-    "takeaway": "Revealed the night three wedding guests lingered, 33:53 dismisses the guests for troubling the shy Prophet, screens his wives, and bars marrying his widows forever.",
-    "about": "After the Prophet’s wedding feast for Zaynab bint Jaḥsh, three guests stayed on talking in the house while the Prophet was too shy to ask them to leave. Anas reports that [33:53](/quran/33/53/tafsir/tabari) came down right then: it tells believers not to enter the Prophet’s houses uninvited or linger after a meal, orders them to speak to his wives from behind a curtain (*ḥijāb*), and forbids anyone from ever marrying his wives after him.",
+    "hook": "Anas, who served the Prophet ten years, reports in Bukhārī and Muslim that three guests lingered chatting in the Prophet’s house after his wedding feast for Zaynab, and 33:53 came down right after they left. In a single verse, revelation bars guests from lingering (“he is ashamed of you”), places his wives behind a curtain (ḥijāb), and forbids anyone from ever marrying his widows.",
+    "takeaway": "Revealed right after three wedding guests lingered and left, 33:53 bars guests from lingering after meals (“he is ashamed of you”), screens his wives, and forbids marrying his widows forever.",
+    "about": "After the Prophet’s wedding feast for Zaynab bint Jaḥsh, three guests stayed on talking in the house while the Prophet was too shy to ask them to leave. As soon as they left, Anas reports, [33:53](/quran/33/53/tafsir/tabari) came down: it tells believers not to enter the Prophet’s houses uninvited or linger after a meal, orders them to speak to his wives from behind a curtain (*ḥijāb*), and forbids anyone from ever marrying his wives after him.",
     "provenance": {
       "pattern": "addresses",
       "verse": "33:53",
@@ -1171,32 +1211,36 @@ export const ITEMS = {
           "lines": [
             {
               "src": 1,
+              "pre": "Once the guests left:",
               "excerpt": "he drew the curtain between me and him, and then the Verse of Al-Hijab was revealed"
             },
             {
-              "src": 2,
-              "excerpt": "enter not the houses of the Prophet unless permission is given to you for a meal"
+              "src": 4,
+              "excerpt": "when you have eaten, disperse, and do not linger for conversation. Surely that is hurtful to the prophet, and he is ashamed of you, but God is not ashamed of the truth."
             },
             {
-              "src": 2,
-              "excerpt": "disperse not seeking to listen to talk. Surely this gives the Prophet trouble"
+              "src": 4,
+              "excerpt": "When you ask them for anything, ask them from behind a veil."
+            },
+            {
+              "src": 4,
+              "excerpt": "It is not for you to hurt the messenger of God, nor to marry his wives after him – ever."
             }
           ]
         }
       ],
-      "note": [
-        "The verse Anas recites continues with the screen (ḥijāb) for the Prophet’s wives and the lifelong ban on marrying his widows ([33:53](/quran/33/53/tafsir/tabari))."
-      ]
+      "note": null
     },
     "classical": {
-      "text": "Ibn Kathīr, author of the most widely read commentary on the Qurʾān, reads 33:53 as manners for every Muslim, “a proof for the prohibition of uninvited crashing of feasts”; “God is not ashamed of the truth” answers the Prophet’s shyness. For the ban on marrying his widows, commentators connect the rule to [33:6](/quran/33/6/tafsir/tabari) (“his wives are their mothers” in honour and in the prohibition of marriage, [Ibn Kathīr on 33:6](/quran/33/6/tafsir/ibn_kathir)), while on 33:53 Ibn Kathīr records the reports from Ibn ʿAbbās and al-Suddī about a man who intended to marry one of his wives after him (ʿĀʾishah, a later narrator adds; al-Suddī names the Companion Ṭalḥah in a report that goes no further back than al-Suddī, *maqṭūʿ*) ([Ibn Kathīr on 33:53](/quran/33/53/tafsir/ibn_kathir)). Bukhārī also ties the screen to ʿUmar’s request ([Bukhārī 4790](https://sunnah.com/bukhari:4790)); Ibn Ḥajar, author of *Fatḥ al-Bārī*, the standard commentary on Bukhārī, saw “no obstacle to several occasions” ([*Fatḥ al-Bārī*](https://www.islamweb.net/ar/library/content/52/8683/))."
+      "text": "Ibn Kathīr, author of the most widely read commentary on the Qurʾān, reads 33:53 as addressing the Prophet’s houses while drawing broader points of etiquette from it and from hadith — calling the meal clause “a proof for the prohibition of uninvited crashing of feasts”; “God is not ashamed of the truth” answers the Prophet’s shyness. For the ban on marrying his widows, commentators connect the rule to [33:6](/quran/33/6/tafsir/tabari) (“his wives are their mothers” in honour and in the prohibition of marriage, [Ibn Kathīr on 33:6](/quran/33/6/tafsir/ibn_kathir)), while on 33:53 Ibn Kathīr records the reports from Ibn ʿAbbās and al-Suddī about a man who intended to marry one of his wives after him (ʿĀʾishah, a later narrator adds; al-Suddī names the Companion Ṭalḥah in a report that goes no further back than al-Suddī, *maqṭūʿ*) ([Ibn Kathīr on 33:53](/quran/33/53/tafsir/ibn_kathir)). Bukhārī also ties the screen to ʿUmar’s request ([Bukhārī 4790](https://sunnah.com/bukhari:4790)); Ibn Ḥajar, author of *Fatḥ al-Bārī*, the standard commentary on Bukhārī, saw “no obstacle to several occasions” ([*Fatḥ al-Bārī*](https://www.islamweb.net/ar/library/content/52/8683/))."
     },
     "comparing": {
-      "text": "What stands out in Anas’s report is both the immediate timing and what the single verse combines. On the night of Zaynab’s wedding, three guests lingered chatting while the Prophet walked out and back in, too shy to dismiss them; as soon as they left, he drew a curtain between himself and Anas, and [33:53](/quran/33/53/tafsir/tabari) came down ([Bukhārī 4793](https://sunnah.com/bukhari:4793), [5163](https://sunnah.com/bukhari:5163)). In the same breath, the verse (1) dismisses lingering guests from the Prophet’s rooms because “he is ashamed of you, but God is not ashamed of the truth”, (2) places his wives behind a curtain (*ḥijāb*), and (3) forbids anyone from ever marrying his widows after his death.\n\nIbn Kathīr’s general-manners reading rests on a separate verse for other people’s homes ([24:27](/quran/24/27/tafsir/tabari)) and on hadith ([Muslim 1429e](https://sunnah.com/muslim:1429e)); his own gloss of 33:53 is “a prohibition upon the believers from entering the houses of the Messenger of Allah (peace and blessings be upon him) without permission” ([Ibn Kathīr on 33:53](/quran/33/53/tafsir/ibn_kathir)). The witness, Anas, served inside the Prophet’s house for ten years ([Bukhārī 6038](https://sunnah.com/bukhari:6038)) and says: “I know (about) the Hijab (the order of veiling of women) more than anybody else” ([Bukhārī 5466](https://sunnah.com/bukhari:5466)). On the third clause — barring anyone from ever marrying his widows — the standard explanation appeals to [33:6](/quran/33/6/tafsir/tabari) (“his wives are their mothers”), which Ibn Kathīr explains meant honour, respect and the prohibition of remarriage rather than motherhood in other rules such as seclusion or marriage to their daughters ([on 33:6](/quran/33/6/tafsir/ibn_kathir)); on [33:53](/quran/33/53/tafsir/ibn_kathir) he records the reports from Ibn ʿAbbās and al-Suddī that the ban came down concerning a man who intended to marry one of his wives after him (ʿĀʾishah, a later narrator adds; al-Suddī names Ṭalḥah), “until the warning was revealed prohibiting that.”\n\nEither 33:53 is a timeless rule of hospitality for every home, as Ibn Kathīr frames it, though every command in the verse names the Prophet’s houses, screens his wives and bars marrying his widows. Or it was revealed on the wedding night to handle an awkward moment in his house and, in the same passage, bind his wives to him beyond his death: “Surely that is hurtful to the prophet, and he is ashamed of you, but God is not ashamed of the truth… It is not for you to hurt the messenger of God, nor to marry his wives after him – ever” ([33:53](/quran/33/53/tafsir/tabari))."
+      "text": "What stands out in Anas’s report is both the immediate timing and what the single verse combines. On the day of Zaynab’s wedding feast, three guests lingered chatting while the Prophet walked out and back in, too shy to dismiss them; as soon as they left, he drew a curtain between himself and Anas, and [33:53](/quran/33/53/tafsir/tabari) came down ([Bukhārī 4793](https://sunnah.com/bukhari:4793), [5163](https://sunnah.com/bukhari:5163)). In the same breath, the verse (1) bars guests from lingering in the Prophet’s houses after a meal because “he is ashamed of you, but God is not ashamed of the truth”, (2) places his wives behind a curtain (*ḥijāb*), and (3) forbids anyone from ever marrying his widows after his death.\n\nIbn Kathīr’s own gloss of 33:53’s opening is “a prohibition upon the believers from entering the houses of the Messenger of Allah (peace and blessings be upon him) without permission” ([Ibn Kathīr on 33:53](/quran/33/53/tafsir/ibn_kathir)). He draws general manners from its meal clause (“uninvited crashing of feasts”) and from hadith ([Muslim 1429e](https://sunnah.com/muslim:1429e)), while the rule for entering other people’s homes sits in a separate verse ([24:27](/quran/24/27/tafsir/tabari), where Ibn Kathīr comments on general permission-seeking). The witness, Anas, served inside the Prophet’s house for ten years ([Bukhārī 6038](https://sunnah.com/bukhari:6038)) and says: “I know (about) the Hijab (the order of veiling of women) more than anybody else” ([Bukhārī 5466](https://sunnah.com/bukhari:5466)). On the third clause — barring anyone from ever marrying his widows — the standard explanation appeals to [33:6](/quran/33/6/tafsir/tabari) (“his wives are their mothers”), which Ibn Kathīr explains meant honour, respect and the prohibition of remarriage rather than motherhood in other rules such as seclusion or marriage to their daughters ([on 33:6](/quran/33/6/tafsir/ibn_kathir)); on [33:53](/quran/33/53/tafsir/ibn_kathir) he records the reports from Ibn ʿAbbās and al-Suddī that the ban came down concerning a man who intended to marry one of his wives after him (ʿĀʾishah, a later narrator adds; al-Suddī names Ṭalḥah), “until the warning was revealed prohibiting that.”\n\nEither 33:53 carries general manners alongside its specific occasion — as Ibn Kathīr does, reading the verse of the Prophet’s houses and drawing broader manners from its meal clause, from hadith, and (in his commentary there) from [24:27](/quran/24/27/tafsir/tabari) — though its own commands name his houses, screen his wives and bar marrying his widows. Or it was revealed right after that awkward moment at his wedding feast, barring guests from lingering again and, in the same passage, binding his wives to him beyond his death: “Surely that is hurtful to the prophet, and he is ashamed of you, but God is not ashamed of the truth… It is not for you to hurt the messenger of God, nor to marry his wives after him – ever” ([33:53](/quran/33/53/tafsir/tabari))."
     },
     "stageLabels": {
       "1. The Cultural Context (Crashing Feasts)": "Ibn Kathīr on uninvited guests at a feast",
       "2. The Triggering Event: Zaynab's Wedding Feast": "Anas’s account of the wedding feast for Zaynab",
+      "2b. The Revelation: Quran 33:53": "The verse revealed after the feast (33:53)",
       "3. The Hidden Threat (Men Lingerers)": "Marrying his widows: a later report from al-Suddī"
     },
     "summaries": {},
@@ -1210,21 +1254,33 @@ export const ITEMS = {
         "target": "Theme_03_Zaynab_Marriage"
       }
     ],
+    "extraSources": [
+      {
+        "flow_stage": "2b. The Revelation: Quran 33:53",
+        "reference": "Quran 33:53",
+        "label": "Qurʾān 33:53",
+        "english": "You who believe! Do not enter the houses of the prophet to (attend) a meal without waiting (until it) is ready, unless permission is given to you. But when you are invited, enter, and when you have eaten, disperse, and do not linger for conversation. Surely that is hurtful to the prophet, and he is ashamed of you, but God is not ashamed of the truth. When you ask them for anything, ask them from behind a veil. That is purer for your hearts and their hearts. It is not for you to hurt the messenger of God, nor to marry his wives after him – ever. Surely that is a great (offense) in the sight of God.",
+        "arabic": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُواْ لَا تَدۡخُلُواْ بُيُوتَ ٱلنَّبِيِّ إِلَّآ أَن يُؤۡذَنَ لَكُمۡ إِلَىٰ طَعَامٍ غَيۡرَ نَٰظِرِينَ إِنَىٰهُ وَلَٰكِنۡ إِذَا دُعِيتُمۡ فَٱدۡخُلُواْ فَإِذَا طَعِمۡتُمۡ فَٱنتَشِرُواْ وَلَا مُسۡتَـٔۡنِسِينَ لِحَدِيثٍۚ إِنَّ ذَٰلِكُمۡ كَانَ يُؤۡذِي ٱلنَّبِيَّ فَيَسۡتَحۡيِۦ مِنكُمۡۖ وَٱللَّهُ لَا يَسۡتَحۡيِۦ مِنَ ٱلۡحَقِّۚ وَإِذَا سَأَلۡتُمُوهُنَّ مَتَٰعٗا فَسۡـَٔلُوهُنَّ مِن وَرَآءِ حِجَابٖۚ ذَٰلِكُمۡ أَطۡهَرُ لِقُلُوبِكُمۡ وَقُلُوبِهِنَّۚ وَمَا كَانَ لَكُمۡ أَن تُؤۡذُواْ رَسُولَ ٱللَّهِ وَلَآ أَن تَنكِحُوٓاْ أَزۡوَٰجَهُۥ مِنۢ بَعۡدِهِۦٓ أَبَدًاۚ إِنَّ ذَٰلِكُمۡ كَانَ عِندَ ٱللَّهِ عَظِيمًا",
+        "reason": "Review R3-2: Muslim 1428g stops mid-verse (“to the end of verse (xxxiii. 53)”), leaving the ḥijāb and widow-remarriage clauses unquoted in any source card. Full Droge English and Ḥafṣ Arabic from the repo corpora.",
+        "sourceUrl": "/quran/33/53/tafsir/tabari"
+      }
+    ],
     "quoteFixes": [],
     "refFixes": [],
     "sources": {
       "open": [
         1,
         2,
+        4,
         0
       ]
     }
   },
   "Theme_07_Umar_Hijab": {
-    "title": "ʿUmar’s Request, the Ḥijāb Verses and His “My Lord Agreed With Me in 3 Things”",
-    "hook": "In Bukhārī, ʿUmar says “My Lord agreed with me in three things” (402) — including the ḥijāb verses (33:53, 33:59), revealed after he urged the Prophet to screen his wives and called out to the Prophet’s wife Sawdah at night (146). When Sawdah later complained back to the Prophet, revelation allowed the wives out (4795).",
+    "title": "ʿUmar’s Request, the Ḥijāb Verses and His 3 Agreements With Revelation",
+    "hook": "In Bukhārī 402 and Muslim 2399a, ʿUmar says he coincided with his Lord in three matters — including the ḥijāb verses (33:53, 33:59), revealed after he urged the Prophet to screen his wives and called out to the Prophet’s wife Sawdah at night (Bukhārī 146). When Sawdah later complained back to the Prophet, revelation allowed the wives out (Bukhārī 4795).",
     "takeaway": "Bukhārī records three revelations matching ʿUmar’s words and wishes (402), including the ḥijāb after he called out to Sawdah at night (146) — followed by a revelation allowing the wives out when Sawdah complained to the Prophet (4795).",
-    "about": "In [Bukhārī 402](https://sunnah.com/bukhari:402) ʿUmar names three occasions where revelation came down matching what he had just proposed: taking Abraham’s station as a prayer place ([2:125](/quran/2/125/tafsir/tabari)), screening the Prophet’s wives ([33:53](/quran/33/53/tafsir/tabari)), and warning the wives in the very words ʿUmar had spoken to them ([66:5](/quran/66/5/tafsir/tabari)). Before the ḥijāb verses came down, ʿUmar called out to the Prophet’s wife Sawdah when she went out at night, “as he desired eagerly that the verses of Al-Hijab may be revealed”, and the verses came down ([Bukhārī 146](https://sunnah.com/bukhari:146)). In a second report ([Bukhārī 4795](https://sunnah.com/bukhari:4795)), when ʿUmar called out to Sawdah after the veil was obligatory and she complained to the Prophet at supper, revelation came on the spot allowing the wives to go out for their needs.",
+    "about": "In [Bukhārī 402](https://sunnah.com/bukhari:402) ʿUmar names three occasions where revelation came down matching his words and wishes: taking Abraham’s station as a prayer place ([2:125](/quran/2/125/tafsir/tabari)), screening the Prophet’s wives ([33:53](/quran/33/53/tafsir/tabari)), and warning the wives in the very words ʿUmar had spoken to them ([66:5](/quran/66/5/tafsir/tabari)); [Muslim 2399a](https://sunnah.com/muslim:2399a) substitutes the Badr prisoners for the third. Before the ḥijāb verses came down, ʿUmar called out to the Prophet’s wife Sawdah when she went out at night, “as he desired eagerly that the verses of Al-Hijab may be revealed”, and the verses came down ([Bukhārī 146](https://sunnah.com/bukhari:146)). In a second report ([Bukhārī 4795](https://sunnah.com/bukhari:4795)), when ʿUmar called out to Sawdah after the veil was obligatory and she complained to the Prophet at supper, revelation came on the spot allowing the wives to go out for their needs.",
     "provenance": {
       "pattern": "addresses",
       "verse": "33:53, 33:59",
@@ -1275,6 +1331,11 @@ export const ITEMS = {
               "excerpt": "My Lord agreed with me in three things"
             },
             {
+              "src": 12,
+              "field": "arabic",
+              "excerpt": "وَافَقْتُ رَبِّي فِي ثَلاَثٍ"
+            },
+            {
               "src": 14,
               "excerpt": "My lord concorded with (my judgments) on three occasions."
             }
@@ -1282,7 +1343,7 @@ export const ITEMS = {
         }
       ],
       "note": [
-        "When Sawdah complained to the Prophet after the ḥijāb rule, Bukhārī 4795 ends with a revelation answering her:",
+        "In the Arabic of [Bukhārī 402](https://sunnah.com/bukhari:402) and [Muslim 2399a](https://sunnah.com/muslim:2399a), ʿUmar is the grammatical subject (“I agreed/coincided with my Lord”, *wāfaqtu rabbī*), whereas the English translations above reverse it; [Bukhārī 4483](https://sunnah.com/bukhari:4483) records narrator uncertainty between “I agreed with Allah” (*wāfaqtu Allāh*) and “my Lord agreed with me” (*wāfaqanī rabbī*). When Sawdah complained to the Prophet after the ḥijāb rule, Bukhārī 4795 ends with a revelation answering her:",
         {
           "src": 8,
           "excerpt": "You (women) have been allowed to go out for your needs."
@@ -1293,14 +1354,14 @@ export const ITEMS = {
       "text": "Classical scholars count the veil among ʿUmar’s agreements with revelation (*muwāfaqāt*), a mark of his spiritual insight, citing the Prophet’s words that if anyone in his community is inspired (*muḥaddath*), it is ʿUmar ([Bukhārī 3689](https://sunnah.com/bukhari:3689); [Muslim 2399a](https://sunnah.com/muslim:2399a)). Ibn Ḥajar reads the two Sawdah reports as two stages: ʿUmar pressed until the ḥijāb verse came, then pressed for more “and was refused”, and the wives were allowed out for their needs ([*Fatḥ al-Bārī*](https://www.islamweb.net/ar/library/content/52/8683/); [Bukhārī 4795](https://sunnah.com/bukhari:4795)). Ibn Kathīr writes: “what is well-known is that this occurred after the revelation of the Hijab” ([Ibn Kathīr on 33:53](/quran/33/53/tafsir/ibn_kathir)). For [33:59](/quran/33/59/tafsir/tabari) defenders point to its stated reason: “That is more appropriate for their being recognized and not hurt.”"
     },
     "comparing": {
-      "text": "The classical *muwāfaqāt* answer — that ʿUmar was divinely inspired ([Bukhārī 3689](https://sunnah.com/bukhari:3689)) so his words anticipated God’s eternal decree — has to account for three details in Bukhārī’s reports, all narrated by ʿUmar himself or by ʿĀʾishah. First, in [Bukhārī 402](https://sunnah.com/bukhari:402) ʿUmar does not merely anticipate a topic: on the third occasion (66:5), he tells the wives, “It may be if he (the Prophet) divorced you, (all) that his Lord (Allah) will give him instead of you wives better than you,” and adds, “So this verse (the same as I had said) was revealed.” (In [Muslim 1479a](https://sunnah.com/muslim:1479a), ʿUmar also tells the Prophet, “if you have divorced them, verily Allah is with you, His angels, Gabriel, Mika'il, I and Abu Bakr and the believers are with you,” and says that [66:5](/quran/66/5/tafsir/tabari) and [66:4](/quran/66/4/tafsir/tabari) — “surely God – He is his Protector, and Gabriel (too), and the righteous among the believers, and beyond that the angels are (his) supporters” — came down matching the words he had uttered.) Second, when the Prophet did not act on ʿUmar’s request to veil his wives, ʿUmar called out to the Prophet’s wife Sawdah when she went out at night to relieve herself — “as he desired eagerly that the verses of Al-Hijab may be revealed. So Allah revealed the verses of Al-Hijab” ([Bukhārī 146](https://sunnah.com/bukhari:146)).\n\nThird, in [Bukhārī 4795](https://sunnah.com/bukhari:4795), after the veil was made obligatory, ʿUmar called out to Sawdah again when she went out to answer the call of nature; she returned and complained to the Prophet while he was eating supper, and revelation came on the spot — with the meat bone still in his hand — overruling ʿUmar: “You (women) have been allowed to go out for your needs.” Ibn Kathīr keeps a single night after the ḥijāb ([on 33:53](/quran/33/53/tafsir/ibn_kathir)), which sets aside Bukhārī 146’s statement that the verse came down because of that night; Ibn Ḥajar posits two separate nights ([*Fatḥ al-Bārī*](https://www.islamweb.net/ar/library/content/52/8683/)), though neither report mentions a second incident. (On [33:59](/quran/33/59/tafsir/tabari)’s “recognized and not hurt”, al-Ṭabarī, author of the early Qurʾān commentary, and Ibn Kathīr read it as distinguishing free women from slave-girls, a topic covered in the companion article on slavery.)\n\nEither ʿUmar’s personal lobbying — including calling out to the Prophet’s wife at night “as he desired eagerly that the verses of Al-Hijab may be revealed” — matched eternal revelation three times ([Bukhārī 402](https://sunnah.com/bukhari:402)), until Sawdah complained back to the Prophet and a new revelation overruled ʿUmar over supper ([Bukhārī 4795](https://sunnah.com/bukhari:4795)). Or the rulings in these household disputes followed the competing pressures of ʿUmar and the Prophet’s wives in real time. ʿĀʾishah on how the ḥijāb verse came down: “He said so, as he desired eagerly that the verses of Al-Hijab (the observing of veils by the Muslim women) may be revealed. So Allah revealed the verses of ‘Al-Hijab’” ([Bukhārī 146](https://sunnah.com/bukhari:146))."
+      "text": "The classical *muwāfaqāt* answer holds that ʿUmar was divinely inspired ([Bukhārī 3689](https://sunnah.com/bukhari:3689)) so his words anticipated God’s eternal decree. That reading has to account for three details in Bukhārī’s reports, all narrated by ʿUmar himself or by ʿĀʾishah. This holds whether ʿUmar’s opening verb puts him as subject (“I coincided with my Lord”, *wāfaqtu rabbī*, [Bukhārī 402](https://sunnah.com/bukhari:402); [Muslim 2399a](https://sunnah.com/muslim:2399a)) or the narrator records uncertainty between “I agreed with Allah” and “my Lord agreed with me” ([Bukhārī 4483](https://sunnah.com/bukhari:4483)).\n\nFirst, in [Bukhārī 402](https://sunnah.com/bukhari:402) ʿUmar does not merely anticipate a topic. On the third occasion (66:5), he tells the wives, “It may be if he (the Prophet) divorced you, (all) that his Lord (Allah) will give him instead of you wives better than you,” and adds, “So this verse (the same as I had said) was revealed.” [Muslim 1479a](https://sunnah.com/muslim:1479a) records a similar exchange: ʿUmar tells the Prophet, “if you have divorced them, verily Allah is with you, His angels, Gabriel, Mika'il, I and Abu Bakr and the believers are with you.” He reports that [66:5](/quran/66/5/tafsir/tabari) and [66:4](/quran/66/4/tafsir/tabari) — “surely God – He is his Protector, and Gabriel (too), and the righteous among the believers, and beyond that the angels are (his) supporters” — then came down matching the words he had uttered.\n\nSecond, when the Prophet did not act on ʿUmar’s request to veil his wives, ʿUmar called out to the Prophet’s wife Sawdah when she went out at night to relieve herself. ʿĀʾishah reports he did so “as he desired eagerly that the verses of Al-Hijab may be revealed. So Allah revealed the verses of Al-Hijab” ([Bukhārī 146](https://sunnah.com/bukhari:146)).\n\nThird, in [Bukhārī 4795](https://sunnah.com/bukhari:4795), after the veil was made obligatory, ʿUmar called out to Sawdah again when she went out to answer the call of nature. She returned and complained to the Prophet while he was eating supper, and revelation came on the spot — with the meat bone still in his hand — overruling ʿUmar: “You (women) have been allowed to go out for your needs.” Ibn Kathīr keeps a single night after the ḥijāb ([on 33:53](/quran/33/53/tafsir/ibn_kathir)), setting aside Bukhārī 146’s statement that the verse came down because of that night. Ibn Ḥajar posits two separate nights ([*Fatḥ al-Bārī*](https://www.islamweb.net/ar/library/content/52/8683/)), though neither report mentions a second incident. On [33:59](/quran/33/59/tafsir/tabari)’s “recognized and not hurt”, al-Ṭabarī, author of the early Qurʾān commentary, and Ibn Kathīr read it as distinguishing free women from slave-girls, a topic covered in the companion article on slavery.\n\nEither ʿUmar’s personal lobbying — including calling out to the Prophet’s wife at night “as he desired eagerly that the verses of Al-Hijab may be revealed” — matched eternal revelation three times ([Bukhārī 402](https://sunnah.com/bukhari:402)), until Sawdah complained back to the Prophet and a new revelation overruled ʿUmar over supper ([Bukhārī 4795](https://sunnah.com/bukhari:4795)). Or the rulings in these household disputes followed the competing pressures of ʿUmar and the Prophet’s wives in real time. ʿĀʾishah on how the ḥijāb verse came down: “He said so, as he desired eagerly that the verses of Al-Hijab (the observing of veils by the Muslim women) may be revealed. So Allah revealed the verses of ‘Al-Hijab’” ([Bukhārī 146](https://sunnah.com/bukhari:146))."
     },
     "stageLabels": {
       "1. The Context (The Problem/Complaint)": "ʿUmar’s words about the wives, in the commentaries",
       "2. The Harassment of Women in the Streets": "Women out at night: two later reports on 33:59",
       "3. The Escalation (Umar Harasses Muhammad's Wife)": "ʿUmar calls out to Sawdah; 4795: the wives allowed out",
       "4. The Revelation (The Rule Established)": "The verse on outer cloaks (33:59)",
-      "5. The Reaction (Umar Boasting)": "“My Lord agreed with me”: ʿUmar’s three matters",
+      "5. The Reaction (Umar Boasting)": "ʿUmar’s three agreements with revelation (Bukhārī 402, 4483; Muslim 2399a)",
       "The Aftermath: Violently Enforcing the Class Divide": "ʿUmar and a slave-girl’s head-veil (Ibn Abī Shaybah’s collection)"
     },
     "summaries": {},
@@ -1327,8 +1388,8 @@ export const ITEMS = {
         "src": 8,
         "field": "english",
         "find": "so think of a way by which you should not be recognized on going out.\"",
-        "replace": "so think of a way by which you should not be recognized on going out.\" Sauda returned while Allah's Messenger (ﷺ) was in my house taking his supper and a bone covered with meat was in his hand. She entered and said, \"O Allah's Messenger (ﷺ)! I went out to answer the call of nature and `Umar said to me so-and-so.\" Then Allah inspired him (the Prophet) and when the state of inspiration was over and the bone was still in his hand as he had not put in down, he said (to Sauda), \"You (women) have been allowed to go out for your needs.\"",
-        "reason": "factcheck T07 src[8] and adv_ia #8: restore the ending of Bukhārī 4795 (the revelation “You (women) have been allowed to go out for your needs”). Khan’s wording, verbatim; only a closing quotation mark added.",
+        "replace": "so think of a way by which you should not be recognized on going out.\" Sauda returned while Allah's Messenger (ﷺ) was in my house taking his supper and a bone covered with meat was in his hand. She entered and said, \"O Allah's Messenger (ﷺ)! I went out to answer the call of nature and `Umar said to me so-and-so.\" Then Allah inspired him (the Prophet) and when the state of inspiration was over and the bone was still in his hand as he had not put it down, he said (to Sauda), \"You (women) have been allowed to go out for your needs.\"",
+        "reason": "factcheck T07 src[8] and adv_ia #8: restore the ending of Bukhārī 4795 (the revelation “You (women) have been allowed to go out for your needs”). Khan’s wording verbatim; closing quotation mark added and upstream Sunnah.com OCR typo (“put in down” → “put it down”) fixed (Review R2-4/R3-4).",
         "sourceUrl": "https://sunnah.com/bukhari:4795"
       },
       {
@@ -1338,6 +1399,30 @@ export const ITEMS = {
         "replace": "\"My Lord agreed with me in three things: -1. I said, \"O Allah's Messenger (ﷺ), I wish we took the station of Abraham as our praying place (for some of our prayers). So came the Divine Inspiration: And take you (people) the station of Abraham as a place of prayer (for some of your prayers e.g. two rak`at of Tawaf of Ka`ba)\". (2.125) -2. And as regards the (verse of) the veiling of the women, I said, 'O Allah's Messenger (ﷺ)! I wish you ordered your wives to cover themselves from the men because good and bad ones talk to them.' So the verse of the veiling of the women was revealed. -3. Once the wives of the Prophet (ﷺ) made a united front against the Prophet (ﷺ) and I said to them, 'It may be if he (the Prophet) divorced you, (all) that his Lord (Allah) will give him instead of you wives better than you.' So this verse (the same as I had said) was revealed\"",
         "reason": "factcheck T07 src[12] (misquote, truncated mid-word “cover themse…”): restore the full text of Bukhārī 402, including the third agreement that the comparing panel quotes. Khan’s wording, verbatim.",
         "sourceUrl": "https://sunnah.com/bukhari:402"
+      },
+      {
+        "src": 12,
+        "field": "arabic",
+        "find": "",
+        "replace": "قَالَ عُمَرُ وَافَقْتُ رَبِّي فِي ثَلاَثٍ، فَقُلْتُ يَا رَسُولَ اللَّهِ لَوِ اتَّخَذْنَا مِنْ مَقَامِ إِبْرَاهِيمَ مُصَلًّى فَنَزَلَتْ {وَاتَّخِذُوا مِنْ مَقَامِ إِبْرَاهِيمَ مُصَلًّى} وَآيَةُ الْحِجَابِ قُلْتُ يَا رَسُولَ اللَّهِ، لَوْ أَمَرْتَ نِسَاءَكَ أَنْ يَحْتَجِبْنَ، فَإِنَّهُ يُكَلِّمُهُنَّ الْبَرُّ وَالْفَاجِرُ. فَنَزَلَتْ آيَةُ الْحِجَابِ، وَاجْتَمَعَ نِسَاءُ النَّبِيِّ صلى الله عليه وسلم فِي الْغَيْرَةِ عَلَيْهِ فَقُلْتُ لَهُنَّ عَسَى رَبُّهُ إِنْ طَلَّقَكُنَّ أَنْ يُبَدِّلَهُ أَزْوَاجًا خَيْرًا مِنْكُنَّ. فَنَزَلَتْ هَذِهِ الآيَةُ.",
+        "reason": "Review R2-1: supply the Arabic matn of Bukhārī 402 (sahih_fulltext.json bukhari:402) so readers can verify «وَافَقْتُ رَبِّي فِي ثَلاَثٍ» directly on the card and in the showcase.",
+        "sourceUrl": "https://sunnah.com/bukhari:402"
+      },
+      {
+        "src": 13,
+        "field": "arabic",
+        "find": "",
+        "replace": "قَالَ عُمَرُ وَافَقْتُ اللَّهَ فِي ثَلاَثٍ ـ أَوْ وَافَقَنِي رَبِّي فِي ثَلاَثٍ ـ ... وَقُلْتُ يَا رَسُولَ اللَّهِ ... فَلَوْ أَمَرْتَ أُمَّهَاتِ الْمُؤْمِنِينَ بِالْحِجَابِ",
+        "reason": "Review R2-1: supply the matching Arabic matn excerpt of Bukhārī 4483 (sahih_fulltext.json bukhari:4483) showing the narrator uncertainty «وَافَقْتُ اللَّهَ فِي ثَلاَثٍ ـ أَوْ وَافَقَنِي رَبِّي فِي ثَلاَثٍ ـ».",
+        "sourceUrl": "https://sunnah.com/bukhari:4483"
+      },
+      {
+        "src": 14,
+        "field": "arabic",
+        "find": "",
+        "replace": "قَالَ عُمَرُ وَافَقْتُ رَبِّي فِي ثَلاَثٍ فِي مَقَامِ إِبْرَاهِيمَ وَفِي الْحِجَابِ وَفِي أُسَارَى بَدْرٍ.",
+        "reason": "Review R2-1: supply the Arabic matn of Muslim 2399a (sahih_fulltext.json muslim:6206) so readers can verify «وَافَقْتُ رَبِّي فِي ثَلاَثٍ» directly on the card.",
+        "sourceUrl": "https://sunnah.com/muslim:2399a"
       },
       {
         "src": 15,
@@ -1433,7 +1518,7 @@ export const ITEMS = {
     "about": "When ʿĀʾishah was accused, revelation waited a month while the Prophet consulted ʿAlī and Usāmah, Zayd’s son; then [24:11–20](/quran/24/11/tafsir/tabari) cleared her and faulted the accusers for bringing no four witnesses (24:13; [24:4](/quran/24/4/tafsir/tabari) sets eighty lashes, and [Abū Dāwūd 4474](https://sunnah.com/abudawud:4474), graded *ḥasan*, good, says three were flogged). When Hilāl ibn Umayyah, a veteran of Badr ([Bukhārī 4418](https://sunnah.com/bukhari:4418)), protested that a husband could not bring four witnesses, [24:6–9](/quran/24/6/tafsir/tabari) came at once ([Bukhārī 4747](https://sunnah.com/bukhari:4747)): four oaths, the oath of mutual cursing (*liʿān*).",
     "provenance": {
       "pattern": "scope",
-      "verse": "24:4, 24:6–9",
+      "verse": "24:4, 24:6–9, 24:11–20",
       "occasion": [
         "Ṣaḥīḥ al-Bukhārī",
         "Ṣaḥīḥ Muslim",
@@ -1548,8 +1633,8 @@ export const ITEMS = {
         "src": 9,
         "field": "english",
         "find": "Then Gabriel came down and revealed to him: 'And those who accuse their wives but have no witnesses except themselves, let the testimony of one of them be four testimonies (swearing) by Allah that he is of those who speak the truth...' (Quran 24:6-9).",
-        "replace": "Then Gabriel came down and revealed to him:-- 'As for those who accuse their wives...' (24.6-9) The Prophet (ﷺ) recited it till he reached: '... (her accuser) is telling the truth.' {Those who hurl (accusations) against their wives, and have no witnesses except themselves, the testimony of such a person shall be to bear witness four times ‘by God,’ that he is indeed one of the truthful, and the fifth time, that the curse of God (be) upon him if he is one of the liars.}",
-        "reason": "factcheck T08 src[9]: Khan's text has only \"'As for those who accuse their wives...' (24.6-9)\"; the full verse wording was supplied inside the quotation. Restored to Sunnah.com's English, then (adv COPY-A-R1 #2) the compound reference's Qurʾān part given separately in braces, Droge 24:6–7 verbatim, so the card still shows the four-oath rule.",
+        "replace": "Then Gabriel came down and revealed to him:-- 'As for those who accuse their wives...' (24.6-9) The Prophet (ﷺ) recited it till he reached: '... (her accuser) is telling the truth.' {Those who hurl (accusations) against their wives, and have no witnesses except themselves, the testimony of such a person shall be to bear witness four times ‘by God,’ that he is indeed one of the truthful, and the fifth time, that the curse of God (be) upon him if he is one of the liars. And it shall avert the punishment from her that she bear witness four times ‘by God,’ that he is indeed one of the liars, and the fifth time, that the anger of God (be) upon her if he is one of the truthful.}",
+        "reason": "factcheck T08 src[9] / Review R3-3: Khan's text has only \"'As for those who accuse their wives...' (24.6-9)\"; the full verse wording was supplied inside the quotation. Restored to Sunnah.com's English, then the compound reference's Qurʾān part given separately in braces, Droge 24:6–9 verbatim (including 24:8–9, the wife's four counter-oaths matching the 24:6–9 chip and Bukhārī 4747's closing phrase).",
         "sourceUrl": "https://sunnah.com/bukhari:4747"
       },
       {
@@ -2261,17 +2346,25 @@ export const ITEMS = {
         "src": 3,
         "field": "english",
         "find": "Abu Bakr and Umar enter and see the Prophet sitting silently and sadly with his wives. The Prophet states: 'They are around me as you see, asking for extra money [يَسْأَلْنَنِي النَّفَقَةَ].' Abu Bakr gets up and strikes Aisha in the neck [يَجَأُ عُنُقَهَا]. Umar gets up and strikes Hafsa in the neck, with both saying, 'You ask Allah's Messenger which he does not possess.' Following this, the Prophet withdrew from them for a month (or 29 days) until Quran 33:28 was revealed.",
-        "replace": "Abu Bakr (Allah be pleased with him) came and sought permission to see Allah's Messenger (ﷺ). He found people sitting at his door and none amongst them had been granted permission, but it was granted to Abu Bakr and he went in. Then came 'Umar and he sought permission and it was granted to him, and he found Allah's Apostle (ﷺ) sitting sad and silent with his wives around him. He (Hadrat 'Umar) said: I would say something which would make the Prophet (ﷺ) laugh, so he said: Messenger of Allah, I wish you had seen (the treatment meted out to) the daughter ofKhadija when you asked me some money, and I got up and slapped her on her neck. Allah's Messenger (mav peace be upon him) laughed and said: They are around me as you see, asking for extra money. Abu Bakr (Allah be pleased with him) then got up went to 'A'isha (Allah be pleased with her) and slapped her on the neck, and 'Umar stood up before Hafsa and slapped her saying: You ask Allah's Messenger (ﷺ) which he does not possess. They said: By Allah, we do not ask Allah's Messenger (ﷺ) for anything he does not possess. Then he withdrew from them for a month or for twenty-nine days. Then this verse was revealed to him:\" Prophet: Say to thy wives... for a mighty reward\" (xxxiii. 28). He then went first to 'A'isha (Allah be pleased with her) and said: I want to propound something to you, 'A'isha, but wish no hasty reply before you consult your parents. She said: Messenger of Allah, what is that? He (the Holy Prophet) recited to her the verse, whereupon she said: Is it about you that I should consult my parents, Messenger of Allah? Nay, I choose Allah, His Messenger, and the Last Abode; but I ask you not to tell any of your wives what I have said He replied: Not one of them will ask me without my informing her. God did not send me to be harsh, or cause harm, but He has sent me to teach and make things easy",
-        "reason": "factcheck T12 src[3] (paraphrase-as-quote + context cut) + orchestrator decision: replace the summary with the full Sunnah.com English (Siddiqui) of Muslim 1478, including the wives’ pledge, ʿĀʾishah’s choice and the closing “God did not send me to be harsh…”.",
+        "replace": "Abu Bakr (Allah be pleased with him) came and sought permission to see Allah's Messenger (ﷺ). He found people sitting at his door and none amongst them had been granted permission, but it was granted to Abu Bakr and he went in. Then came 'Umar and he sought permission and it was granted to him, and he found Allah's Apostle (ﷺ) sitting sad and silent with his wives around him. He (Hadrat 'Umar) said: I would say something which would make the Prophet (ﷺ) laugh, so he said: Messenger of Allah, I wish you had seen (the treatment meted out to) the daughter of Khadija [Ar. bint Khārijah] when you [Ar. she] asked me some money, and I got up and slapped her on her neck. Allah's Messenger (may peace be upon him) laughed and said: They are around me as you see, asking for extra money. Abu Bakr (Allah be pleased with him) then got up went to 'A'isha (Allah be pleased with her) and slapped her on the neck, and 'Umar stood up before Hafsa and slapped her saying: You ask Allah's Messenger (ﷺ) which he does not possess. They said: By Allah, we do not ask Allah's Messenger (ﷺ) for anything he does not possess. Then he withdrew from them for a month or for twenty-nine days. Then this verse was revealed to him:\" Prophet: Say to thy wives... for a mighty reward\" (xxxiii. 28). He then went first to 'A'isha (Allah be pleased with her) and said: I want to propound something to you, 'A'isha, but wish no hasty reply before you consult your parents. She said: Messenger of Allah, what is that? He (the Holy Prophet) recited to her the verse, whereupon she said: Is it about you that I should consult my parents, Messenger of Allah? Nay, I choose Allah, His Messenger, and the Last Abode; but I ask you not to tell any of your wives what I have said He replied: Not one of them will ask me without my informing her. God did not send me to be harsh, or cause harm, but He has sent me to teach and make things easy",
+        "reason": "factcheck T12 src[3] (paraphrase-as-quote + context cut) + orchestrator decision: replace the summary with the full Sunnah.com English (Siddiqui) of Muslim 1478, including the wives’ pledge, ʿĀʾishah’s choice and the closing “God did not send me to be harsh…”. Upstream Sunnah.com OCR typos (“ofKhadija” → “of Khadija”, “mav” → “may”) fixed (Review R2-4/R3-4), and literal Arabic glosses “[Ar. bint Khārijah]” and “[Ar. she]” added per Playbook §2.6 from muslim:3690 («بِنْتَ خَارِجَةَ سَأَلَتْنِي النَّفَقَةَ»).",
         "sourceUrl": "https://sunnah.com/muslim:1478",
         "mirrorUrl": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/eng-muslim.json"
+      },
+      {
+        "src": 3,
+        "field": "arabic",
+        "find": "",
+        "replace": "دَخَلَ أَبُو بَكْرٍ يَسْتَأْذِنُ عَلَى رَسُولِ اللَّهِ صلى الله عليه وسلم فَوَجَدَ النَّاسَ جُلُوسًا بِبَابِهِ لَمْ يُؤْذَنْ لأَحَدٍ مِنْهُمْ - قَالَ - فَأُذِنَ لأَبِي بَكْرٍ فَدَخَلَ ثُمَّ أَقْبَلَ عُمَرُ فَاسْتَأْذَنَ فَأُذِنَ لَهُ فَوَجَدَ النَّبِيَّ صلى الله عليه وسلم جَالِسًا حَوْلَهُ نِسَاؤُهُ وَاجِمًا سَاكِتًا - قَالَ - فَقَالَ لأَقُولَنَّ شَيْئًا أُضْحِكُ النَّبِيَّ صلى الله عليه وسلم فَقَالَ يَا رَسُولَ اللَّهِ لَوْ رَأَيْتَ بِنْتَ خَارِجَةَ سَأَلَتْنِي النَّفَقَةَ فَقُمْتُ إِلَيْهَا فَوَجَأْتُ عُنُقَهَا. فَضَحِكَ رَسُولُ اللَّهِ صلى الله عليه وسلم وَقَالَ \" هُنَّ حَوْلِي كَمَا تَرَى يَسْأَلْنَنِي النَّفَقَةَ \". فَقَامَ أَبُو بَكْرٍ إِلَى عَائِشَةَ يَجَأُ عُنُقَهَا فَقَامَ عُمَرُ إِلَى حَفْصَةَ يَجَأُ عُنُقَهَا كِلاَهُمَا يَقُولُ تَسْأَلْنَ رَسُولَ اللَّهِ صلى الله عليه وسلم مَا لَيْسَ عِنْدَهُ. فَقُلْنَ وَاللَّهِ لاَ نَسْأَلُ رَسُولَ اللَّهِ صلى الله عليه وسلم شَيْئًا أَبَدًا لَيْسَ عِنْدَهُ ثُمَّ اعْتَزَلَهُنَّ شَهْرًا أَوْ تِسْعًا وَعِشْرِينَ ثُمَّ نَزَلَتْ عَلَيْهِ هَذِهِ الآيَةُ { يَا أَيُّهَا النَّبِيُّ قُلْ لأَزْوَاجِكَ} حَتَّى بَلَغَ { لِلْمُحْسِنَاتِ مِنْكُنَّ أَجْرًا عَظِيمًا} قَالَ فَبَدَأَ بِعَائِشَةَ فَقَالَ \" يَا عَائِشَةُ إِنِّي أُرِيدُ أَنْ أَعْرِضَ عَلَيْكَ أَمْرًا أُحِبُّ أَنْ لاَ تَعْجَلِي فِيهِ حَتَّى تَسْتَشِيرِي أَبَوَيْكِ \". قَالَتْ وَمَا هُوَ يَا رَسُولَ اللَّهِ فَتَلاَ عَلَيْهَا الآيَةَ قَالَتْ أَفِيكَ يَا رَسُولَ اللَّهِ أَسْتَشِيرُ أَبَوَىَّ بَلْ أَخْتَارُ اللَّهَ وَرَسُولَهُ وَالدَّارَ الآخِرَةَ وَأَسْأَلُكَ أَنْ لاَ تُخْبِرَ امْرَأَةً مِنْ نِسَائِكَ بِالَّذِي قُلْتُ. قَالَ \" لاَ تَسْأَلُنِي امْرَأَةٌ مِنْهُنَّ إِلاَّ أَخْبَرْتُهَا إِنَّ اللَّهَ لَمْ يَبْعَثْنِي مُعَنِّتًا وَلاَ مُتَعَنِّتًا وَلَكِنْ بَعَثَنِي مُعَلِّمًا مُيَسِّرًا \".",
+        "reason": "Supply the Arabic matn of Muslim 1478 (sahih_fulltext.json muslim:3690) on open card src[3] so readers can verify «بِنْتَ خَارِجَةَ سَأَلَتْنِي النَّفَقَةَ» directly alongside Siddiqui’s English.",
+        "sourceUrl": "https://sunnah.com/muslim:1478"
       },
       {
         "src": 6,
         "field": "english",
         "find": "Umar visits the Prophet during his separation and finds him lying on a mat that leaves marks on his side, with barely any food. Umar cries, comparing the Prophet's poverty to the wealth of Caesar and Khosrau. Umar explicitly tells the Prophet: 'By Allah, if Allah's Messenger would command me to strike her neck [Hafsa's], I would certainly strike her neck.' He states that 'it was 'A'isha, daughter of Abu Bakr, and Hafsa who had prevailed upon all the wives of Allah's Prophet... for (pressing them for more money).'",
-        "replace": "I think that Allah's Messenger (ﷺ) is under the impression that I have come for the sake of Hafsa. By Allah, if Allah's Messenger (ﷺ) would command me to strike her neck, I would certainly strike her neck. I raised my voice and he pointed me to climb up (and get into his apartment). I visited Allah's Messenger (ﷺ), and he was lying on a mat. I sat down and he drew up his lower garment over him and he had nothing (else) over him, and that the mat had left its marks on his sides. I looked with my eyes in the store room of Allah's Messenger (ﷺ). I found only a handful of barley equal to one sa' and an equal quantity of the leaves of Mimosa Flava placed in the nook of the cell, and a semi-tanned leather bag hanging (in one side), and I was moved to tears (on seeing this extremely austere living of the Holy Piophet), and he said: Ibn Khattab, what wakes you weep? I said: Apostle of Allah, why should I not shed tears? This mat has left its marks on your sides and I do not see in your store room (except these few things) that I have seen; Ceasar and Closroes are leading their lives in plenty whereas you are Allah's Messenger. His chosen one, and that is your store! He said: Ibn Khattab, aren't you satisfied that for us (there should be the prosperity) of the Hereafter, and for them (there should be the prosperity of) this world? I said: Yes. And as I had entered I had seen the signs of anger on his face, and I therefore, said: Messenger of Allah, what trouble do you feel from your wives, and if youhave divorced them, verily Allah is with you, His angels, Gabriel, Mika'il, I and Abu Bakr and the believers are with you. And seldom I talked and (which I uttered on that day) I hoped that Allah would testify to my words that I uttered. And so the verse of option (Ayat al-Takhyir) was revealed.",
-        "reason": "factcheck T12 src[6] (paraphrase-as-quote, wrong number) + orchestrator decision: replace the summary with one contiguous verbatim passage of Muslim 1479a (Siddiqui), from “I think that Allah’s Messenger…” (the “strike her neck” line in its context: ʿUmar showing he had not come to plead for Ḥafṣah) through the mat, the store room, Caesar and Khosrau, and “…And so the verse of option (Ayat al-Takhyir) was revealed.” The later “prevailed upon… (pressing them for mote money)” line is not included (translator’s gloss; see Dropped claims).",
+        "replace": "I think that Allah's Messenger (ﷺ) is under the impression that I have come for the sake of Hafsa. By Allah, if Allah's Messenger (ﷺ) would command me to strike her neck, I would certainly strike her neck. I raised my voice and he pointed me to climb up (and get into his apartment). I visited Allah's Messenger (ﷺ), and he was lying on a mat. I sat down and he drew up his lower garment over him and he had nothing (else) over him, and that the mat had left its marks on his sides. I looked with my eyes in the store room of Allah's Messenger (ﷺ). I found only a handful of barley equal to one sa' and an equal quantity of the leaves of Mimosa Flava placed in the nook of the cell, and a semi-tanned leather bag hanging (in one side), and I was moved to tears (on seeing this extremely austere living of the Holy Prophet), and he said: Ibn Khattab, what makes you weep? I said: Apostle of Allah, why should I not shed tears? This mat has left its marks on your sides and I do not see in your store room (except these few things) that I have seen; Caesar and Chosroes are leading their lives in plenty whereas you are Allah's Messenger. His chosen one, and that is your store! He said: Ibn Khattab, aren't you satisfied that for us (there should be the prosperity) of the Hereafter, and for them (there should be the prosperity of) this world? I said: Yes. And as I had entered I had seen the signs of anger on his face, and I therefore, said: Messenger of Allah, what trouble do you feel from your wives, and if you have divorced them, verily Allah is with you, His angels, Gabriel, Mika'il, I and Abu Bakr and the believers are with you. And seldom I talked and (which I uttered on that day) I hoped that Allah would testify to my words that I uttered. And so the verse of option (Ayat al-Takhyir) was revealed.",
+        "reason": "factcheck T12 src[6] (paraphrase-as-quote, wrong number) + orchestrator decision: replace the summary with one contiguous verbatim passage of Muslim 1479a (Siddiqui), from “I think that Allah’s Messenger…” (the “strike her neck” line in its context: ʿUmar showing he had not come to plead for Ḥafṣah) through the mat, the store room, Caesar and Khosrau, and “…And so the verse of option (Ayat al-Takhyir) was revealed.” The later “prevailed upon… (pressing them for mote money)” line is not included (translator’s gloss; see Dropped claims). Upstream Sunnah.com OCR typos (“Piophet” → “Prophet”, “wakes” → “makes”, “Ceasar and Closroes” → “Caesar and Chosroes”, “youhave” → “you have”) fixed (Review R2-4/R3-4).",
         "sourceUrl": "https://sunnah.com/muslim:1479a",
         "mirrorUrl": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/eng-muslim.json"
       }

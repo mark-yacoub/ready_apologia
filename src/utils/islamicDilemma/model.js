@@ -84,13 +84,24 @@ export function normaliseQuote(s) {
     .trim();
 }
 
+/** True when a scan belongs to a later supplemental replacement leaf (not the codex's original hand). */
+export const isSupplementalScan = row => C.SUPPLEMENTAL_SCAN_RE.test(String(row?.image_name || ''));
+
 /** Distinct manuscripts of a verse and which of them are on the verified pre-610 list. */
-export function countManuscripts(rows, whitelist = C.PRE_610_MSS, cutoff = C.FIRST_REVELATION_CE) {
+export function countManuscripts(
+  rows,
+  whitelist = C.PRE_610_MSS,
+  cutoff = C.FIRST_REVELATION_CE,
+  { verseId = null, excludedByVerse = C.PRE_610_EXCLUDED_BY_VERSE } = {},
+) {
+  const excluded = verseId && excludedByVerse?.[verseId] ? excludedByVerse[verseId] : null;
   const distinct = [...new Map(rows.filter(r => r.ms_id).map(r => [r.ms_id, r])).values()];
-  const pre = distinct.filter(r => whitelist[r.ms_id]);
+  const isPreRow = r => Boolean(r?.ms_id && whitelist[r.ms_id] && !isSupplementalScan(r) && !excluded?.has(r.ms_id));
+  const preRows = rows.filter(isPreRow);
+  const pre = [...new Map(preRows.map(r => [r.ms_id, r])).values()];
   // Stored dates say "early" but the ms is not on the verified list: never counted, always reported.
   const unverified = distinct.filter(r => !whitelist[r.ms_id] && Number(r.earliest_date) < cutoff);
-  return { distinct, pre, unverified };
+  return { distinct, pre, preRows, unverified };
 }
 
 /** Short display name: papyri by siglum (P46), codices by name; scan suffixes removed. */
@@ -285,12 +296,11 @@ export function loadIslamicDilemma({ getManuscripts }) {
   const passages = C.PASSAGES.map(p => {
     const copy = T.PASSAGES_COPY[p.id] || {};
     const rows = getManuscripts(p.verseId, null, true) || [];
-    const { distinct, pre, unverified } = countManuscripts(rows);
+    const { distinct, pre, preRows, unverified } = countManuscripts(rows, C.PRE_610_MSS, C.FIRST_REVELATION_CE, { verseId: p.verseId });
     if (unverified.length) warnings.push(`${p.verseId}: not counted as pre-610 (not on the verified list): ${unverified.map(r => r.ms_id).join(', ')}`);
     const vars = { n: pre.length, m: distinct.length, ref: p.ref };
     const verseHref = C.bibleVerseHref(p.book, p.ch, p.v);
     const mssHref = C.bibleMssHref(p.book, p.ch, p.v);
-    const preRows = rows.filter(r => C.PRE_610_MSS[r.ms_id]);
     addSource({ kind: 'bible', label: copy.refLabel || p.ref, href: verseHref, external: false });
     addSource({ kind: 'manuscripts', label: `${p.ref}: ${distinct.length} manuscripts${rows.length !== distinct.length ? ` (${rows.length} scans)` : ''}`, href: mssHref, external: false });
     return {
@@ -308,6 +318,7 @@ export function loadIslamicDilemma({ getManuscripts }) {
       // Only the pre-610 scans and only the fields ManuscriptCarousel reads (keeps the island props small).
       manuscripts: preRows.map(r => Object.fromEntries(CAROUSEL_FIELDS.map(k => [k, r[k] ?? null]))),
       byId: new Map(distinct.map(r => [r.ms_id, r])),
+      preById: new Map(pre.map(r => [r.ms_id, r])),
       chips: [
         { label: fill(T.LABELS.chipBible, vars), href: verseHref, external: false, attrs: {} },
         { label: fill(T.LABELS.chipMss, vars), href: mssHref, external: false, attrs: {} },
@@ -326,7 +337,7 @@ export function loadIslamicDilemma({ getManuscripts }) {
     return ids.map(id => {
       const r = p.byId.get(id);
       if (!r) { warnings.push(`${passageId}: ${id} is not among this verse's scans`); return null; }
-      if (!C.PRE_610_MSS[id]) { warnings.push(`${passageId}: ${id} is not on the verified pre-610 list`); return null; }
+      if (!p.preById.has(id)) { warnings.push(`${passageId}: ${id} is not on the verified pre-610 list`); return null; }
       return `${tl(msShortName(r))}, ${tl(C.PRE_610_MSS[id])}`;
     }).filter(Boolean).join(' · ');
   };
@@ -514,7 +525,7 @@ export function loadIslamicDilemma({ getManuscripts }) {
       const lead = w.quoteLead ? `<span class="idl-wit__lead">${tl(w.quoteLead)}</span> ` : '';
       // A quotation renders in quotation marks; an attributed paraphrase never does.
       const body = w.quote ? `“${qt(w.quote.text)}”` : tl(w.paraphrase || '');
-      const support = w.support ? ` <span class="idl-wit__support">${tl(w.support.lead)} “${qt(w.support.quote.text)}”</span>` : '';
+      const support = w.support ? ` <span class="idl-wit__support">${md.inline(w.support.lead)} “${qt(w.support.quote.text)}”</span>` : '';
       return {
         scholar: w.scholar,
         deathAh: w.deathAh,

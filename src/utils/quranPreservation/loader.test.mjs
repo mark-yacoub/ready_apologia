@@ -243,6 +243,30 @@ test('a node listed as dropped may not be rendered, and the kept copy must be re
   failsWith(cfg, fixture(), /kept copy \[1\]\.children\[0\]\.hadiths\[0\] is not rendered anywhere/);
 });
 
+test('EXTRA_HADITH renders as evidence and showcase, and rejects unknown, unused or malformed entries', () => {
+  let cfg = fixtureConfig();
+  cfg.EXTRA_HADITH = { extra3: { url: 'https://sunnah.com/bukhari:3', english: 'Extra verbatim text.', arabic: 'نَصٌّ إِضَافِيٌّ' } };
+  cfg.ITEMS.one.evidence = ['[1].children[0].hadiths[0]', { path: 'extra:extra3', note: 'Context line:' }];
+  cfg.ITEMS.one.showcase.items.push({ quote: 'Extra verbatim', ref: 'extra:extra3' });
+  const m = buildModel(fixture(), cfg);
+  assert.equal(m.items[0].evidence.length, 2);
+  assert.equal(m.items[0].evidence[1].chips[0].href, 'https://sunnah.com/bukhari:3');
+  assert.match(m.items[0].evidence[1].bodyHtml, /Context line:/);
+
+  cfg = fixtureConfig();
+  cfg.ITEMS.one.evidence = ['[1].children[0].hadiths[0]', 'extra:missing'];
+  failsWith(cfg, fixture(), /extra hadith "extra:missing" is not defined in EXTRA_HADITH/);
+
+  cfg = fixtureConfig();
+  cfg.EXTRA_HADITH = { unused: { url: 'https://sunnah.com/bukhari:4', english: 'Unused.' } };
+  failsWith(cfg, fixture(), /EXTRA_HADITH\["unused"\] is not used anywhere/);
+
+  cfg = fixtureConfig();
+  cfg.EXTRA_HADITH = { bad: { url: 'https://example.com/x', english: 'Text.' } };
+  cfg.ITEMS.one.evidence = ['[1].children[0].hadiths[0]', 'extra:bad'];
+  failsWith(cfg, fixture(), /extra:bad has no Sunnah\.com URL/);
+});
+
 // ---- voice: banned words in our own copy (playbook §2 rule 3) ---------------------------------
 // BODY / HEADLINE come from ./tone.js (shared with scripts/test_quran_preservation.mjs).
 
@@ -286,7 +310,8 @@ function readerStrings() {
       if (t.title) head.push([`ITEMS["${id}"].tables[${ti}].title`, t.title]);
       body.push(...ourShowcaseText(t.overrides || {}, `ITEMS["${id}"].tables[${ti}].overrides`));
     }
-    for (const [ii, im] of (it.images || []).entries()) body.push([`ITEMS["${id}"].images[${ii}].caption`, im.caption], [`ITEMS["${id}"].images[${ii}].alt`, im.alt]);
+    for (const [ii, im] of (it.images || []).entries()) body.push([`ITEMS["${id}"].images[${ii}].caption`, im.caption], [`ITEMS["${id}"].images[${ii}].alt`, im.alt], [`ITEMS["${id}"].images[${ii}].credit`, im.credit]);
+    for (const [ei, ev] of (it.evidence || []).entries()) if (ev && typeof ev === 'object' && ev.note) body.push([`ITEMS["${id}"].evidence[${ei}].note`, ev.note]);
     if (it.primer) { head.push([`ITEMS["${id}"].primer.title`, text(it.primer.title)]); body.push([`ITEMS["${id}"].primer.text`, text(it.primer.text)]); }
     for (const [li, l] of (it.appLinks || []).entries()) { head.push([`ITEMS["${id}"].appLinks[${li}].label`, text(l.label)]); if (l.note) body.push([`ITEMS["${id}"].appLinks[${li}].note`, text(l.note)]); }
   }

@@ -13,7 +13,7 @@ Cloudflare challenge and was not fetched.
 | "the middle prayer and the afternoon prayer" / "This is how I have heard from the Messenger of Allah" | Muslim 629 (in-book 5:261) | mirror (Arabic + English) |
 | "they were among what is recited of the Qurʾān" | Muslim 1452a | literal rendering of *wa-hunna fīmā yuqraʾu mina l-qurʾān* (mirror Arabic); Siddiqui's "before that time" is the translator's addition, as the site's own note says |
 | Ibn Masʿūd first of the four teachers | Bukhārī 3808 ("he started with him") | `src/data/hadith/sahih_fulltext.json` |
-| Ibn Masʿūd on 113–114 | Bukhārī 4977 (Arabic *kadhā wa-kadhā*; the Khan gloss names the two sūrahs) | fulltext + mirror |
+| Ibn Masʿūd on 113–114 ("so-and-so") | Bukhārī 4977 (Arabic *kadhā wa-kadhā*; Muhsin Khan's parenthetical gloss names the two sūrahs) | fulltext + mirror + `src/utils/quranPreservation/config.js` |
 | "they are not from Allah's Book", reports Ibn Ḥajar calls authentic | Fatḥ al-Bārī (IslamWeb 52/9097–9098), citing Musnad Aḥmad / al-Ṭabarānī | `src/utils/quranPreservation/config.js` (`ibn-masud-muawwidhatayn`) |
 | "O Allah! Bestow on him the knowledge of the Book" | Bukhārī 75 | mirror (`https://sunnah.com/bukhari:75`, Khan verbatim) |
 | `يُطَوَّقُونَهُ` vs `يُطِيقُونَهُ`, 2:184 | Bukhārī 4505 (Arabic) | `Ibn_Abbas.json`; note: Khan's English mistranslates the verse, so the sheet gives the vocalized Arabic words |
@@ -25,7 +25,7 @@ Cloudflare challenge and was not fetched.
 | 37:12 `عَجِبْتَ` (Ḥafṣ, "you are amazed") / `عَجِبْتُ` (Ḥamzah, al-Kisāʾī, 'I am amazed') | 37:12 | `exact_diffs_combined.json` (readers: Khallād, Khalaf, Abū al-Ḥārith, al-Dūrī ʿan al-Kisāʾī…); "you are amazed" = Droge |
 | Ḥafṣ ibn Sulaymān (in hadith): al-Bukhārī "They abandoned him", Muslim "Abandoned" (وقال البخاري تركوه وقال مسلم متروك) | Ibn Ḥajar, Tahdhīb al-Tahdhīb 2/401 (shamela 3310/916) | `hadith_reliability_overview.json` (Ḥafṣ section) |
 | "Old tales! He has written it down, and it is dictated to him morning and evening" | Qurʾān 25:5 (context 25:4) | Droge |
-| Rabbi Eliezer, Talmud Shabbat 11a; Song of Songs Rabbah 1:3 | Sefaria translation | `public/data/quran-sources/phrases/all/1.json` |
+| Rabbi Eliezer ("matters of Torah that I have learned"), *Song of Songs Rabbah* 1:3 (c. 6th century; note: Talmud *Shabbat* 11a uses the same seas-as-ink formula for governmental authority rather than Torah study, so it is kept on `/quran/31/27/sources` and not cited for Rabbi Eliezer here) | Sefaria translation | `public/data/quran-sources/phrases/all/1.json` + `src/data/quran/sources/surah_31.json` |
 | Qurʾān 31:27 | Droge | `droge_translation.json` |
 | 100 parallels (55 stories + 21 phrases + 24 practices); Infancy Gospel of Thomas 2nd century | quran-sources data (dated ~AD 150–185 there) | `public/data/quran-sources/*/all/1.json` |
 
@@ -33,9 +33,9 @@ Cloudflare challenge and was not fetched.
 | Quote | Source | Checked against |
 |---|---|---|
 | "The angel caught me (forcefully) and pressed me so hard that I could not bear it any more" / "with his heart beating severely" / "Cover me! Cover me!" / "I fear that something may happen to me" | Bukhārī 3 | fulltext |
-| "became so sad as we have heard that he intended several times to throw himself from the tops of high mountains" + Gabriel appearing to calm him | Bukhārī 6982 | fulltext ("as we have heard" marks al-Zuhrī's report) |
+| "became so sad as we have heard that he intended several times to throw himself from the tops of high mountains" + Gabriel appearing to calm him | Bukhārī 6982 (added without a chain of narrators, *balāgh*, by al-Zuhrī; absent from Bukhārī 3) | fulltext + `src/utils/originsOfRevelation/content.js` (`after-hira`) |
 | "till Allah’s Messenger (ﷺ) started imagining that he had done a thing that he had not really done" (before he was cured) | Bukhārī 5763 | fulltext (5765 has the narrower "relations with his wives" wording, so 5763 is cited) |
-| "Satan cast (something) into his wishful thinking. But God cancels what Satan casts." / Ibn ʿAbbās (in al-Bukhārī): "When he spoke, the Shaytan threw (some falsehood) into his speech" | Qurʾān 22:52; Bukhārī Book 65, ch. on 22:52 (before 4741) | Droge + `src/utils/originsOfRevelation/content.js` |
+| "Satan cast (something) into his wishful thinking. But God cancels what Satan casts." / Ibn ʿAbbās (al-Bukhārī's chapter heading on 22:52, without a chain): "When he spoke, the Shaytan threw … into his speech, but Allah abolished that which the Shaytan threw in" | Qurʾān 22:52; Bukhārī Book 65, chapter heading without a chain (*muʿallaq*) on 22:52 (before 4741) | Droge + Darussalam English via `tafsir_ibn_kathir_catena.json` (22:52) and `src/utils/originsOfRevelation/content.js` (`quran-22-52`); the ellipsis omits the translator's parenthetical "(some falsehood)", which is absent from the Arabic (*idhā ḥaddatha alqā l-shayṭānu fī ḥadīthihi, fa-yubṭilu llāhu mā yulqī l-shayṭānu*) |
 | "I am Gabriel, who stands in the presence of God" / "Do not be afraid, Zacharias" / "Do not be afraid, Mary; for you have found favor with God" | Luke 1:19, 13, 30 | `src/data/scripture/nasb/lk.json` |
 | "whenever it seizes him, it slams him [to the ground]" / "It has often thrown him both into the fire and into the water to destroy him" | Mark 9:18, 22 | `src/data/scripture/nasb/mk.json` |
 | "test the spirits to see whether they are from God" | 1 John 4:1 | `src/data/scripture/nasb/1jn.json` |
@@ -62,19 +62,21 @@ Cloudflare challenge and was not fetched.
 | "Son, your sins are forgiven" / "who can forgive sins but God alone?" | Mark 2:5, 2:7 | `src/data/scripture/nasb/mk.json` |
 | "before Abraham was born, I am" | John 8:58 | `src/data/scripture/nasb/jn.json` |
 | "I am; and you shall see the Son of Man sitting at the right hand of power, and coming with the clouds of heaven" (+ condemned for blasphemy, 14:63–64) | Mark 14:61–64 | `src/data/scripture/nasb/mk.json` (NASB small caps lowered) |
-| "our God, Jesus Christ" | Ignatius, Ephesians 18 (c. AD 107) | `src/data/evidence/divinity_of_christ.json` |
-| "a hymn to Christ as to a god" (*carmen Christo quasi deo*) | Pliny, Letters 10.96, c. AD 112 | `src/data/extrabiblical-evidence-for-jesus.json` |
-| "Alexamenos worships [his] god", c. AD 200 | Alexamenos graffito | `src/data/divinityTimeline.json` |
-| table offered "to God Jesus Christ", c. AD 230 | Megiddo mosaic (Akeptous inscription) | `src/data/divinityTimeline.json` |
-| "Christus… suffered the extreme penalty during the reign of Tiberius at the hands of one of our procurators, Pontius Pilatus" | Tacitus, Annals 15.44, c. AD 116 (Church & Brodribb) | `src/data/extrabiblical-evidence-for-jesus.json` |
-| "On the eve of Passover they hanged Yeshu the Nazarene" | Babylonian Talmud, Sanhedrin 43a (Munich MS 95, tr. Schäfer) | `src/utils/extrabiblicalEvidence/overrides.js` |
+| "our God, Jesus Christ" | Ignatius, To the Romans 3.3 (c. AD 107–115; same phrase in Ephesians 18) | `src/utils/divinityTimeline/content.js` (`witness-ignatius_epistles`) |
+| "a hymn to Christ as to a god" (*carmen Christo quasi deo*), while prosecuting Christians | Pliny, Letters 10.96, c. AD 112 | `src/utils/divinityTimeline/content.js` + `src/utils/extrabiblicalEvidence/overrides.js` |
+| "Alexamenos worships [his] god", c. AD 200 | Alexamenos graffito | `src/utils/divinityTimeline/overrides.js` (`alexamenos_graffito`) |
+| table offered "to God Jesus Christ", sealed c. AD 305 (excavators: c. AD 230) | Megiddo mosaic (Akeptous inscription) | `src/utils/divinityTimeline/overrides.js` (`megiddo_mosaic`) |
+| "Christus… suffered the extreme penalty during the reign of Tiberius at the hands of one of our procurators, Pontius Pilatus" | Tacitus, Annals 15.44, c. AD 116 (Church & Brodribb) | `src/utils/extrabiblicalEvidence/overrides.js` |
+| "worship the crucified sage" | Lucian of Samosata, *The Passing of Peregrinus* 13, c. AD 165–170 (Fowler & Fowler) | `src/utils/extrabiblicalEvidence/overrides.js` (`lucian-peregrinus`) |
 | "they did not kill him, nor did they crucify him" | Qurʾān 4:157 | Droge |
 | Resurrection on the third day and appearances to witnesses | 1 Corinthians 15:3–8 | `src/data/scripture/nasb/1cor.json` |
+| Peter put to death after bearing witness (*martyrēsas*) | 1 Clement 5 (c. AD 96) | New Advent translation, https://www.newadvent.org/fathers/1010.htm (not hosted on this site) |
+| James, "the brother of Jesus, who was called Christ", stoned | Josephus, Antiquities 20.9.1 (c. AD 93–94) | `src/utils/extrabiblicalEvidence/overrides.js` (`evidence-josephus-antiquities-20-9-1`) |
 | "a good example for you" | Qurʾān 33:21 | Droge |
 | Qurʾān collection in Bukhārī 4986 | Bukhārī 4986 | `src/utils/quranPreservation/config.js` (`abu-khuzaima-last-verses`) |
 | "to the straight path" | Qurʾān 1:6 | Droge |
 | "which the Lord gave, the Apostles preached, and the Fathers kept." | St. Athanasius, First Letter to Serapion 28 (c. AD 359, PG 26:596A) | Standard translation |
 
-Deliberately left off: the Testimonium Flavianum (authenticity disputed), the Syriac Alexander Legend
+Deliberately left off: the Testimonium Flavianum (authenticity disputed), Babylonian Talmud *Sanhedrin* 43a (redacted 5th–6th c., depicts stoning and posthumous hanging, debated by Schäfer as a late counter-narrative; kept on the web dossier), the Syriac Alexander Legend
 (dated AD 514–628, so "before Islam" is not certain), Ibn ʿAbbās on 24:27 (Ibn Kathīr calls it "very strange"),
 and Sunan Abī Dāwūd 4449 on the Torah cushion (kept on the web deep dive; handout cites Bukhārī and Muslim only for hadith).

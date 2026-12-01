@@ -21,6 +21,6 @@ export const DISCOVER_CATALOG_OVERRIDES: Record<string, DiscoverCatalogOverride>
   'trustworthiness-of-the-bible': {
     title: 'Textual Transmission and Historical Corroboration of the Bible',
     description:
-      'A primary-source reference dossier examining 96 biblical manuscripts, Qumran scrolls, textual-variant classifications, Greco-Roman inscriptions, Palestinian name frequencies, and pre-Nicene patristic citations.',
+      'Primary-source dossier of 96 entries: 15 manuscripts and scrolls, textual variants, inscriptions, non-Christian historians, Palestinian names, and pre-Nicene citations.',
   },
 };

@@ -16,8 +16,8 @@ const escapeHtml = (s) =>
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
 
-/** Single-link parenthetical citation: `([Bukhārī 4986](/path))` → `<cite>(Bukhārī 4986)</cite>` in print/slides. */
-const SINGLE_LINK_CITE_RE = /\(\[((?:[^\[\]]|\[[^\[\]]*\])+)\]\(([^)\s]+)\)\)/g;
+/** Parenthetical link citation (single or semicolon-separated): `([A](/x))` or `([A](/x); [B](/y))` → `<cite>(…)</cite>` in print/slides. */
+const LINK_CITE_RE = /\((\[(?:[^\[\]]|\[[^\[\]]*\])+\]\([^)\s]+\)(?:;\s*\[(?:[^\[\]]|\[[^\[\]]*\])+\]\([^)\s]+\))*)\)/g;
 
 /** Strips markdown link targets while keeping link labels intact. */
 const stripLinks = (s) => String(s).replace(COPY_LINK_RE, '$1');
@@ -53,8 +53,8 @@ export function compilePrintInline(md, { citeTrailing = false, coverMode = false
   s = s.replace(/`([^`]+)`,/g, (_, ar) => park(`<span class="ar">${escapeHtml(ar)}</span>\u200A,`));
   s = s.replace(/`([^`]+)`/g, (_, ar) => park(`<span class="ar">${escapeHtml(ar)}</span>`));
 
-  // 2. Single-link parenthetical citations → `<cite>(label)</cite>`
-  s = s.replace(SINGLE_LINK_CITE_RE, (_, label) => park(`<cite>(${escapeHtml(label)})</cite>`));
+  // 2. Link-only parenthetical citations → `<cite>(label)</cite>`
+  s = s.replace(LINK_CITE_RE, (_, inner) => park(`<cite>(${escapeHtml(stripLinks(inner))})</cite>`));
   if (citeTrailing) {
     s = s.replace(/\(St\. Athanasius, c\. AD 359\)/g, (m) => park(`<cite>${escapeHtml(m)}</cite>`));
     s = s.replace(/\(([^()]+)\)$/, (_, inner) => park(`<cite>(${escapeHtml(stripLinks(inner))})</cite>`));
@@ -275,7 +275,7 @@ export function compileSlidesRuns(md, { citeTrailing = false, coverMode = false,
   s = s.replace(/`([^`]+)`/g, (_, ar) => park([{ t: ar, s: 'a' }]));
 
   // 2. Citations
-  s = s.replace(SINGLE_LINK_CITE_RE, (_, label) => park([{ t: `(${label})`, s: 'c' }]));
+  s = s.replace(LINK_CITE_RE, (_, inner) => park([{ t: `(${stripLinks(inner)})`, s: 'c' }]));
   if (citeTrailing) {
     s = s.replace(/\(St\. Athanasius, c\. AD 359\)/g, (m) => park([{ t: m, s: 'c' }]));
     s = s.replace(/\(([^()]+)\)$/, (_, inner) => park([{ t: `(${stripLinks(inner)})`, s: 'c' }]));

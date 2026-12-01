@@ -226,6 +226,12 @@ const CHECKS = {
     // Heading outline: never skip a level going down (h2 → h4 hides structure from heading navigation).
     let prev = 1;
     for (const [, lv] of all(/<h([1-6])\b/g, body)) { ok(Number(lv) <= prev + 1, `heading jumps from h${prev} to h${lv}`); prev = Number(lv); }
+    // Every showcase must render its note at most once (guards against wrapper + shared hrv double-rendering).
+    for (const [sec] of all(/<section\b[^>]*class="[^"]*\bhrv-sc\b[^"]*"[^>]*>[\s\S]*?<\/section>/g, body)) {
+      const notes = all(/class="[^"]*\bhrv-sc__note\b[^"]*"/g, sec).length;
+      const cap = decode((sec.match(/aria-label="([^"]*)"/) || [])[1] || '');
+      ok(notes <= 1, `showcase "${cap}" renders ${notes} .hrv-sc__note paragraphs (duplicate note?)`);
+    }
   },
 };
 

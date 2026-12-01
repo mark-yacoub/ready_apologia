@@ -277,12 +277,37 @@ export function buildModel(dataset, config = CONFIG) {
   const sourcesOf = new Map();
   for (const [theme, t] of byTheme) {
     if (!ITEMS[theme]) continue;
-    sourcesOf.set(theme, (t.orthodox_sources || []).map((s, index) => {
+    const baseSources = t.orthodox_sources || [];
+    const extras = deckOf(theme).extraSources || [];
+    const baseStandaloneQuran = new Set(baseSources.flatMap(s => {
+      try { return splitRefs(s.reference).map(r => parseRef(r, { base: BASE })).filter(p => p.kind === 'quran').map(p => p.href); }
+      catch { return []; }
+    }));
+    for (const [ei, ex] of extras.entries()) {
+      if (!ex.reference || !ex.flow_stage || !ex.english) errors.push(`${theme}.extraSources[${ei}]: needs reference, flow_stage and english`);
+      if (!ex.reason) errors.push(`${theme}.extraSources[${ei}]: missing reason`);
+      if (ex.reference) {
+        try {
+          const exParsed = splitRefs(ex.reference).map(r => parseRef(r, { base: BASE }));
+          if (baseSources.some(s => s.reference === ex.reference) || exParsed.every(p => p.kind === 'quran' && baseStandaloneQuran.has(p.href))) {
+            errors.push(`${theme}.extraSources[${ei}]: already applied upstream (the dataset now cites "${ex.reference}") — delete this extra source`);
+          }
+        } catch (e) { errors.push(`${theme}.extraSources[${ei}]: ${e.message}`); }
+      }
+    }
+    sourcesOf.set(theme, [...baseSources, ...extras].map((s, index) => {
       const key = `${theme}:${index}`;
       let raw = { english: s.english ?? '', arabic: s.arabic ?? '' };
       for (const fx of QUOTE_FIXES[key] || []) {
         const field = fx.field || 'english';
         if (!['english', 'arabic'].includes(field)) { errors.push(`QUOTE_FIXES.${key}: unknown field "${field}"`); continue; }
+        if (fx.find === '') {
+          if (raw[field].trim() === '') raw = { ...raw, [field]: fx.replace };
+          else if (raw[field].includes(fx.replace)) errors.push(`QUOTE_FIXES.${key}: already applied upstream (the ${field} already contains the restored text) — delete this fix`);
+          else errors.push(`QUOTE_FIXES.${key}: expected empty ${field} to populate, got non-empty text (stale fix?)`);
+          if (!fx.reason) errors.push(`QUOTE_FIXES.${key}: missing reason`);
+          continue;
+        }
         const restore = !!fx.replace && fx.replace.includes(fx.find);
         if (restore && raw[field].includes(fx.replace)) { errors.push(`QUOTE_FIXES.${key}: already applied upstream (the ${field} already contains the restored text) — delete this fix`); continue; }
         const hits = raw[field].split(fx.find).length - 1;
@@ -300,7 +325,7 @@ export function buildModel(dataset, config = CONFIG) {
         chips = [...base, ...extra].flatMap(c => (c.href ? finishChip(c, TABARI_ARABIC_URL) : [])).filter(c => !seen.has(c.href) && seen.add(c.href));
       } catch (e) { errors.push(`${key}: ${e.message}`); }
       const primary = chips.filter(c => !c.secondary);
-      const label = fix?.label || (fix?.primaryLabels?.length ? fix.primaryLabels.join(' · ') : '') || s.reference;
+      const label = fix?.label || (fix?.primaryLabels?.length ? fix.primaryLabels.join(' · ') : '') || s.label || s.reference;
       return {
         theme, index, flowStage: s.flow_stage, reference: label,
         english: clean.english, arabic: clean.arabic, arabicHtml: arabicHtml(clean.arabic), chips, shortLabel: shortOf(primary[0]) || label,
@@ -543,7 +568,7 @@ export function buildModel(dataset, config = CONFIG) {
       comparing: copyField(deck.comparing?.text, `${theme}.comparing.text`, 'block', errors),
     };
     const stageLabels = deck.stageLabels || {};
-    const stages = [...new Set((t.orthodox_sources || []).map(s => s.flow_stage))];
+    const stages = [...new Set((sourcesOf.get(theme) || []).map(s => s.flowStage))];
     for (const st of stages) if (!stageLabels[st]) errors.push(`${theme}: flow_stage "${st}" has no stage label`);
     for (const st of Object.keys(stageLabels)) if (!stages.includes(st)) errors.push(`${theme}: stage label for unknown flow_stage "${st}"`);
     return {
@@ -633,7 +658,7 @@ export function buildModel(dataset, config = CONFIG) {
     themes: themes.length,
     items: items.length,
     sources: allCards.length,
-    citations: themes.reduce((n, t) => n + (t.orthodox_sources || []).reduce((m, s) => m + splitRefs(s.reference).length, 0), 0),
+    citations: order.reduce((n, theme) => n + ((byTheme.get(theme)?.orthodox_sources || []).concat(deckOf(theme).extraSources || [])).reduce((m, s) => m + splitRefs(s.reference).length, 0), 0),
     arabic: allCards.filter(c => c.arabic).length,
     linkless: allCards.filter(c => c.linkless).map(c => c.anchor),
   };

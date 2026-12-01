@@ -28,7 +28,7 @@ export const OG_IMAGE = `${BASE}/media/slavery/cover.jpg`;
 export const CATALOG_SLUG = 'muhammad-and-slavery';
 export const DATE_PUBLISHED = '2026-10-24';
 /** Bump with every copy or content change (JSON-LD dateModified). */
-export const DATE_MODIFIED = '2026-11-16';
+export const DATE_MODIFIED = '2026-11-30';
 
 /** RouteAnalytics: event name and params kept exactly as on the old pages (no dashboard change). */
 export const ANALYTICS_EVENT = 'discover_article_view';

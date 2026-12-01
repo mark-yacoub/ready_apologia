@@ -462,3 +462,84 @@ test('Pass 6 primary-source fact-check invariants hold across barcodes, folios, 
     assert.ok(!/[\u0305\u035E]/.test(stripped), `raw combining overbar found in: ${stripped.slice(0, 120)}`);
   }
 });
+
+test('lacuna, provenance, grammatical debate, and cold-reader invariants hold across P98, Abercius, P46, P66, and P.Oxy. III 405', () => {
+  const page = buildDivinityTimelinePage(REPO_ROOT);
+
+  // 1. P98 flags lacuna restoration in Timeline Showcase, Tier B framing, Section 04 historiography, card, and Rev 1:13b–16 sub-anchor
+  assert.match(page.timelineShowcase.events[0].detail, /^The Palestinian Aramaic prayer/);
+  const papyriHorizon = page.timelineShowcase.events[1];
+  assert.match(papyriHorizon.detail, /𝔓98 preserves fragmentary left-edge lines.*restored across a gap, or lacuna/);
+  assert.doesNotMatch(papyriHorizon.detail, /𝔓98 preserves “First and Last”/);
+  assert.match(page.framing.tiers[1].bodyHtml, /𝔓98.*“First and Last” restored/);
+  const sec4 = page.sections.find((s) => s.id === 'earliest-biblical-papyri');
+  const sec4Item4 = sec4.historiography.assessmentItemsHtml[3];
+  assert.match(
+    sec4Item4,
+    /𝔓98[\s\S]*restored by line-length count[\s\S]*Nevertheless, the surviving pre-Nicene papyri that physically preserve/,
+  );
+  assert.match(
+    DATASET_OVERRIDES.papyrus_98.showsMarkdown,
+    /including “First and Last”.*torn right-hand gap \(lacuna\) and are restored from fuller manuscripts/,
+  );
+  assert.match(
+    DATASET_OVERRIDES.papyrus_98_revelation_1_13.summaryMarkdown,
+    /ἔριον λευκόν[\s\S]*αἱ τρίχες λευκαί[\s\S]*ὡς χιών[\s\S]*torn right-hand gap \(lacuna\)/,
+  );
+
+  // 2. Abercius distinguishes stone portions (Ramsay ll. 7–15; Alexander ll. 1–3, 20–22) from late 4th-c. Vita Abercii in medieval MSS
+  assert.match(
+    DATASET_OVERRIDES.abercius_inscription.image.caption,
+    /Alexander son of Antonius’s AD 216 imitation gravestone, and the medieval manuscript tradition of the \*Vita Abercii\*/,
+  );
+  assert.match(
+    DATASET_OVERRIDES.abercius_inscription.showsMarkdown,
+    /portions of lines 7–15[\s\S]*Alexander son of Antonius[\s\S]*lines 4–6 and 16–19[\s\S]*great eyes that oversee all things[\s\S]*post-Nicene \*Vita Abercii\* \(“Life of Abercius,” a late fourth-century biography preserved in medieval Greek manuscripts from the tenth and eleventh centuries onward\)/,
+  );
+  assert.doesNotMatch(
+    DATASET_OVERRIDES.abercius_inscription.showsMarkdown,
+    /What this shows:[\s\S]*all-seeing Shepherd/,
+  );
+  assert.doesNotMatch(
+    DATASET_OVERRIDES.abercius_inscription.showsMarkdown,
+    /fourth-century.*Vita Abercii\* manuscript/i,
+  );
+  assert.match(
+    DATASET_OVERRIDES.abercius_inscription.analysisMarkdown,
+    /portions of lines 7–15[\s\S]*post-Nicene \*Vita Abercii\* \(“Life of Abercius,” a late fourth-century biography preserved in medieval Greek manuscripts from the tenth and eleventh centuries onward\)[\s\S]*lines 4–6 and 16–19/,
+  );
+  assert.doesNotMatch(
+    DATASET_OVERRIDES.abercius_inscription.analysisMarkdown,
+    /hexameters \(lines 1–3 and 20–22\) verbatim|fourth-century.*Vita Abercii\* manuscript/i,
+  );
+
+  // 3. P46 notes alternate nominative rendering of Hebrews 1:8a in Limits (expanding NRSV) and plain-English scholarly discussion in analysis
+  assert.match(
+    DATASET_OVERRIDES.papyrus_46_philippians_2_6.showsMarkdown,
+    /God is your throne.*New Revised Standard Version \[NRSV\] margin/,
+  );
+  assert.match(
+    DATASET_OVERRIDES.papyrus_46_philippians_2_6.analysisMarkdown,
+    /definite article[\s\S]*Attridge[\s\S]*Harris[\s\S]*preferred by[\s\S]*Westcott[\s\S]*Moffatt[\s\S]*1:8b[\s\S]*fourth-century Greek codices Sinaiticus and Vaticanus[\s\S]*αὐτοῦ/,
+  );
+  assert.doesNotMatch(
+    DATASET_OVERRIDES.papyrus_46_philippians_2_6.analysisMarkdown,
+    /\barticular\b/i,
+  );
+
+  // 4. P66 explicitly identifies “the Word” with Jesus Christ (John 1:14, 1:17 across ff. 1r–1v) and names Jesus in 20:28
+  assert.match(
+    DATASET_OVERRIDES.papyrus_66_john_1_1.showsMarkdown,
+    /Jesus Christ[\s\S]*1:14[\s\S]*the Word became flesh[\s\S]*1:17[\s\S]*folios 1r–1v[\s\S]*risen Jesus/,
+  );
+  assert.match(
+    DATASET_OVERRIDES.papyrus_66_john_1_1.analysisMarkdown,
+    /folio 1r[\s\S]*καὶ ὁ λόγ\[ος\][\s\S]*folio 1v[\s\S]*became flesh[\s\S]*Jesus Christ/,
+  );
+
+  // 5. P.Oxy. III 405 introduces Bishop Irenaeus, names Jesus in Matt 3:17 / 4.6.7, and flags the Matt 3:17 lacuna
+  assert.match(
+    DATASET_OVERRIDES.papyrus_oxyrhynchus_405.showsMarkdown,
+    /Bishop Irenaeus of Lyons[\s\S]*Jesus’s baptism[\s\S]*my Son” restored in a break[\s\S]*Jesus as “truly man and truly God”/,
+  );
+});

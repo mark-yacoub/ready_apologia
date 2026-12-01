@@ -388,3 +388,53 @@ test('Pass 6 full line-by-line fact-check verbatim, museum-registry, and primary
   assert.match(byId['claudius-letter-to-alexandrians'].quote, /Wherefore I conjure you yet once again.*sail down to Alexandria from Syria or Egypt/);
   assert.match(byId['acts-of-pilate-forgery'].quote, /to the whole of the empire subject to him, with written commands/);
 });
+
+test('primary-source alignment locks (Suetonius, Lucian, Celsus, Galen, Porphyry, Appendix A)', () => {
+  const byId = Object.fromEntries(WITNESSES.map(w => [w.id, w]));
+
+  // Suetonius, Tacitus, and Section 3 discipline labels accurately include historians/scholars of early Christianity.
+  assert.match(byId['suetonius-lives-of-the-twelve-caesars'].noteMd, /Most classicists and historians/);
+  assert.doesNotMatch(byId['suetonius-lives-of-the-twelve-caesars'].noteMd, /Most classicists \(/);
+  assert.match(T.SECTIONS[0].evaluationMd, /Latin philologists, Roman historians, and historians of early Christianity/);
+  const pagan = T.SECTIONS.find(s => s.id === 'pagan-critics');
+  assert.match(pagan.classicalMd, /ancient historians and scholars of early Christianity/);
+  assert.match(pagan.introMd, /between the first century and AD 303/);
+
+  // Lucian note explicitly explains the Fowlers' omission of Greek "in Palestine" (ἐν τῇ Παλαιστίνῃ) printed in the Greek below.
+  assert.match(byId['lucian-peregrinus'].noteMd, /both tr\. A\. M\. Harmon, LCL 1936/);
+  assert.match(byId['lucian-peregrinus'].noteMd, /the Fowlers’ free rendering of §11 omits \*ἐν τῇ Παλαιστίνῃ\*, “in Palestine,” printed in the Greek below/);
+
+  // Celsus distinguishes speakers (Origen vs Celsus), explains Logos & "we", keeps 2.55 under resurrection witnesses (not wonders), and cites 1.38 / 1.28 / 1.68 / 2.48 for wonders.
+  assert.match(byId['celsus-contra-celsum'].noteMd, /quotations and paraphrases/);
+  assert.match(byId['celsus-contra-celsum'].noteMd, /1\.68; cf\. 2\.48/);
+  assert.match(byId['celsus-contra-celsum'].noteMd, /\*Logos\*, the divine Word/);
+  assert.match(byId['celsus-contra-celsum'].noteMd, /post-resurrection appearance reports.*“deluded by the same sorcery” \(\*γοητεία\*, 2\.55\)/);
+  assert.match(byId['celsus-contra-celsum'].quote, /\[Origen, 1\.38, summarizing Celsus\]: …he invents something altogether different, admitting somehow.*by help of magic and not by divine power/);
+  assert.doesNotMatch(byId['celsus-contra-celsum'].quote, /\[1\.28\]:/);
+  assert.match(byId['celsus-contra-celsum'].quote, /\[Origen, 2\.31, paraphrasing Celsus\]:.*punished by scourging and crucifixion/);
+  assert.match(byId['celsus-contra-celsum'].quote, /\[Celsus, in 2\.55\]:/);
+  assert.match(byId['celsus-contra-celsum'].quote, /\[Celsus, in 8\.12\]:/);
+  assert.match(pagan.evaluationMd, /Celsus \(\*Contra Celsum\* 1\.38; cf\. 1\.28, 1\.68, 2\.48\)/);
+  assert.doesNotMatch(pagan.evaluationMd, /Celsus \(\*Contra Celsum\* 1\.38, 2\.55/);
+  assert.match(T.CLOSING.md, /\*\*Celsus\*\* \(\*Contra Celsum\* 1\.38; cf\. 1\.28, 1\.68, 2\.48\)/);
+  assert.doesNotMatch(T.CLOSING.md, /\*\*Celsus\*\* \(\*Contra Celsum\* 1\.38, 2\.55/);
+
+  // Galen quotes both De Pulsuum Differentiis 2.4 and 3.3 plus the self-restraint lines of Summary of Plato's Republic, and scopes Walzer's brackets to the Republic quotation.
+  assert.match(byId['galen-de-pulsuum'].noteMd, /square brackets inside the \*Republic\* quotation, including “\[and miracles\],” are Walzer’s/);
+  assert.match(byId['galen-de-pulsuum'].quote, /\[De Pulsuum Differentiis 2\.4\]:.*school of Moses and Christ.*undemonstrated laws/);
+  assert.match(byId['galen-de-pulsuum'].quote, /\[Summary of Plato’s Republic\]:.*restraint in cohabitation.*self-discipline and self-control.*genuine philosophers/);
+
+  // Porphyry note avoids adding "as God" beyond Augustine's quoted wording.
+  assert.doesNotMatch(byId['porphyry-against-christians'].noteMd, /worshipping him as God/);
+  assert.match(byId['porphyry-against-christians'].noteMd, /worshipping him rather than honoring/);
+
+  // Tosefta blockquote scope note clarifies the excerpt is from Tosefta Hullin 2:22–23.
+  assert.match(byId['tosefta-hullin-talmud-abodah-zarah-27b'].noteMd, /Blockquote from \*Tosefta Hullin\* 2:22–23/);
+
+  // Appendix A date span covers both Carmen Christi (c. AD 35–50) and Phōs Hilaron (3rd to early 4th c. AD).
+  const appendix = T.SECTIONS.find(s => s.id === 'corroborative-and-disputed');
+  assert.match(appendix.introMd, /\(1st to early 4th c\. AD\)/);
+  assert.match(appendix.groups[0].label, /\(1st to early 4th c\. AD\)/);
+  assert.doesNotMatch(appendix.introMd, /AD 50–300/);
+  assert.doesNotMatch(appendix.groups[0].label, /AD 50–300/);
+});

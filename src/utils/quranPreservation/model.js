@@ -58,6 +58,8 @@ export function resolvePath(data, path) {
 }
 
 export const isPath = s => typeof s === 'string' && s.startsWith('[');
+export const isExtra = s => typeof s === 'string' && s.startsWith('extra:');
+const isHadithRef = s => isPath(s) || isExtra(s);
 
 /** Every stage, child and hadith in the dataset: the units that must be reachable from the page. */
 export function coverageUniverse(data) {
@@ -221,19 +223,37 @@ export function buildModel(dataset, config) {
     });
   }
 
-  /** The hadith at `path` with fixes applied: { path, url, english, arabic (null = hidden), labels }. */
+  /** The hadith at `path` (dataset path or `extra:<key>`) with fixes applied: { path, url, english, arabic (null = hidden), labels }. */
   const hadithCache = new Map();
+  const usedExtras = new Set();
   const hadith = (path, where) => {
     if (hadithCache.has(path)) return hadithCache.get(path);
-    const node = getNode(path, where);
-    if (!node || node.reference === undefined) {
-      if (node) err(`${where}: ${path} is not a hadith node`);
-      return null;
-    }
-    let url = urlOf(node);
-    let english = String(node.english_text ?? '');
-    let arabic = node.arabic_text ?? null;
+    let url;
+    let english;
+    let arabic;
     let labelOverride = null;
+    if (isExtra(path)) {
+      const key = path.slice(6);
+      const ex = C.EXTRA_HADITH?.[key];
+      if (!ex) {
+        err(`${where}: extra hadith "${path}" is not defined in EXTRA_HADITH`);
+        return null;
+      }
+      usedExtras.add(key);
+      url = ex.url || '';
+      english = String(ex.english ?? '');
+      arabic = ex.arabic ?? null;
+      labelOverride = ex.reference ?? null;
+    } else {
+      const node = getNode(path, where);
+      if (!node || node.reference === undefined) {
+        if (node) err(`${where}: ${path} is not a hadith node`);
+        return null;
+      }
+      url = urlOf(node);
+      english = String(node.english_text ?? '');
+      arabic = node.arabic_text ?? null;
+    }
     for (const f of fixesByPath.get(path) || []) {
       if (f.field === 'english') {
         if (typeof f.value === 'string') english = f.value;
@@ -256,7 +276,7 @@ export function buildModel(dataset, config) {
     }
     // Shape checks at the boundary: a card without a verifiable link or text must fail the build,
     // not render an empty chip pointing at href="".
-    if (!sunnahKey(url)) err(`${where}: ${path} has no Sunnah.com URL in its reference (got "${String(node.reference).slice(0, 80)}")`);
+    if (!sunnahKey(url)) err(`${where}: ${path} has no Sunnah.com URL in its reference (got "${String(url).slice(0, 80)}")`);
     if (!normEnglish(english)) err(`${where}: ${path} has no English text`);
     const labels = sunnahLabels(url);
     if (labelOverride) { labels.short = labelOverride; labels.long = labelOverride; }
@@ -348,10 +368,10 @@ export function buildModel(dataset, config) {
     else if (!h.arabic.includes(normArabic(a))) err(`${where}: Arabic excerpt not found verbatim in ${h.labels.short} (${h.path}): "${a}"`);
   };
 
-  /** Resolves `ref` (hadith path | quran:S:A | item:id) to a Ref.astro link object. */
+  /** Resolves `ref` (hadith path | extra:key | quran:S:A | item:id) to a Ref.astro link object. */
   const refFor = (ref, where, label) => {
     if (!ref) return null;
-    if (isPath(ref)) {
+    if (isHadithRef(ref)) {
       const h = hadith(ref, where);
       return h ? { ...h.link, label: label || h.labels.short, title: h.labels.long } : null;
     }
@@ -374,7 +394,7 @@ export function buildModel(dataset, config) {
   const partHtml = (p, where, { quoteMarks = true } = {}) => {
     if (p == null) return '';
     if (typeof p === 'string') return prose(p);
-    const src = isPath(p.from || p.ref) ? hadith(p.from || p.ref, where) : null;
+    const src = isHadithRef(p.from || p.ref) ? hadith(p.from || p.ref, where) : null;
     const out = [];
     if (p.arabic) {
       if (!src) err(`${where}: an Arabic excerpt needs a hadith ref`);
@@ -548,7 +568,7 @@ export function buildModel(dataset, config) {
     const out = [];
     specs.forEach((spec, i) => {
       const where = `ITEMS["${id}"].evidence[${i}]`;
-      claim(spec.path, where);
+      if (!isExtra(spec.path)) claim(spec.path, where);
       const merged = C.INTENTIONALLY_MERGED?.[spec.path];
       if (merged?.mode === 'drop') err(`${where}: ${spec.path} is listed in INTENTIONALLY_MERGED as dropped but is rendered here`);
       const h = hadith(spec.path, where);
@@ -593,7 +613,7 @@ export function buildModel(dataset, config) {
     if (!sc) return null;
     const anchorFor = (ref, evidenceN) => {
       if (evidenceN) return evidence[evidenceN - 1]?.anchor || null;
-      const e = isPath(ref) ? evidence.find(x => x.path === ref) : null;
+      const e = isHadithRef(ref) ? evidence.find(x => x.path === ref) : null;
       return e ? e.anchor : null;
     };
     const base = { caption: textOf(sc.caption) || C.SHOWCASE_LABELS?.[sc.type] || null, id: `sc-${id}` };
@@ -636,7 +656,7 @@ export function buildModel(dataset, config) {
         }
         return { ...base, type: 'versions', items: (sc.items || []).map((it, i) => {
           const w = `${where}.items[${i}]`;
-          const h = isPath(it.ref) ? hadith(it.ref, w) : null;
+          const h = isHadithRef(it.ref) ? hadith(it.ref, w) : null;
           if (it.arabic) checkArabic(it.arabic, h, w);
           return {
             labelHtml: tl(textOf(it.label) || h?.labels.short || ''),
@@ -677,7 +697,7 @@ export function buildModel(dataset, config) {
       case 'witnesses':
         return { ...base, type: 'witnesses', items: (sc.items || []).map((w, i) => {
           const at = `${where}.items[${i}]`;
-          const h = isPath(w.ref) ? hadith(w.ref, at) : null;
+          const h = isHadithRef(w.ref) ? hadith(w.ref, at) : null;
           if (w.arabic) checkArabic(w.arabic, h, at);
           return {
             scholar: textOf(w.who), deathAh: null, workHtml: w.work ? partHtml(w.work, at) : '',
@@ -786,8 +806,8 @@ export function buildModel(dataset, config) {
     let dekHtml = '';
     if (s.dek && typeof s.dek === 'object' && (s.dek.quote || s.dek.arabic)) {
       dekHtml = partHtml(s.dek, `SECTIONS["${s.id}"].dek`);
-      if (isPath(s.dek.ref)) {
-        claim(s.dek.ref, `SECTIONS["${s.id}"].dek.ref`);
+      if (isHadithRef(s.dek.ref)) {
+        if (isPath(s.dek.ref)) claim(s.dek.ref, `SECTIONS["${s.id}"].dek.ref`);
         const r = refFor(s.dek.ref, `SECTIONS["${s.id}"].dek`);
         if (r) dekHtml += ` <span class="qp-dek__ref">${linkHtml(r, r.label)}</span>`;
       }
@@ -824,6 +844,11 @@ export function buildModel(dataset, config) {
     if (m?.into && resolvePath(dataset, m.into) === undefined) err(`INTENTIONALLY_MERGED["${p}"].into: ${m.into} matches no dataset node`);
     if (!['drop', 'parts'].includes(m?.mode)) err(`INTENTIONALLY_MERGED["${p}"]: mode must be 'drop' or 'parts'`);
     if (m?.mode === 'drop' && m.into && !claimed.has(m.into)) err(`INTENTIONALLY_MERGED["${p}"]: the kept copy ${m.into} is not rendered anywhere`);
+  }
+
+  // ---- EXTRA_HADITH entries must be used (no stale extra texts) ----------------------------------
+  for (const k of Object.keys(C.EXTRA_HADITH || {})) {
+    if (!usedExtras.has(k)) err(`EXTRA_HADITH["${k}"] is not used anywhere`);
   }
 
   // ---- coverage: nothing in the dataset may be dropped silently ----------------------------------

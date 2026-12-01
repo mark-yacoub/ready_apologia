@@ -9,7 +9,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { createRenderer, linkFor, plainText, escapeAttr } from './render.js';
+import { createRenderer, linkFor, plainText } from './render.js';
 import {
   BASE_PATH, QUESTION_FALLBACKS, HUB_INTRO_FALLBACK, ARCHETYPE_BY_CASE, ANGLES, HOST_LABELS,
   HIDDEN_HOSTS, REFERENCE_HOSTS, COLLECTION_SHORT, SCHOLAR_ALIASES, SOURCE_GROUPS,
@@ -242,7 +242,7 @@ function buildCase(s, q, md, issues) {
 
   const tables = (s.comparison_tables || []).map(t => ({
     titleHtml: md.inline(t.title),
-    headers: t.headers.map(h => ({ html: md.inline(h), label: escapeAttr(plainText(h)) })),
+    headers: t.headers.map(h => ({ html: md.inline(h), label: plainText(h) })),
     rows: t.rows.map(r => r.map(cell => md.inline(cell))),
   }));
 

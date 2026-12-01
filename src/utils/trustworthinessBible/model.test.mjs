@@ -329,6 +329,51 @@ test('philological & statistical accuracy guards (RECON_AUDIT.md + Pass 3 R2 + P
   assert.ok(/προσκυνῶσιν/.test(lucian.noteMd));
   const mara = O.HISTORIANS_ITEMS.find(x => x.id === 'mara-bar-serapion-letter');
   assert.ok(/181v–185r/.test(mara.quoteCite));
+
+  // 13. Scholarly calibration guards (P66/P75/P72 dating, 2 Pet 1:1 variant, Vaticanus OT lacunae, Celsus, onomastics controls, Mark 3:21, 1 Cor 15, Luke 1:1-4 chip)
+  assert.ok(/Second- to Fourth-Century/.test(O.MANUSCRIPT_GROUPS[0].label) && !/Early-Fourth-Century/.test(O.MANUSCRIPT_GROUPS[0].label));
+  const p66 = O.MANUSCRIPT_ITEMS['p66-bodmer-papyrus-ii'];
+  assert.ok(/standard dating \(c\. AD 175–250\)/.test(p66.readingNote) && !/handwriting-based/.test(p66.readingNote) && /Nongbri 2014/.test(p66.date));
+  assert.ok(/Nongbri/.test(p75.noteMd) && /editorial revision \(\*recension\*\)/.test(p75.noteMd), 'P75 noteMd must gloss recension and note Nongbri (2016) implication');
+  const stage1Lead = CONTENT.SECTIONS[0].themes[0].leadMd;
+  assert.ok(/handwriting-based \(palaeographical\) dating/.test(stage1Lead) && /Nongbri/.test(stage1Lead));
+  const stage1Takeaway = CONTENT.SECTIONS[0].themes[2].takeawayMd;
+  assert.ok(/standard dating/.test(stage1Takeaway) && !/handwriting-based/.test(stage1Takeaway));
+  const tahrifEval = CONTENT.SECTIONS[0].assessments[1].evaluationMd;
+  assert.ok(/P52, P66, P75/.test(tahrifEval) && !/P46, P66, P75/.test(tahrifEval), 'Gospels witness list must cite P52 (not Pauline P46)');
+  assert.ok(!/second-century papyri/.test(tahrifEval), 'Ibn Hazm Move 4 must not assert unqualified second-century papyri');
+  const stage4Eval = CONTENT.SECTIONS[3].assessments[0].evaluationMd;
+  assert.ok(/175–250/.test(stage4Eval) && /standard dating/.test(stage4Eval) && !/handwriting-based/.test(stage4Eval) && !/P46, P66, P75\*\*, c\. AD 175–225/.test(stage4Eval));
+  const nicaeaCanon = O.CANON_ITEMS.find(x => x.id === 'canon-refuting-constantine-myth');
+  assert.ok(/175–250 on standard dating/.test(nicaeaCanon.noteMd) && !/handwriting-based/.test(nicaeaCanon.noteMd));
+  const p72 = O.MANUSCRIPT_ITEMS['p72-bodmer-vii-ix'];
+  assert.ok(/III\/IV/.test(p72.date) && /Orsini & Clarysse 2012: 300–350/.test(p72.date) && /Nongbri 2018/.test(p72.date));
+  assert.ok(!/pre-Nicene/i.test(p72.noteMd), 'P72 noteMd must not label a 3rd/4th-c. codex unconditionally pre-Nicene');
+  assert.ok(/κυρίου/.test(p72.noteMd) && /Granville Sharp/.test(p72.noteMd) && /non-proper/.test(p72.noteMd) && /NRSV margin/.test(p72.noteMd));
+  assert.ok(/Genesis 1:1–46:28/.test(vat.noteMd) && /105:27–137:6/.test(vat.noteMd));
+  const celsus = O.HISTORIANS_ITEMS.find(x => x.id === 'celsus-contra-celsum-resurrection');
+  assert.ok(/2\.13/.test(celsus.noteMd) && /2\.74/.test(celsus.noteMd) && /2\.27/.test(celsus.noteMd) && /distinct from the satirist Lucian of Samosata above/.test(celsus.noteMd));
+  const onoCtrl = O.ONOMASTICS_ITEMS.find(x => x.id === 'onomastics-gnostic-apocryphal-failure');
+  assert.ok(/William Horbury & David Noy/.test(onoCtrl.noteMd) && /Protevangelium of James/.test(onoCtrl.noteMd) && /Gospel of Peter/.test(onoCtrl.noteMd));
+  assert.ok(!/Eleazar/.test(onoCtrl.noteMd) && /ch\. 3/.test(onoCtrl.noteMd) && !/ch\. 8/.test(onoCtrl.noteMd) && /9:1–3/.test(onoCtrl.noteMd) && !/Galilean boy/.test(onoCtrl.noteMd));
+  assert.ok(/Journal for the Study of the New Testament/.test(onoCtrl.noteMd) && /JSNT\* 47, 2024/.test(onoCtrl.noteMd) && /JSNT\* 48, 2026/.test(onoCtrl.noteMd));
+  assert.ok(/chi-squared \(χ²\)/.test(onoCtrl.noteMd) && /Second- to Fourth-Century/.test(onoCtrl.title));
+  assert.ok(
+    onoCtrl.chips.some(c => c.href === 'https://www.newadvent.org/fathers/1001.htm') &&
+    onoCtrl.chips.some(c => c.href === 'https://www.newadvent.org/fathers/0847.htm') &&
+    onoCtrl.chips.some(c => c.href === 'https://www.newadvent.org/fathers/0807.htm'),
+    'onomastics-gnostic-apocryphal-failure must link primary apocryphal texts on New Advent',
+  );
+  assert.ok(!/uncharacteristic of pre-70 Galilean villages/.test(onoCtrl.noteMd));
+  assert.ok(CONTENT.SEO.description.length <= 170 && /15 manuscripts/.test(CONTENT.SEO.description) && !/96 biblical manuscripts/.test(CONTENT.SEO.description));
+  assert.equal(CONTENT.GLANCE[0].title, CONTENT.SECTIONS[0].title);
+  assert.ok(!/\(linked here\)/i.test(tahrifEval));
+  const famCard = O.EMBARRASSMENT_ITEMS.find(x => x.id === 'embarrass-jesus-family-insane');
+  assert.ok(/Relatives/.test(famCard.title) && !/Brothers/.test(famCard.title));
+  const creedCard = O.CANON_ITEMS.find(x => x.id === 'canon-1tim-2pet-scripture');
+  assert.ok(/I delivered … what I also received/.test(creedCard.noteMd) && /buried/.test(creedCard.noteMd) && /third day/.test(creedCard.noteMd) && /Cephas/.test(creedCard.noteMd) && /vv\. 3b–5/.test(creedCard.noteMd));
+  const bioCard = O.SYNTHESIS_ITEMS.find(x => x.id === 'verdict-who-do-you-say-that-i-am');
+  assert.ok(bioCard.chips.some(c => c.href === '/bible/lk/1#1'), 'verdict-who-do-you-say-that-i-am must include Luke 1:1-4 chip');
 });
 
 test('strict academic tone gate: zero banned words, unnamed strawmen, or first/second-person pronouns in our voice', () => {

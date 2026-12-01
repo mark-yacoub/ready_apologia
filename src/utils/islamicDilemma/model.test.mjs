@@ -3,8 +3,8 @@
  *   node --test src/utils/islamicDilemma/*.test.mjs
  *
  * - override keys ↔ md rows/objections (both directions)
- * - every quotation in content.js is verbatim (md, repo tafsir JSON, NASB data or the Droge
- *   translation); `…` marks an omission, so each part must appear, in order
+ * - every quotation in content.js is verbatim (md, repo tafsir JSON, NASB data, Droge translation,
+ *   or Nickel annotations); `…` marks an omission, so each part must appear, in order
  * - banned words (playbook §2.3) in our own voice: labels, headings, nav, hook, SEO, overrides
  * - structure: nav labels fit, glance targets exist, the H1's verse count matches §1
  * - the pre-610 whitelist has a date range for every entry
@@ -17,7 +17,7 @@ import * as C from './config.js';
 import * as T from './content.js';
 import { TABLE_ROWS, ANSWERS } from './overrides.js';
 import { BANNED, HEADLINE_BANNED, unquote } from './tone.js';
-import { refKey, quotesIn, leadIn, mdBlockquotes, normaliseQuote, countManuscripts, checkOverrides, collectContentQuotes, highlight, readMd, resolveTarget, nestQuotes } from './model.js';
+import { refKey, quotesIn, leadIn, mdBlockquotes, normaliseQuote, isSupplementalScan, countManuscripts, checkOverrides, collectContentQuotes, highlight, readMd, resolveTarget, nestQuotes } from './model.js';
 
 const md = readMd();
 const mdNorm = normaliseQuote(md);
@@ -92,6 +92,7 @@ test('every quotation in content.js is verbatim from its declared source', () =>
   const ik = readJson('src/data/quran/commentary/tafsir_ibn_kathir_catena.json');
   const tb = readJson('src/data/quran/commentary/tafsir_tabari_english.json');
   const droge = readJson('src/data/quran/english/droge_translation.json');
+  const nickel = readJson('src/data/quran/commentary/nickel_annotations.json');
   const nasb = {};
   const quotes = collectContentQuotes();
   assert.ok(quotes.length > 20, 'expected the content quotations to be collected');
@@ -115,6 +116,12 @@ test('every quotation in content.js is verbatim from its declared source', () =>
       const texts = keys.map(k => droge[k]?.text);
       assert.ok(texts.every(Boolean), `${q.path}: no Droge entry for ${keys.join(', ')}`);
       assert.ok(containsVerbatim(normaliseQuote(texts.join(' ')), q.text), `${q.path}: not verbatim in Droge ${keys.join(', ')}: "${q.text}"`);
+    } else if (s.nickel) {
+      const keys = [].concat(s.nickel);
+      const entries = keys.flatMap(k => nickel.filter(e => e.hafs_verse_id === k));
+      assert.ok(entries.length > 0, `${q.path}: no Nickel annotation entry for ${keys.join(', ')}`);
+      const hay = normaliseQuote(entries.map(e => e.content).join(' '));
+      assert.ok(containsVerbatim(hay, q.text), `${q.path}: not verbatim in Nickel ${keys.join(', ')}: "${q.text}"`);
     } else {
       assert.fail(`${q.path}: unknown quotation source`);
     }
@@ -169,16 +176,32 @@ test('highlights exist in their verse', () => {
   for (const c of T.QURAN.cards) assert.ok(highlight(rows.get(c.q) || '', c.highlight).found, `highlight "${c.highlight}" not in ${c.q}`);
 });
 
-test('pre-610 whitelist has a date range for every manuscript, and counting ignores stored dates', () => {
+test('pre-610 whitelist has a date range for every manuscript, excludes supplemental leaves, and ignores stored dates', () => {
   for (const [id, range] of Object.entries(C.PRE_610_MSS)) assert.ok(typeof range === 'string' && /\d/.test(range), `${id}: missing range`);
+  assert.equal(isSupplementalScan({ image_name: '032_57r Suppl.jpg' }), true);
+  assert.equal(isSupplementalScan({ image_name: '011_65r_Suppl_01370.jpg' }), true);
+  assert.equal(isSupplementalScan({ image_name: '032_369.jpg' }), false);
+
   const rows = [
-    { ms_id: 'P66', earliest_date: 100 }, { ms_id: 'P66', earliest_date: 100 },
-    { ms_id: '01', earliest_date: 330 }, { ms_id: '0211', earliest_date: 600 }, { ms_id: '019', earliest_date: 700 },
+    { ms_id: 'P66', earliest_date: 100, image_name: 'p66_bodmer_1.jpg' },
+    { ms_id: 'P66', earliest_date: 100, image_name: 'p66_bodmer_8.jpg' },
+    { ms_id: '01', earliest_date: 330, image_name: '01.jpg' },
+    { ms_id: '032', earliest_date: 375, image_name: '032_57r Suppl.jpg' },
+    { ms_id: '0211', earliest_date: 600, image_name: '0211.jpg' },
+    { ms_id: '019', earliest_date: 700, image_name: '019.jpg' },
   ];
-  const { distinct, pre, unverified } = countManuscripts(rows);
-  assert.equal(distinct.length, 4);
+  const { distinct, pre, preRows, unverified } = countManuscripts(rows, C.PRE_610_MSS, C.FIRST_REVELATION_CE, { verseId: 'jn_1_1' });
+  assert.equal(distinct.length, 5);
   assert.deepEqual(pre.map(r => r.ms_id), ['P66', '01']);
+  assert.equal(preRows.length, 3);
   assert.deepEqual(unverified.map(r => r.ms_id), ['0211']);
+
+  // Original-hand leaves of 032 (e.g. Mark 15:39) remain counted as pre-610.
+  const mkRows = [{ ms_id: '032', earliest_date: 375, image_name: '032_369.jpg' }];
+  assert.deepEqual(countManuscripts(mkRows, C.PRE_610_MSS, C.FIRST_REVELATION_CE, { verseId: 'mk_15_39' }).pre.map(r => r.ms_id), ['032']);
+  // Explicit per-verse exclusion catches 032 on jn_1_1 even without a Suppl filename suffix.
+  const renamedJn = [{ ms_id: '032', earliest_date: 375, image_name: '032_57r.jpg' }];
+  assert.deepEqual(countManuscripts(renamedJn, C.PRE_610_MSS, C.FIRST_REVELATION_CE, { verseId: 'jn_1_1' }).pre, []);
 });
 
 test('link targets resolve with the shared policy (BASE-aware, Qurʾān internal)', () => {
@@ -200,7 +223,27 @@ test('view model builds with real manuscript data (skipped without node:sqlite)'
   // Only the known data note (0211 stored as 600 but labelled 7th–9th c.) is allowed.
   assert.deepEqual(m.warnings.filter(w => !/not counted as pre-610.*\b0211\b/.test(w)), []);
   assert.equal(m.gospel.passages.length, 4);
-  for (const p of m.gospel.passages) assert.ok(p.pre610 > 0 && p.pre610 <= p.total, `${p.id}: ${p.pre610}/${p.total}`);
+  for (const p of m.gospel.passages) {
+    assert.ok(p.pre610 > 0 && p.pre610 <= p.total, `${p.id}: ${p.pre610}/${p.total}`);
+    assert.ok(p.manuscripts.every(r => !isSupplementalScan(r)), `${p.id}: supplemental scan leaked into pre-610 carousel`);
+    assert.ok(p.countLabel.includes(p.ref), `${p.id}: countLabel omits passage ref "${p.ref}"`);
+    assert.ok(p.scansSummary.includes(p.ref), `${p.id}: scansSummary omits passage ref "${p.ref}"`);
+    assert.ok(p.chips.every(ch => ch.label.includes(p.ref)), `${p.id}: chip omits passage ref "${p.ref}"`);
+  }
+  const byId = Object.fromEntries(m.gospel.passages.map(p => [p.id, p]));
+  assert.equal(byId['jn-1-1'].pre610, 5, 'jn_1_1 excludes 032 7th-century supplemental quire');
+  assert.ok(!byId['jn-1-1'].manuscripts.some(r => r.ms_id === '032'), '032 Suppl must not be in jn-1-1 carousel');
+  assert.ok(byId['mk-15-39'].manuscripts.some(r => r.ms_id === '032'), '032 original hand stays in mk-15-39');
+  assert.ok(byId['mt-28-19'].manuscripts.some(r => r.ms_id === '032'), '032 original hand stays in mt-28-19');
+  assert.equal(byId['jn-1-1'].countLabel, '5 copies of John 1:1 on this site are dated before 610');
+  assert.equal(byId['jn-1-1'].scansSummary, 'See the scans of these 5 copies of John 1:1');
+  assert.equal(byId['jn-1-1'].chips[1].label, 'All 13 manuscripts of John 1:1');
+  for (const w of m.textHistory.witnesses.items) {
+    assert.ok(!/\*/.test(w.englishHtml), `${w.scholar}: leaked markdown asterisk in englishHtml: ${w.englishHtml}`);
+    assert.ok(!/\*/.test(w.workHtml), `${w.scholar}: leaked markdown asterisk in workHtml: ${w.workHtml}`);
+  }
+  const hazm = m.textHistory.witnesses.items.find(w => w.scholar === 'Ibn Ḥazm');
+  assert.match(hazm.englishHtml, /<em>The Quran with Christian Commentary<\/em>/);
   assert.equal(m.quran.cards.length + m.quran.compact.length, 6);
   assert.equal(m.answers.items.length, 3);
   assert.ok(m.sources.groups.some(g => g.kind === 'sunnah'));

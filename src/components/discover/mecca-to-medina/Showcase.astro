@@ -37,6 +37,7 @@ const C = COMPONENTS[sc.type];
       ))}
     </div>
   )}
-  {C && <C sc={sc} id={sc.id} />}
+  {/* Shared hrv archetypes also render sc.noteHtml; clear it on <C> so line 41 stays the single note renderer. */}
+  {C && <C sc={{ ...sc, noteHtml: '' }} id={sc.id} />}
   {sc.noteHtml && <p class="hrv-sc__note mm-sc__note" set:html={sc.noteHtml} />}
 </section>
