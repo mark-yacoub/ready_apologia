@@ -1,10 +1,10 @@
 /**
- * Pure DOM view builder & interactive filter/chip/caveat controller for `<dialog class="qk-sheet">`.
+ * Pure DOM view builder & interactive filter/chip controller for `<dialog class="qk-sheet">`.
  *
  * Responsibilities:
  *   - Builds the sheet header, filter input (`> 12` points), wrapping category jump chips
- *     (`>= 3` categories and `> 25` points), sticky uppercase category headers, point rows with
- *     inline `[ref]` badges, and collapsed `<details class="qk-caveats">` disclosures.
+ *     (`>= 3` categories and `> 25` points), sticky uppercase category headers, and point rows with
+ *     inline `[ref]` badges.
  *   - Uses `createElement` / `createElementNS` + `textContent` exclusively (never `innerHTML`).
  *   - Contains zero History/Router/Analytics calls; exposes a clean view API to `sheet-nav.js`.
  */
@@ -289,53 +289,20 @@ function buildGroupSection(group, createRow) {
   section.appendChild(head);
 
   const catNorm = normSearch(group.category);
-  const regularPts = group.points.filter((p) => p.role !== 'caveat');
-  const caveatPts = group.points.filter((p) => p.role === 'caveat');
-
-  const regularRecs = [];
-  if (regularPts.length > 0) {
-    const ol = el('ol', 'qk-rows');
-    for (const pt of regularPts) {
-      const rec = createRow(pt, catNorm);
-      regularRecs.push(rec);
-      ol.appendChild(rec.li);
-    }
-    section.appendChild(ol);
+  const recs = [];
+  const ol = el('ol', 'qk-rows');
+  for (const pt of group.points) {
+    const rec = createRow(pt, catNorm);
+    recs.push(rec);
+    ol.appendChild(rec.li);
   }
-
-  let caveatsDetails = null;
-  let caveatsCountEl = null;
-  const caveatRecs = [];
-  if (caveatPts.length > 0) {
-    caveatsDetails = el('details', 'qk-caveats');
-    const sum = el('summary', 'qk-caveats__sum');
-    const sumText = el('span');
-    sumText.appendChild(document.createTextNode('Disputed / context · '));
-    caveatsCountEl = el('span', 'qk-caveats__count', String(caveatPts.length));
-    sumText.appendChild(caveatsCountEl);
-    sum.appendChild(sumText);
-    sum.appendChild(makeSvg('chevronDown', 'qk-icon qk-caveats__chev'));
-    caveatsDetails.appendChild(sum);
-
-    const cavOl = el('ol', 'qk-rows qk-rows--caveats');
-    for (const pt of caveatPts) {
-      const rec = createRow(pt, catNorm);
-      caveatRecs.push(rec);
-      cavOl.appendChild(rec.li);
-    }
-    caveatsDetails.appendChild(cavOl);
-    section.appendChild(caveatsDetails);
-  }
+  section.appendChild(ol);
 
   return {
     section,
     headCount,
     totalCount: group.points.length,
-    regularRecs,
-    caveatsDetails,
-    caveatsCountEl,
-    totalCaveats: caveatPts.length,
-    caveatRecs,
+    recs,
   };
 }
 
@@ -435,25 +402,10 @@ export function createSheetView(
     let totalVisible = 0;
     for (const g of groupRecords) {
       let groupVisible = 0;
-      for (const r of g.regularRecs) {
+      for (const r of g.recs) {
         const match = !filtering || tokens.every((t) => r.haystack.includes(t));
         r.li.hidden = !match;
         if (match) groupVisible += 1;
-      }
-
-      if (g.caveatsDetails) {
-        let cavVisible = 0;
-        for (const r of g.caveatRecs) {
-          const match = !filtering || tokens.every((t) => r.haystack.includes(t));
-          r.li.hidden = !match;
-          if (match) cavVisible += 1;
-        }
-        g.caveatsDetails.hidden = cavVisible === 0;
-        if (g.caveatsCountEl) {
-          g.caveatsCountEl.textContent = String(filtering ? cavVisible : g.totalCaveats);
-        }
-        g.caveatsDetails.open = filtering && cavVisible > 0;
-        groupVisible += cavVisible;
       }
 
       g.section.hidden = groupVisible === 0;
@@ -503,11 +455,6 @@ export function createSheetView(
       row = rowById.get(pointId);
     }
     if (!row) return false;
-
-    const parentCaveats = row.closest('details.qk-caveats');
-    if (parentCaveats instanceof HTMLDetailsElement && !parentCaveats.open) {
-      parentCaveats.open = true;
-    }
 
     const behavior = prefersReducedMotion() ? 'auto' : 'smooth';
     row.scrollIntoView({ block: 'center', behavior });

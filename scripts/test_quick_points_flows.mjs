@@ -9,7 +9,7 @@
  *
  * Verifies all 6 required user flows (URL, `dialog.open`, flashed/focused row or target, `.main-content` scrollTop):
  *   (a) toggle -> open + `#quick` -> Back -> closed, URL restored, no scroll jump
- *   (b) same-page tap (`quran-preservation` + closed-`<details>` target on `divinity-timeline`)
+ *   (b) same-page tap (`quran-preservation` + closed-`<details>` fixture target on `divinity-timeline`)
  *       -> dialog closed, target below sticky bar, enclosing `<details>` open -> Back -> sheet open on
  *       `#quick:<id>`, row in view, focused, and flashed
  *   (c) cross-page tap on `hadith-reliability` hub -> case page -> Back -> hub sheet open on that row;
@@ -314,7 +314,7 @@ try {
     })`);
     assert.equal(openState.open, true, 'Expected Quick Points dialog to be open');
     assert.equal(openState.hash, '#quick', 'Expected #quick URL hash when opened from toggle');
-    assert.equal(openState.rows, 25, 'Expected 25 rows on hadith-reliability sheet');
+    assert.equal(openState.rows, 23, 'Expected 23 rows on hadith-reliability sheet');
 
     await browser.evaluate(`history.back()`);
     await browser.waitUntil(
@@ -407,25 +407,34 @@ try {
       assert.equal(backState.flashed, true, 'Expected tapped row flashed on Back');
       assert.equal(backState.inView, true, 'Expected tapped row visible inside .qk-body');
 
-      // Part 2: closed-<details> target on divinity-timeline (`event-paris_magical_papyrus`)
+      // Part 2: closed-<details> target on divinity-timeline. No shipped Quick Point targets a closed
+      // <details> right now, so re-point the first row at one (`event-papyrus_77`) in the inline JSON
+      // before the sheet is first built (the client parses `[data-qk-data]` lazily on first open).
       await browser.navigateAndSettle(`${baseUrl}/discover/divinity-timeline/`);
-      const initiallyClosed = await browser.evaluate(
-        `document.getElementById('event-paris_magical_papyrus')?.closest('details')?.open === false`,
-      );
-      assert.equal(initiallyClosed, true, 'Expected target ancestor <details> to start closed');
+      const fixture = await browser.evaluate(`(() => {
+        const target = document.getElementById('event-papyrus_77');
+        const dataEl = document.querySelector('[data-qk-root] [data-qk-data]');
+        const data = JSON.parse(dataEl.textContent);
+        const pt = data.groups[0].points[0];
+        pt.hash = 'event-papyrus_77';
+        pt.href = pt.path + '#event-papyrus_77';
+        dataEl.textContent = JSON.stringify(data);
+        return { id: pt.id, closed: target?.closest('details')?.open === false };
+      })()`);
+      assert.equal(fixture.closed, true, 'Expected target ancestor <details> to start closed');
 
       await browser.trustedClick('[data-qk-open]');
       await browser.waitUntil(`document.querySelector('[data-qk-dialog]')?.open === true`);
       await browser.evaluate(
-        `document.querySelector('a.qk-row[data-qk-id="event-paris_magical_papyrus"]').click()`,
+        `document.querySelector('a.qk-row[data-qk-id="${fixture.id}"]').click()`,
       );
       await browser.waitUntil(
-        `document.querySelector('[data-qk-dialog]')?.open === false && location.hash === '#event-paris_magical_papyrus'`,
+        `document.querySelector('[data-qk-dialog]')?.open === false && location.hash === '#event-papyrus_77'`,
       );
       await browser.nextFrames(2);
 
       const dtlState = await browser.evaluate(`(() => {
-        const target = document.getElementById('event-paris_magical_papyrus');
+        const target = document.getElementById('event-papyrus_77');
         const bar = document.querySelector('.dtl-nav');
         const enclosingDetails = target.closest('details');
         return {
@@ -677,11 +686,11 @@ try {
       try {
         // 1. divinity-timeline (`data-reveal-own` prevents `sheet-nav.js` duplicate scroll)
         await browser.navigateAndSettle(
-          `${baseUrl}/discover/divinity-timeline/#event-paris_magical_papyrus`,
+          `${baseUrl}/discover/divinity-timeline/#event-papyrus_77`,
         );
 
         const dtlCold = await browser.evaluate(`(() => {
-          const target = document.getElementById('event-paris_magical_papyrus');
+          const target = document.getElementById('event-papyrus_77');
           const bar = document.querySelector('.dtl-nav');
           const rect = target.getBoundingClientRect();
           return {
@@ -699,7 +708,7 @@ try {
           1,
           `Expected exactly 1 scrollIntoView call on divinity-timeline cold arrival, got ${JSON.stringify(dtlCold.calls)}`,
         );
-        assert.equal(dtlCold.calls[0].id, 'event-paris_magical_papyrus');
+        assert.equal(dtlCold.calls[0].id, 'event-papyrus_77');
         assert.equal(dtlCold.detailsOpen, true, 'Expected closed <details> opened on cold arrival');
         assert.ok(
           dtlCold.targetTop >= dtlCold.barBottom - 1 && dtlCold.targetTop < dtlCold.viewportHeight,

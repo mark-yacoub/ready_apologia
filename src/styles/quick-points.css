@@ -173,7 +173,6 @@
 .qk-close:focus-visible,
 .qk-chip:focus-visible,
 .qk-row:focus-visible,
-.qk-caveats__sum:focus-visible,
 .qk-filter__clear:focus-visible,
 .qk-empty__btn:focus-visible {
   outline: 2px solid var(--qk-teal);
@@ -559,57 +558,6 @@
   height: 16px;
 }
 
-/* ---- Caveat Disclosure (<details class="qk-caveats">) -------------------- */
-.qk-caveats {
-  background: #f6f3ec;
-  border-top: 1px solid var(--qk-line);
-}
-
-.qk-caveats__sum {
-  list-style: none;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  min-height: 44px;
-  padding: 6px 14px;
-  cursor: pointer;
-  font: 600 0.82rem/1.2 var(--qk-sans);
-  color: var(--qk-ink-2);
-  -webkit-tap-highlight-color: transparent;
-}
-
-.qk-caveats__sum::-webkit-details-marker {
-  display: none;
-}
-
-.qk-caveats__sum:hover {
-  background: rgba(27, 25, 23, 0.04);
-}
-
-.qk-caveats__count {
-  font-variant-numeric: tabular-nums;
-  color: var(--qk-muted);
-}
-
-.qk-caveats__chev {
-  transition: transform 0.15s ease;
-  color: var(--qk-muted);
-}
-
-.qk-caveats[open] .qk-caveats__chev {
-  transform: rotate(180deg);
-}
-
-.qk-rows--caveats {
-  background: #f9f7f2;
-  border-top: 1px solid var(--qk-line);
-}
-
-.qk-rows--caveats .qk-row__stmt {
-  color: var(--qk-ink-2);
-}
-
 /* ---- Empty Filter State -------------------------------------------------- */
 .qk-empty {
   padding: 36px 20px;
@@ -669,7 +617,6 @@
     animation: none;
     background-color: rgba(14, 94, 111, 0.1);
   }
-  .qk-caveats__chev,
   .qk-seg__btn,
   .qk-chip,
   .qk-row {

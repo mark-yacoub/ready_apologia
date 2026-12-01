@@ -92,7 +92,7 @@ test('validateQuickPoints ref contract: trims string, maps null/absent to null, 
   }
 });
 
-test('validateQuickPoints passes ref & pageKey through, handles null/absent ref, orders caveats last, and excludes needsReview', () => {
+test('validateQuickPoints passes ref & pageKey through, handles null/absent ref, keeps file order, and excludes needsReview', () => {
   const fixture = {
     article: 'sample-topic',
     title: 'Sample Topic Title',
@@ -111,11 +111,11 @@ test('validateQuickPoints passes ref & pageKey through, handles null/absent ref,
             impactScore: 9,
           },
           {
-            id: 'pt-caveat',
-            statement: 'Disputed context note placed before support in JSON',
+            id: 'pt-second',
+            statement: 'Second statement keeps its place in file order',
             ref: null,
-            target: '/discover/sample-topic#caveat-1',
-            role: 'caveat',
+            target: '/discover/sample-topic#sec-2',
+            role: 'support',
             impactScore: 4,
           },
           {
@@ -178,6 +178,17 @@ test('validateQuickPoints passes ref & pageKey through, handles null/absent ref,
   });
   assert.deepEqual(flat[1], {
     n: 2,
+    id: 'pt-second',
+    statement: 'Second statement keeps its place in file order',
+    ref: null,
+    role: 'support',
+    href: '/preview/discover/sample-topic#sec-2',
+    path: '/preview/discover/sample-topic',
+    pageKey: '/discover/sample-topic',
+    hash: 'sec-2',
+  });
+  assert.deepEqual(flat[2], {
+    n: 3,
     id: 'pt-default',
     statement: 'Second support statement (absent role & absent ref)',
     ref: null,
@@ -186,17 +197,6 @@ test('validateQuickPoints passes ref & pageKey through, handles null/absent ref,
     path: '/preview/discover/sample-topic/sub-page',
     pageKey: '/discover/sample-topic/sub-page',
     hash: '',
-  });
-  assert.deepEqual(flat[2], {
-    n: 3,
-    id: 'pt-caveat',
-    statement: 'Disputed context note placed before support in JSON',
-    ref: null,
-    role: 'caveat',
-    href: '/preview/discover/sample-topic#caveat-1',
-    path: '/preview/discover/sample-topic',
-    pageKey: '/discover/sample-topic',
-    hash: 'caveat-1',
   });
   assert.deepEqual(flat[3], {
     n: 4,
@@ -253,7 +253,7 @@ test('validateQuickPoints aggregates all shape, uniqueness, statement, role, ref
       assert.match(err.message, /ref "\[Muslim 1452a\]" must not contain "\[" or "\]"/);
       assert.match(err.message, /ref must be a non-empty string or null/);
       assert.match(err.message, /ref must be a string or null/);
-      assert.match(err.message, /role "invalid-role" must be "lead", "support", or "caveat"/);
+      assert.match(err.message, /role "invalid-role" must be "lead" or "support"/);
       assert.match(err.message, /statement must be a non-empty string/);
       assert.match(err.message, /must start with "\/discover\/right-slug"/);
       assert.match(err.message, /has an empty "#hash"/);
@@ -288,7 +288,7 @@ test('loadQuickPoints memoises results and validates every JSON file present in 
       ids.add(pt.id);
       assert.ok(pt.statement.length > 0);
       assert.ok(pt.ref === null || (typeof pt.ref === 'string' && pt.ref.length > 0 && !/[\[\]]/.test(pt.ref)));
-      assert.ok(['lead', 'support', 'caveat'].includes(pt.role));
+      assert.ok(['lead', 'support'].includes(pt.role));
       assert.ok(
         pt.pageKey === `/discover/${slug}` || pt.pageKey.startsWith(`/discover/${slug}/`),
         `Unexpected pageKey ${pt.pageKey} for ${slug}`,

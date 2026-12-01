@@ -8,7 +8,7 @@
  *   - Missing file for `slug` -> returns `null` (no toggle rendered on the page).
  *   - Present file -> validates full shape and throws a single aggregated Error if invalid.
  *   - Renders ONLY `groups` (never `needsReview`).
- *   - Optional `role`: `"lead" | "support" | "caveat"` (absent = `"support"`), caveats ordered last per category.
+ *   - Optional `role`: `"lead" | "support"` (absent = `"support"`); points keep their file order.
  *   - Optional `ref`: non-empty trimmed string (no `[` or `]`) or `null` / absent (`null`).
  *   - Emits canonical `pageKey` alongside `BASE`-prefixed `path` and `href`, with continuous `n = 1..N`.
  */
@@ -16,7 +16,7 @@
 import { BASE, normalizeBase, toPageKey } from './paths.js';
 
 export { BASE, toPageKey };
-export const ALLOWED_ROLES = new Set(['lead', 'support', 'caveat']);
+export const ALLOWED_ROLES = new Set(['lead', 'support']);
 
 const SLUG_RE = /^[a-z0-9-]+$/;
 const INVALID_ID_CHARS_RE = /[\s#]/;
@@ -69,7 +69,7 @@ function validatePoint(pt, pLoc, { expectedPrefix, base, seenIds, problems }) {
   if (pt.role !== undefined) {
     if (typeof pt.role !== 'string' || !ALLOWED_ROLES.has(pt.role)) {
       problems.push(
-        `${pLoc} (${idLabel}): role ${JSON.stringify(pt.role)} must be "lead", "support", or "caveat"`,
+        `${pLoc} (${idLabel}): role ${JSON.stringify(pt.role)} must be "lead" or "support"`,
       );
     } else {
       role = pt.role;
@@ -172,22 +172,19 @@ export function validateQuickPoints(raw, slug, options = {}) {
         return;
       }
 
-      const mainPoints = [];
-      const caveatPoints = [];
+      const prepared = [];
 
       group.points.forEach((pt, pi) => {
-        const prepared = validatePoint(pt, `${gLoc}.points[${pi}]`, {
+        const point = validatePoint(pt, `${gLoc}.points[${pi}]`, {
           expectedPrefix,
           base,
           seenIds,
           problems,
         });
-        if (!prepared) return;
-        if (prepared.role === 'caveat') caveatPoints.push(prepared);
-        else mainPoints.push(prepared);
+        if (point) prepared.push(point);
       });
 
-      const outPoints = [...mainPoints, ...caveatPoints].map((pt) => {
+      const outPoints = prepared.map((pt) => {
         n += 1;
         return { n, ...pt };
       });
