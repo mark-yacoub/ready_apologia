@@ -107,6 +107,22 @@ export function isDeuterocanonical(book) {
 }
 
 /**
+ * True when `(book, chapter, verse)` exists in standard MT/English (ESV) numbering
+ * (or is an NT verse). Returns false for deuterocanonical books, LXX-only additions
+ * (Ps 151, Dan 13-14), and out-of-range coordinates.
+ */
+export function hasMtVerse(book, chapter, verse) {
+  const b = normBook(book);
+  const c = normNum(chapter);
+  const v = normNum(verse);
+
+  if (NT_BOOKS.has(b)) return POSITIVE_INT.test(c) && POSITIVE_INT.test(v);
+  if (!CANONICAL_OT_BOOKS.has(b)) return false;
+
+  return indexHasVerse(MT_INDEX, b, c, v);
+}
+
+/**
  * True when MT/English verse `(book, chapter, verse)` has a 1-to-1 equivalent verse
  * in the site's LXX2012 reader (or is an NT / valid deuterocanonical verse).
  */

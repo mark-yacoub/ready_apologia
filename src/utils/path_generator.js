@@ -36,9 +36,9 @@ const POSITIVE_INT = /^[1-9]\d*$/;
  * True when a verse id can have a verse page: its book has a reader, its chapter is one of
  * that reader's chapters (`/bible/<book>/<chapter>` exists), and chapter and verse are
  * positive integers. This drops manuscript rows keyed to a book's title or ending
- * (`1cor_0_0`, `1cor_z_z`, `1cor_10_0`), books with no reader (`PrAzar_*`) and chapters
- * the reader doesn't have (LXX additions such as Daniel 13–14, mis-keyed rows such as
- * `1jn_10_30`). Their pages linked back to chapters that don't exist.
+ * (`1cor_0_0`, `1cor_z_z`, `1cor_10_0`), non-lowercase/unknown books (`PrAzar_*`) and
+ * chapters the reader doesn't have (mis-keyed rows such as `1jn_10_30` or `lv_40_1`).
+ * Their pages linked back to chapters that don't exist.
  * @param {string} id - verse id in reader (LXX for the OT) numbering
  */
 export function hasReaderChapter(id) {

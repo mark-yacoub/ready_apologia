@@ -9,6 +9,7 @@ import {
   mapLxxToMt,
   hasLxxEquivalent,
   hasMtEquivalent,
+  hasMtVerse,
   isDeuterocanonical,
   mapMtChapterToLxx,
   mapLxxChapterToMt,
@@ -162,6 +163,12 @@ test('Major OT versification differences across Psalms, Exodus, 1 Kings, Daniel,
   assert.deepEqual(mapMtToLxx('dn', '4', '37'), { book: 'dn', chapter: '4', verse: '34' });
   assert.equal(hasMtEquivalent('dn', '13', '1'), false);
   assert.equal(hasMtEquivalent('dn', '14', '1'), false);
+  assert.equal(hasMtVerse('dn', '12', '13'), true);
+  assert.equal(hasMtVerse('dn', '13', '1'), false);
+  assert.equal(hasMtVerse('dn', '14', '1'), false);
+  assert.equal(hasMtVerse('ps', '151', '1'), false);
+  assert.equal(hasMtVerse('gn', '8', '4'), true);
+  assert.equal(hasMtVerse('prazar', '1', '1'), false);
 
   // Malachi 4:4-6 reorder & Joel identity (Brenton LXX2012 matches English Joel)
   assert.deepEqual(mapMtToLxx('mal', '4', '4'), { book: 'mal', chapter: '4', verse: '6' });

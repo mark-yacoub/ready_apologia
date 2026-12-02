@@ -16,6 +16,15 @@ test('the three placement rules', () => {
   assert.deepEqual(host, { book: 'gn', chapter: '37', verse: '32' });
   const m = mapMtToLxx('gn', '37', '32');
   assert.equal(readerRouteForMt('gn_37_33'), `gn_${m.chapter}_${m.verse}`);
+  // 4. Pure LXX-only additions (not in MT) -> own page and query own id
+  assert.equal(readerRouteForMt('dn_13_1'), 'dn_13_1');
+  assert.equal(readerRouteForMt('dn_14_42'), 'dn_14_42');
+  assert.equal(readerRouteForMt('ps_151_1'), 'ps_151_1');
+  assert.deepEqual(mtIdsForReaderRoute('dn_13_1'), ['dn_13_1']);
+  assert.deepEqual(mtIdsForReaderRoute('ps_151_1'), ['ps_151_1']);
+  // Colliding LXX-only split verse must NOT query the MT verse (which lives on host gn_8_3)
+  assert.equal(readerRouteForMt('gn_8_4'), 'gn_8_3');
+  assert.deepEqual(mtIdsForReaderRoute('gn_8_4'), []);
   // NT / deuterocanon / malformed
   assert.equal(readerRouteForMt('jn_3_16'), 'jn_3_16');
   assert.equal(readerRouteForMt('bar_3_35'), 'bar_3_35');
@@ -24,6 +33,7 @@ test('the three placement rules', () => {
 
 test('anchors only point at verses the reader has', () => {
   assert.deepEqual(readerAnchorForMt('jon_1_17'), { book: 'jon', chapter: '2', verse: '1' });
+  assert.deepEqual(readerAnchorForMt('dn_13_1'), { book: 'dn', chapter: '13', verse: '1' });
   assert.deepEqual(readerAnchorForMt('prv_22_6'), { book: 'prv', chapter: '22', verse: undefined });
 });
 
