@@ -1,0 +1,30 @@
+---
+/**
+ * Native <dialog> inline primary-source viewer.
+ * Populated lazily on citation tap from `/data/wives/<slug>/sources[-N].json` via safe textContent DOM construction.
+ */
+import { PROFILE_LABELS } from '../../../utils/wivesOfMuhammad/config.js';
+---
+
+<dialog class="wiv-drawer" id="wiv-source-drawer" aria-labelledby="wiv-drawer-title" data-wiv-drawer>
+  <div class="wiv-drawer__shell">
+    <header class="wiv-drawer__head">
+      <div class="wiv-drawer__head-text">
+        <span class="wiv-drawer__eyebrow" data-wiv-drawer-tier>{PROFILE_LABELS.drawerTitle}</span>
+        <h2 class="wiv-drawer__title" id="wiv-drawer-title" data-wiv-drawer-title>{PROFILE_LABELS.drawerTitle}</h2>
+      </div>
+      <button type="button" class="wiv-drawer__close" data-wiv-drawer-close aria-label="Close source panel">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </header>
+
+    <div class="wiv-drawer__body" data-wiv-drawer-body>
+      <p class="wiv-drawer__status">{PROFILE_LABELS.drawerLoading}</p>
+    </div>
+
+    <footer class="wiv-drawer__foot" data-wiv-drawer-foot hidden></footer>
+  </div>
+</dialog>

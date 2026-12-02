@@ -1,0 +1,51 @@
+---
+/**
+ * Hub bio card: monogram, name, origin and year, attested bio stats (unknowns omitted),
+ * summary, "Read biography". The single card template: hub.js moves these nodes for flat
+ * sorting rather than rebuilding them. The group badge and wife number are toggled by CSS
+ * (badge only in the flat view, number only in the grouped view).
+ */
+import { tl } from '../../../utils/hadithReliability/render.js';
+
+export interface Props {
+  profile: any;
+  showNumber?: boolean;
+}
+
+const { profile, showNumber = false } = Astro.props;
+const monoKind = profile.display_group === 'wives_canonical' ? 'wife' : profile.display_group === 'concubines' ? 'concubine' : 'notice';
+const subParts = [profile.tribe_short, profile.yearShort].filter(Boolean);
+---
+
+<a href={profile.href} class="wiv-card" data-wiv-card={profile.id} data-astro-prefetch="hover">
+  <div class="wiv-card__top">
+    <span class={`wiv-monogram wiv-monogram--${monoKind}`} aria-hidden="true">
+      <span set:html={tl(profile.monogram)} />
+      {showNumber && <span class="wiv-monogram__num">{profile.positionInGroup}</span>}
+    </span>
+    <div class="wiv-card__head">
+      <div class="wiv-card__title-row">
+        <h3 class="wiv-card__name" set:html={tl(profile.name_en)} />
+        <span class="wiv-badge wiv-badge--group">{profile.groupBadge}</span>
+      </div>
+      {subParts.length > 0 && <p class="wiv-card__meta" set:html={tl(subParts.join(' · '))} />}
+    </div>
+  </div>
+
+  {profile.bioStats.length > 0 && (
+    <dl class="wiv-card__stats">
+      {profile.bioStats.map((st) => (
+        <div class="wiv-card__stat">
+          <dt>{st.label}</dt>
+          <dd set:html={tl(st.value)} />
+        </div>
+      ))}
+    </dl>
+  )}
+
+  <p class="wiv-card__hook" set:html={tl(profile.card_hook)} />
+
+  <div class="wiv-card__foot">
+    <span class="wiv-card__more">Read biography <span aria-hidden="true">→</span></span>
+  </div>
+</a>

@@ -1,0 +1,42 @@
+---
+/**
+ * Citation chips. Each chip opens the primary-source drawer (drawer.js), which loads the
+ * verbatim text and verification links for `data-wiv-cite`. Client twin: `citeChips()` in dom.js
+ * (same classes and data attributes).
+ */
+import { tl } from '../../../utils/hadithReliability/render.js';
+
+export interface Props {
+  sources: Array<{ id: string; citation: string; siteHref?: string | null; tier?: string }>;
+  maxVisible?: number;
+  compact?: boolean;
+}
+
+const { sources = [], maxVisible = 4, compact = false } = Astro.props;
+const seen = new Set();
+const unique = sources.filter((s) => s?.id && !seen.has(s.id) && seen.add(s.id));
+const visible = unique.slice(0, maxVisible);
+const overflow = unique.slice(maxVisible);
+---
+
+{unique.length > 0 && (
+  <div class={`wiv-cites${compact ? ' wiv-cites--compact' : ''}`} data-wiv-cite-group>
+    {visible.map((s) => (
+      <button type="button" class={`wiv-cite wiv-cite--tier-${(s.tier || 'B').toLowerCase()}`} data-wiv-cite={s.id} data-wiv-tier={s.tier || 'B'} data-wiv-site={s.siteHref || undefined}>
+        <span set:html={tl(s.citation)} />
+      </button>
+    ))}
+    {overflow.length > 0 && (
+      <>
+        <button type="button" class="wiv-cite wiv-cite--more" data-wiv-cite-more>+{overflow.length} more</button>
+        <span class="wiv-cites__overflow" hidden>
+          {overflow.map((s) => (
+            <button type="button" class={`wiv-cite wiv-cite--tier-${(s.tier || 'B').toLowerCase()}`} data-wiv-cite={s.id} data-wiv-tier={s.tier || 'B'} data-wiv-site={s.siteHref || undefined}>
+              <span set:html={tl(s.citation)} />
+            </button>
+          ))}
+        </span>
+      </>
+    )}
+  </div>
+)}

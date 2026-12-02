@@ -26,3 +26,6 @@ export const MUHAMMAD_SLAVERY_PAGES = {
   quran: '/quranic-witness',
   answers: '/counter-apologetics',
 };
+
+/** "Meet the Wives of Muhammad": biographical hub + 45 primary-source portrait pages. */
+export const WIVES_OF_MUHAMMAD_PATH = '/discover/wives-of-muhammad';

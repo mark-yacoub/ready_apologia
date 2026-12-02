@@ -1,0 +1,522 @@
+---
+/**
+ * Individual Biographical Portrait Page (/discover/wives-of-muhammad/<slug>).
+ *
+ * Renders the featured biographical portrait statically (overview, origins & marriage facts,
+ * bespoke life & character chapters, in her own words, linked Qurʾān passages, and classical
+ * source differences), with 1-tap inline primary-source verification (Arabic + English) and
+ * lazy-loaded Deeper Archive for larger profiles.
+ */
+import Layout from '../../../layouts/Layout.astro';
+import RouteAnalytics from '../../../components/common/RouteAnalytics.astro';
+import Icon from '../../../components/discover/hadith-reliability/Icon.astro';
+import ProfileBar from '../../../components/discover/wives-of-muhammad/ProfileBar.astro';
+import SourceChips from '../../../components/discover/wives-of-muhammad/SourceChips.astro';
+import SourceDrawer from '../../../components/discover/wives-of-muhammad/SourceDrawer.astro';
+import ProfilePager from '../../../components/discover/wives-of-muhammad/ProfilePager.astro';
+import { loadWivesOfMuhammad } from '../../../utils/wivesOfMuhammad/loader.js';
+import {
+  ANALYTICS_EVENT,
+  BASE_PATH,
+  CATALOG_SLUG,
+  OG_IMAGE,
+  PROFILE_LABELS,
+  SITE_URL,
+} from '../../../utils/wivesOfMuhammad/config.js';
+import { profileSchema } from '../../../utils/wivesOfMuhammad/schema.js';
+import { tl } from '../../../utils/hadithReliability/render.js';
+import '../../../styles/hadith-reliability.css';
+import '../../../styles/wives-of-muhammad.css';
+
+export function getStaticPaths() {
+  const model = loadWivesOfMuhammad();
+  return model.profiles.map((profile) => ({
+    params: { slug: profile.slug },
+    props: { profile },
+  }));
+}
+
+const { profile } = Astro.props;
+const site = Astro.site ? Astro.site.toString().replace(/\/$/, '') : SITE_URL;
+const canonicalURL = `${site}${profile.canonicalPath}`;
+const ogImage = `${site}${OG_IMAGE}`;
+
+const archiveSummaryParts = [];
+if (profile.counts.sections_appendix > 0) {
+  archiveSummaryParts.push(`+${profile.counts.sections_appendix} more ${profile.counts.sections_appendix === 1 ? 'chapter' : 'chapters'}`);
+}
+if (profile.counts.own_words_appendix > 0) {
+  archiveSummaryParts.push(`+${profile.counts.own_words_appendix} more in her own words`);
+}
+if (profile.counts.dossier_total > 0) {
+  archiveSummaryParts.push(`${profile.counts.dossier_total} primary-source ${profile.counts.dossier_total === 1 ? 'report' : 'reports'}`);
+}
+if (profile.counts.quran_links_appendix > 0) {
+  archiveSummaryParts.push(`+${profile.counts.quran_links_appendix} more Qurʾān links`);
+}
+if (profile.counts.open_questions_appendix > 0) {
+  archiveSummaryParts.push(`+${profile.counts.open_questions_appendix} more source questions`);
+}
+
+const hasSourceNotes =
+  profile.dive_deeper_links.length > 0 ||
+  profile.excluded_evidence.length > 0 ||
+  profile.open_gaps.length > 0 ||
+  profile.alternate_classifications.length > 0;
+---
+
+<Layout
+  title={profile.seo.title}
+  description={profile.seo.description}
+  canonicalURL={canonicalURL}
+  ogUrl={canonicalURL}
+  ogImage={ogImage}
+  ogType="article"
+  schema={profileSchema({ site, profile, image: ogImage })}
+  showOnboarding={false}
+>
+  <RouteAnalytics eventName={ANALYTICS_EVENT} params={{ article: CATALOG_SLUG, page: profile.slug }} />
+
+  <article
+    class="hrv wiv wiv--profile"
+    data-wiv-profile={profile.id}
+    data-wiv-data-base={profile.dataBaseUrl}
+    data-wiv-shards={String(profile.source_shards)}
+  >
+    <ProfileBar hubHref={BASE_PATH} jumpNav={profile.jumpNav} canonical={canonicalURL} />
+
+    <div class="hrv-wrap wiv-wrap">
+      <!-- Portrait Header -->
+      <header class="wiv-prof-head">
+        <div class="wiv-prof-head__top">
+          <span
+            class={`wiv-monogram wiv-monogram--lg wiv-monogram--${profile.group.id === 'wives_canonical' ? 'wife' : profile.group.id === 'concubines' ? 'concubine' : 'notice'}`}
+            aria-hidden="true"
+          >
+            <span set:html={tl(profile.monogram)} />
+          </span>
+          <div class="wiv-prof-head__meta">
+            <p class="hrv-eyebrow wiv-prof-eyebrow">
+              <a href={`${BASE_PATH}#${profile.group.id}`} data-astro-prefetch="hover">
+                <span set:html={tl(profile.group.singularLabel)} />
+                <span aria-hidden="true">·</span>
+                <span>{profile.positionInGroup} of {profile.groupTotal}</span>
+              </a>
+            </p>
+            <h1 class="hrv-case-h1 wiv-prof-h1" set:html={tl(profile.names.name_en)} />
+            {profile.names.kunyah_and_titles.length > 0 && (
+              <p class="wiv-prof-titles" set:html={tl(profile.names.kunyah_and_titles.join(' · '))} />
+            )}
+          </div>
+        </div>
+
+        <p class="hrv-hook wiv-prof-hook" set:html={tl(profile.overview.card_hook)} />
+
+        <div class="wiv-prof-badges">
+          <span class={`wiv-pill wiv-pill--tier-${profile.source_tier.toLowerCase()}`}>
+            {profile.tierInfo.label}
+          </span>
+          {profile.identityBanner && (
+            <span class="wiv-pill wiv-pill--notice">{profile.identityBanner}</span>
+          )}
+        </div>
+
+        {profile.quickFacts.length > 0 && (
+          <dl class="wiv-bio-strip">
+            {profile.quickFacts.map((qf) => (
+              <div class="wiv-bio-strip__cell">
+                <dt>{qf.label}</dt>
+                <dd>
+                  <span set:html={tl(qf.value)} />
+                  {qf.alternatesCount > 0 && (
+                    <span class="wiv-alt-tag" title="Other classical reports differ">+{qf.alternatesCount} alt</span>
+                  )}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        )}
+      </header>
+
+      <!-- 1. Overview -->
+      <section class="hrv-sec wiv-sec" id="overview" aria-labelledby="overview-h">
+        <h2 class="hrv-eyebrow wiv-sec-h" id="overview-h">{PROFILE_LABELS.overview}</h2>
+        <div class="wiv-prose-stack">
+          {profile.overview.blocks.map((blk) => (
+            <div class="wiv-para-block">
+              <p class="wiv-prose-p" set:html={tl(blk.text)} />
+              <SourceChips sources={blk.sources} maxVisible={4} />
+            </div>
+          ))}
+        </div>
+
+        {(profile.showClassification || profile.identity.possiblySameAs.length > 0) && (
+          <aside class="wiv-classify-note" aria-label="How early sources classify her">
+            <h3 class="wiv-classify-note__title">How early sources classify her</h3>
+            <div class="wiv-prose-stack">
+              {profile.category_basis.note && (
+                <div class="wiv-para-block">
+                  <p class="wiv-prose-p" set:html={tl(profile.category_basis.note)} />
+                  <SourceChips sources={profile.category_basis.sources} maxVisible={4} compact />
+                </div>
+              )}
+              {profile.identity.note && (
+                <div class="wiv-para-block">
+                  <p class="wiv-prose-p" set:html={tl(profile.identity.note)} />
+                  <SourceChips sources={profile.identity.sources} maxVisible={4} compact />
+                </div>
+              )}
+              {profile.identity.possiblySameAs.length > 0 && (
+                <p class="wiv-prose-p">
+                  <strong>Possibly linked in early notices with:</strong>{' '}
+                  {profile.identity.possiblySameAs.map((other, idx) => (
+                    <>
+                      {idx > 0 && ', '}
+                      {other.href ? (
+                        <a class="hrv-link" href={other.href} data-astro-prefetch="hover" set:html={tl(other.name)} />
+                      ) : (
+                        <span set:html={tl(other.name)} />
+                      )}
+                    </>
+                  ))}
+                </p>
+              )}
+              {profile.alternate_classifications.map((ac) => (
+                <div class="wiv-para-block">
+                  <p class="wiv-prose-p" set:html={tl(ac.note)} />
+                  <SourceChips sources={ac.sources} maxVisible={4} compact />
+                </div>
+              ))}
+            </div>
+          </aside>
+        )}
+      </section>
+
+      <!-- 2. Where She Came From, Family & How They Were Wed -->
+      <section class="hrv-sec wiv-sec" id="facts" aria-labelledby="facts-h">
+        <h2 class="hrv-eyebrow wiv-sec-h" id="facts-h">{PROFILE_LABELS.factsTitle}</h2>
+
+        <div class="wiv-fact-groups">
+          {profile.factGroups.map((grp) => {
+            const attestedRows = grp.headline.filter((r) => !r.isUnknown);
+            const unknownRows = grp.headline.filter((r) => r.isUnknown);
+            return (
+              <div class="wiv-fact-card">
+                <h3 class="wiv-fact-card__title">{grp.title}</h3>
+                {attestedRows.length > 0 ? (
+                  <dl class="wiv-fact-list">
+                    {attestedRows.map((row) => (
+                      <div class="wiv-fact-row">
+                        <dt>{row.label}</dt>
+                        <dd>
+                          <p class="wiv-fact-val" set:html={tl(row.display)} />
+                          {row.derivation && (
+                            <p class="wiv-fact-note" set:html={tl(row.derivation)} />
+                          )}
+                          {row.note && (
+                            <p class="wiv-fact-note" set:html={tl(row.note)} />
+                          )}
+                          {row.alternates.length > 0 && (
+                            <ul class="wiv-fact-alts">
+                              {row.alternates.map((alt) => (
+                                <li>
+                                  <span class="wiv-alt-label">Other report:</span>{' '}
+                                  <span set:html={tl(alt.display)} />
+                                  {alt.note && <> — <span set:html={tl(alt.note)} /></>}
+                                  <SourceChips sources={alt.sources} maxVisible={2} compact />
+                                </li>
+                              ))}
+                            </ul>
+                          )}
+                          <SourceChips sources={row.sources} maxVisible={3} compact />
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                ) : (
+                  <p class="wiv-muted">No details in this group are stated in early primary sources.</p>
+                )}
+
+                {unknownRows.length > 0 && (
+                  <p class="wiv-unattested-line">
+                    <span class="wiv-unattested-line__label">Not recorded in primary sources:</span>{' '}
+                    {unknownRows.map((r) => r.label).join(', ')}.
+                  </p>
+                )}
+              </div>
+            );
+          })}
+        </div>
+
+        {(profile.relations.length > 0 || profile.facts.lineage?.basis !== 'unknown' || profile.names.name_variants.length > 0) && (
+          <details class="hrv-disclosure wiv-sub-disclosure">
+            <summary>
+              <span>{PROFILE_LABELS.fullLineageDrawer}</span>
+              <span class="hrv-disclosure__meta">
+                {profile.relations.length > 0 ? `${profile.relations.length} named` : 'Lineage'}
+              </span>
+              <Icon name="chevronDown" />
+            </summary>
+            <div class="hrv-disclosure__body wiv-lineage-body">
+              {profile.facts.lineage?.basis !== 'unknown' && profile.facts.lineage?.display && (
+                <div class="wiv-para-block">
+                  <h3 class="wiv-mini-h">Full genealogy</h3>
+                  <p class="wiv-prose-p" set:html={tl(profile.facts.lineage.display)} />
+                  <SourceChips sources={profile.facts.lineage.sources} maxVisible={4} compact />
+                </div>
+              )}
+
+              {profile.names.name_variants.length > 0 && (
+                <div class="wiv-para-block">
+                  <h3 class="wiv-mini-h">Name &amp; title variants</h3>
+                  <ul class="wiv-rel-list">
+                    {profile.names.name_variants.map((nv) => (
+                      <li class="wiv-rel-item">
+                        <p class="wiv-prose-p" set:html={tl(nv.text)} />
+                        <SourceChips sources={nv.sources} maxVisible={3} compact />
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {profile.relations.length > 0 && (
+                <div class="wiv-para-block">
+                  <h3 class="wiv-mini-h">Family &amp; household ties</h3>
+                  <ul class="wiv-rel-list">
+                    {profile.relations.map((rel) => (
+                      <li class="wiv-rel-item">
+                        <div class="wiv-rel-item__head">
+                          <span class="wiv-pill">{rel.roleLabel}</span>
+                          <strong set:html={tl(rel.person)} />
+                        </div>
+                        {rel.detail && <p class="wiv-prose-p" set:html={tl(rel.detail)} />}
+                        <SourceChips sources={rel.sources} maxVisible={3} compact />
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
+          </details>
+        )}
+      </section>
+
+      <!-- 3. Bespoke Biographical Chapters (The Heart of "Meet the Wives") -->
+      {profile.sections.length > 0 && (
+        <section class="hrv-sec wiv-sec" id="story" aria-labelledby="story-h">
+          <h2 class="hrv-eyebrow wiv-sec-h" id="story-h">{PROFILE_LABELS.storyTitle}</h2>
+          <div class="wiv-chapters">
+            {profile.sections.map((sec, idx) => (
+              <div class="wiv-chapter" id={`sec-${sec.id}`}>
+                <div class="wiv-chapter__head">
+                  <span class="wiv-chapter__num" aria-hidden="true">{String(idx + 1).padStart(2, '0')}</span>
+                  <h3 class="wiv-chapter__title" set:html={tl(sec.title)} />
+                </div>
+                <div class="wiv-prose-stack">
+                  {sec.blocks.map((blk) => (
+                    <div class="wiv-para-block">
+                      <p class="wiv-prose-p" set:html={tl(blk.text)} />
+                      <SourceChips sources={blk.sources} maxVisible={4} />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <!-- 4. In Her Own Words -->
+      {profile.in_her_own_words.length > 0 && (
+        <section class="hrv-sec wiv-sec" id="words" aria-labelledby="words-h">
+          <h2 class="hrv-eyebrow wiv-sec-h" id="words-h">{PROFILE_LABELS.wordsTitle}</h2>
+          <div class="wiv-words-list">
+            {profile.in_her_own_words.map((ow) => (
+              <div class="wiv-word-card" id={`word-${ow.id}`}>
+                <p class="wiv-word-card__ctx" set:html={tl(ow.context)} />
+
+                {(ow.ar || ow.en) && (
+                  <details class="wiv-word-card__details">
+                    <summary>
+                      <span>{PROFILE_LABELS.readFullReport}</span>
+                      <Icon name="chevronDown" />
+                    </summary>
+                    <div class="wiv-word-card__report">
+                      {ow.ar && (
+                        <blockquote class="hrv-quote__ar wiv-word-card__ar" lang="ar" dir="rtl">
+                          {ow.ar}
+                        </blockquote>
+                      )}
+                      {ow.en && (
+                        <p class="hrv-quote__en wiv-word-card__en" set:html={tl(ow.en)} />
+                      )}
+                      {ow.grades.length > 0 && (
+                        <div class="wiv-drawer__grades">
+                          {ow.grades.map((g) => (
+                            <span class="wiv-grade-chip">{g.grader ? `${g.grade} (${g.grader})` : g.grade}</span>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  </details>
+                )}
+
+                <SourceChips sources={ow.sources} maxVisible={4} compact />
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <!-- 5. Qurʾān Passages Linked to Her -->
+      {profile.quran_links.length > 0 && (
+        <section class="hrv-sec wiv-sec" id="quran" aria-labelledby="quran-h">
+          <h2 class="hrv-eyebrow wiv-sec-h" id="quran-h">{PROFILE_LABELS.quranTitle}</h2>
+          <div class="wiv-quran-list">
+            {profile.quran_links.map((q) => (
+              <div class="wiv-quran-item">
+                <div class="wiv-quran-item__top">
+                  <strong class="wiv-quran-item__ref">Qurʾān {q.verse}</strong>
+                  {q.verseHref && (
+                    <a
+                      class="wiv-quran-item__link"
+                      href={q.verseHref}
+                      data-astro-prefetch="false"
+                    >
+                      Read verse &amp; tafsīr →
+                    </a>
+                  )}
+                </div>
+                <p class="wiv-prose-p" set:html={tl(q.connection)} />
+                <SourceChips sources={q.sources} maxVisible={4} compact />
+              </div>
+            ))}
+          </div>
+          {profile.counts.quran_links_appendix > 0 && (
+            <p class="wiv-overflow-note">
+              +{profile.counts.quran_links_appendix} additional Qurʾān passages appear in the Deeper Archive below.
+            </p>
+          )}
+        </section>
+      )}
+
+      <!-- 6. Where Early Sources Differ (Collapsed by Default) -->
+      {profile.open_questions.length > 0 && (
+        <section class="hrv-sec wiv-sec" id="questions" aria-labelledby="questions-h">
+          <h2 class="hrv-eyebrow wiv-sec-h" id="questions-h">{PROFILE_LABELS.questionsTitle}</h2>
+          <div class="wiv-oq-list">
+            {profile.open_questions.map((oq) => (
+              <details class="hrv-disclosure wiv-oq">
+                <summary>
+                  <span set:html={tl(oq.question)} />
+                  <Icon name="chevronDown" />
+                </summary>
+                <div class="hrv-disclosure__body wiv-oq__body">
+                  {oq.positions.map((pos, idx) => (
+                    <div class="wiv-oq__pos">
+                      <span class="wiv-oq__num">Position {idx + 1}</span>
+                      <p class="wiv-prose-p" set:html={tl(pos.position)} />
+                      <SourceChips sources={pos.sources} maxVisible={4} compact />
+                    </div>
+                  ))}
+                </div>
+              </details>
+            ))}
+          </div>
+          {profile.counts.open_questions_appendix > 0 && (
+            <p class="wiv-overflow-note">
+              +{profile.counts.open_questions_appendix} additional historical questions appear in the Deeper Archive below.
+            </p>
+          )}
+        </section>
+      )}
+
+      <!-- 7. Lazy-Loaded Deeper Archive -->
+      {profile.has_appendix && (
+        <section class="hrv-sec wiv-sec" id="archive" aria-labelledby="archive-h">
+          <h2 class="hrv-eyebrow wiv-sec-h" id="archive-h">{PROFILE_LABELS.archiveTitle}</h2>
+          <div class="wiv-archive-box">
+            <p class="wiv-archive-box__meta">{archiveSummaryParts.join(' · ')}</p>
+            <button type="button" class="wiv-archive-btn" data-wiv-load-archive>
+              {PROFILE_LABELS.loadArchive}
+            </button>
+            <div class="wiv-archive-host" data-wiv-archive-host></div>
+          </div>
+        </section>
+      )}
+
+      <!-- 8. Source Notes, Excluded Weak Reports & Academic Further Reading -->
+      {hasSourceNotes && (
+        <section class="hrv-sec wiv-sec" id="notes" aria-labelledby="notes-h">
+          <h2 class="sr-only" id="notes-h">{PROFILE_LABELS.sourcesNotesTitle}</h2>
+          <details class="hrv-disclosure">
+            <summary>
+              <span>{PROFILE_LABELS.sourcesNotesTitle}</span>
+              <Icon name="chevronDown" />
+            </summary>
+            <div class="hrv-disclosure__body wiv-notes-body">
+              {profile.dive_deeper_links.length > 0 && (
+                <div class="wiv-notes-block">
+                  <h3 class="wiv-mini-h">Academic reference entries</h3>
+                  <ul class="wiv-ref-links">
+                    {profile.dive_deeper_links.map((dl) => (
+                      <li>
+                        <a href={dl.url} target="_blank" rel="noopener noreferrer" set:html={tl(dl.title)} />
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {profile.excluded_evidence.length > 0 && (
+                <div class="wiv-notes-block">
+                  <h3 class="wiv-mini-h">
+                    Weak-graded reports excluded from main portrait ({profile.counts.excluded_total})
+                  </h3>
+                  <ul class="wiv-excl-list">
+                    {profile.excluded_evidence.map((ex) => (
+                      <li>
+                        <strong>{ex.evidence_id}</strong>
+                        {ex.grade && <span class="wiv-grade-chip">{ex.grade}</span>}
+                        {ex.reason && <span set:html={tl(` — ${ex.reason}`)} />}
+                      </li>
+                    ))}
+                  </ul>
+                  {profile.counts.excluded_appendix > 0 && (
+                    <p class="wiv-muted">+{profile.counts.excluded_appendix} additional excluded items recorded in the archive.</p>
+                  )}
+                </div>
+              )}
+
+              {profile.open_gaps.length > 0 && (
+                <div class="wiv-notes-block">
+                  <h3 class="wiv-mini-h">Noted source boundaries</h3>
+                  <ul class="wiv-excl-list">
+                    {profile.open_gaps.map((g) => (
+                      <li>
+                        <strong set:html={tl(g.statement)} />
+                        {g.why_not_included && <span set:html={tl(` — ${g.why_not_included}`)} />}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
+          </details>
+        </section>
+      )}
+
+      <!-- Bottom Pager (Strictly Within Display Group) -->
+      <ProfilePager
+        prev={profile.prev}
+        next={profile.next}
+        hubHref={BASE_PATH}
+        groupLabel={profile.group.label}
+      />
+    </div>
+  </article>
+
+  <SourceDrawer />
+  <script src="../../../components/discover/wives-of-muhammad/client.js"></script>
+</Layout>

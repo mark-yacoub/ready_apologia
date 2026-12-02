@@ -1,0 +1,44 @@
+---
+/**
+ * Bottom Prev / Next pager bounded strictly within the woman's display group,
+ * plus a clear link back to the full Hub directory.
+ */
+import Icon from '../hadith-reliability/Icon.astro';
+import { tl } from '../../../utils/hadithReliability/render.js';
+
+export interface Props {
+  prev: { name: string; href: string } | null;
+  next: { name: string; href: string } | null;
+  hubHref: string;
+  groupLabel: string;
+}
+
+const { prev, next, hubHref, groupLabel } = Astro.props;
+---
+
+<nav class="wiv-pager" aria-label={`More in ${groupLabel}`}>
+  <div class="wiv-pager__row">
+    {prev ? (
+      <a class="wiv-pager__link wiv-pager__link--prev" href={prev.href} data-astro-prefetch="hover">
+        <span class="wiv-pager__dir"><Icon name="chevronLeft" />Previous</span>
+        <span class="wiv-pager__name" set:html={tl(prev.name)} />
+      </a>
+    ) : (
+      <span class="wiv-pager__spacer" aria-hidden="true"></span>
+    )}
+
+    {next ? (
+      <a class="wiv-pager__link wiv-pager__link--next" href={next.href} data-astro-prefetch="hover">
+        <span class="wiv-pager__dir">Next<Icon name="chevronRight" /></span>
+        <span class="wiv-pager__name" set:html={tl(next.name)} />
+      </a>
+    ) : (
+      <span class="wiv-pager__spacer" aria-hidden="true"></span>
+    )}
+  </div>
+
+  <a class="wiv-pager__hub" href={hubHref} data-astro-prefetch="hover">
+    <Icon name="grid" />
+    <span>Browse all profiles</span>
+  </a>
+</nav>

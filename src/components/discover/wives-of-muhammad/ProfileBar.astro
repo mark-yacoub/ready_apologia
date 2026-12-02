@@ -1,0 +1,51 @@
+---
+/**
+ * Sticky slim 52px top bar for individual biographical pages.
+ * Follows Ready Apologia's `.hrv-bar` pattern: Back to Hub · "On this page" jump menu · AudioButton + Copy Link.
+ */
+import AudioButton from '../../audio/AudioButton.astro';
+import Icon from '../hadith-reliability/Icon.astro';
+import { PROFILE_LABELS } from '../../../utils/wivesOfMuhammad/config.js';
+
+export interface Props {
+  hubHref: string;
+  jumpNav: Array<{ id: string; label: string }>;
+  canonical: string;
+}
+
+const { hubHref, jumpNav = [], canonical } = Astro.props;
+---
+
+<nav class="hrv-bar wiv-bar" aria-label="Biography navigation">
+  <a class="hrv-bar__back" href={hubHref} data-astro-prefetch="hover">
+    <Icon name="chevronLeft" />
+    <span>{PROFILE_LABELS.backToHub}</span>
+  </a>
+
+  <details class="wiv-index" data-wiv-index>
+    <summary class="wiv-index__sum">
+      <span>{PROFILE_LABELS.onThisPage}</span>
+      <Icon name="chevronDown" />
+    </summary>
+    <ul class="wiv-index__list">
+      {jumpNav.map((item) => (
+        <li><a href={`#${item.id}`}>{item.label}</a></li>
+      ))}
+    </ul>
+  </details>
+
+  <div class="hrv-bar__actions">
+    <AudioButton>
+      <button
+        type="button"
+        class="hrv-iconbtn"
+        data-wiv-copy={canonical}
+        aria-label={PROFILE_LABELS.copyLink}
+        title={PROFILE_LABELS.copyLink}
+      >
+        <Icon name="link" />
+      </button>
+    </AudioButton>
+  </div>
+</nav>
+<div class="hrv-toast wiv-toast" role="status" aria-live="polite" data-wiv-toast></div>

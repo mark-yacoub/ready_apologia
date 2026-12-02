@@ -72,6 +72,20 @@ const PAGES = {
     card: null, quote: null, chips: null,
     controls: ['.hrv-bar__back', '.hrv-iconbtn', '.ms-start__cta', '.ms-browse__card', '.hrv-row', '.hrv-disclosure > summary'],
   },
+  'wives-of-muhammad': {
+    path: '/discover/wives-of-muhammad',
+    root: '.hrv.wiv',
+    section: '.wiv-group',
+    card: null, quote: null, chips: null,
+    controls: ['.wiv-search-box__input', '.wiv-sort-box__select', '.wiv-chip', '.wiv-card', '.hrv-disclosure > summary'],
+  },
+  'wives-of-muhammad-profile': {
+    path: '/discover/wives-of-muhammad/sawdah-bint-zamah',
+    root: '.hrv.wiv',
+    section: '.wiv-sec',
+    card: null, quote: null, chips: null,
+    controls: ['.hrv-bar__back', '.hrv-iconbtn', '.wiv-index__sum', '.hrv-disclosure > summary', '.wiv-word-card__details > summary', '.wiv-quran-item__link', '.wiv-archive-btn', '.wiv-pager__link', '.wiv-pager__hub'],
+  },
   'divinity-timeline': {
     path: '/discover/divinity-timeline/',
     root: '.hrv.dtl',

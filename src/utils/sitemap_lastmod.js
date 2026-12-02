@@ -26,6 +26,7 @@ export const DISCOVER_SOURCES = {
   'quran-preservation': ['src/utils/quranPreservation', 'src/data/discover/islam/scripture/quran_preservation.json'],
   'from-mecca-to-medina': ['src/utils/meccaToMedina', 'src/data/discover/islam/scripture/from_mecca_to_medina.json', 'src/components/discover/mecca-to-medina'],
   'muhammad-and-slavery': ['src/utils/muhammadSlavery', 'src/data/discover/islam/prophet/slavery.json', 'src/components/discover/muhammad-slavery'],
+  'wives-of-muhammad': ['src/utils/wivesOfMuhammad', 'src/data/discover/islam/prophet/wives', 'src/styles/wives-of-muhammad.css'],
   'origins-of-revelation': ['src/utils/originsOfRevelation', 'src/data/discover/islam/scripture/demonic_revelation.json'],
   'islamic-dilemma': ['src/utils/islamicDilemma', 'src/data/discover/islam/scripture/islamic_dilemma.md'],
   'trustworthiness-of-the-bible': [

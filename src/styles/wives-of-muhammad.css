@@ -1,0 +1,1683 @@
+/**
+ * Scoped stylesheet for "Meet the Wives of Muhammad" (/discover/wives-of-muhammad).
+ *
+ * Layers cleanly on top of `.hrv` (`src/styles/hadith-reliability.css`) using strictly
+ * Ready Apologia's Archive Reading Room `--ra-*` / `--hrv-*` tokens (no Tailwind,
+ * no retired fonts, no neon colors, mobile-first 360 / 412 / 1280px, >=44px tap targets).
+ */
+
+.hrv.wiv {
+  position: relative;
+}
+
+.hrv.wiv [hidden],
+.wiv-drawer [hidden] {
+  display: none !important;
+}
+
+
+.hrv.wiv .wiv-wrap {
+  max-width: 780px;
+}
+
+.hrv.wiv .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ── Hub Explorer Controls ─────────────────────────────────────────────── */
+
+.hrv.wiv .wiv-controls {
+  margin-top: 24px;
+  padding: 16px;
+  background: var(--ra-surface);
+  border: 1px solid var(--ra-line);
+  border-radius: var(--ra-radius);
+  box-shadow: var(--ra-shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.hrv.wiv .wiv-controls__row {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+@media (min-width: 640px) {
+  .hrv.wiv .wiv-controls__row {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+.hrv.wiv .wiv-search-box {
+  position: relative;
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+}
+
+.hrv.wiv .wiv-search-box__icon {
+  position: absolute;
+  left: 12px;
+  color: var(--ra-ink-3);
+  pointer-events: none;
+}
+
+.hrv.wiv .wiv-search-box__input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px 10px 38px;
+  border: 1px solid var(--ra-line-strong);
+  border-radius: var(--ra-radius-sm);
+  background: var(--ra-paper);
+  color: var(--ra-ink);
+  font-family: var(--ra-sans);
+  font-size: 15px;
+}
+
+.hrv.wiv .wiv-search-box__input:focus {
+  outline: 2px solid var(--ra-islamic);
+  outline-offset: 1px;
+  background: var(--ra-surface);
+}
+
+.hrv.wiv .wiv-sort-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  width: 100%;
+}
+
+@media (min-width: 640px) {
+  .hrv.wiv .wiv-sort-box {
+    width: auto;
+    flex-shrink: 0;
+  }
+}
+
+.hrv.wiv .wiv-sort-box__label {
+  font-family: var(--ra-sans);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ra-ink-2);
+  flex-shrink: 0;
+}
+
+.hrv.wiv .wiv-sort-box__select {
+  min-height: 44px;
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+  flex: 1 1 auto;
+  padding: 8px 10px;
+  border: 1px solid var(--ra-line-strong);
+  border-radius: var(--ra-radius-sm);
+  background: var(--ra-paper);
+  color: var(--ra-ink);
+  font-family: var(--ra-sans);
+  font-size: 14px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.hrv.wiv .wiv-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.hrv.wiv .wiv-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--ra-line-strong);
+  background: var(--ra-paper);
+  color: var(--ra-ink-2);
+  font-family: var(--ra-sans);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.hrv.wiv .wiv-chip:hover {
+  border-color: var(--ra-islamic);
+  color: var(--ra-ink);
+}
+
+.hrv.wiv .wiv-chip.is-active {
+  background: var(--ra-islamic);
+  border-color: var(--ra-islamic);
+  color: var(--ra-on-accent);
+}
+
+.hrv.wiv .wiv-chip--toggle.is-active {
+  background: var(--ra-verify);
+  border-color: var(--ra-verify);
+  color: var(--ra-on-accent);
+}
+
+.hrv.wiv .wiv-status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.hrv.wiv .wiv-status-bar:has([hidden] + [hidden]) {
+  display: none;
+}
+
+.hrv.wiv .wiv-status-bar__text {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--ra-ink-2);
+  font-weight: 600;
+}
+
+.hrv.wiv .wiv-reset-btn {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--ra-line-strong);
+  border-radius: var(--ra-radius-sm);
+  background: var(--ra-well);
+  color: var(--ra-ink);
+  font-family: var(--ra-sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.hrv.wiv .wiv-empty {
+  margin: 32px 0;
+  padding: 24px;
+  text-align: center;
+  background: var(--ra-surface);
+  border: 1px dashed var(--ra-line-strong);
+  border-radius: var(--ra-radius);
+  color: var(--ra-ink-2);
+}
+
+/* ── Hub Groups & Portrait Card Grid ───────────────────────────────────── */
+
+.hrv.wiv .wiv-group {
+  margin-top: 44px;
+}
+
+.hrv.wiv .wiv-group__head {
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+
+.hrv.wiv .wiv-group__titles {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.hrv.wiv .wiv-group__title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.hrv.wiv .wiv-group__desc {
+  margin: 6px 0 0;
+  font-family: var(--ra-sans);
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--ra-ink-2);
+}
+
+.hrv.wiv .wiv-count-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--ra-well);
+  border: 1px solid var(--ra-line);
+  font-family: var(--ra-sans);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ra-ink-2);
+}
+
+.hrv.wiv .wiv-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+@media (min-width: 640px) {
+  .hrv.wiv .wiv-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+.hrv.wiv .wiv-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  min-height: 44px;
+  background: var(--ra-surface);
+  border: 1px solid var(--ra-line);
+  border-radius: var(--ra-radius);
+  text-decoration: none;
+  color: var(--ra-ink);
+  box-shadow: var(--ra-shadow-sm);
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+@media (hover: hover) {
+  .hrv.wiv .wiv-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--ra-islamic);
+    box-shadow: var(--ra-shadow);
+  }
+}
+
+.hrv.wiv .wiv-card__top {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.hrv.wiv .wiv-monogram {
+  position: relative;
+  flex: 0 0 46px;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--ra-display);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  background: var(--ra-sand);
+  color: var(--ra-sand-ink);
+  border: 1px solid var(--ra-sand-line);
+}
+
+.hrv.wiv .wiv-monogram--wife {
+  background: var(--ra-islamic-bg);
+  color: var(--ra-islamic);
+  border-color: var(--ra-islamic-rule);
+}
+
+.hrv.wiv .wiv-monogram--concubine {
+  background: var(--ra-sand);
+  color: var(--ra-sand-ink);
+  border-color: var(--ra-sand-line);
+}
+
+.hrv.wiv .wiv-monogram--notice {
+  background: var(--ra-well);
+  color: var(--ra-ink-2);
+  border-color: var(--ra-line-strong);
+}
+
+.hrv.wiv .wiv-monogram--lg {
+  flex: 0 0 58px;
+  width: 58px;
+  height: 58px;
+  border-radius: 15px;
+  font-size: 21px;
+}
+
+.hrv.wiv .wiv-monogram__num {
+  position: absolute;
+  bottom: -5px;
+  right: -5px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--ra-islamic);
+  color: var(--ra-on-accent);
+  font-family: var(--ra-sans);
+  font-size: 11px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--ra-surface);
+}
+
+.hrv.wiv .wiv-card__head {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.hrv.wiv .wiv-card__title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.hrv.wiv .wiv-card__name {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-family: var(--ra-display);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.28;
+  color: var(--ra-ink);
+}
+
+.hrv.wiv .wiv-card__meta {
+  margin: 4px 0 0;
+  font-family: var(--ra-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ra-ink-3);
+  line-height: 1.35;
+}
+
+.hrv.wiv .wiv-card__stats {
+  margin: 0;
+  padding: 10px 12px;
+  background: var(--ra-paper);
+  border: 1px solid var(--ra-line);
+  border-radius: var(--ra-radius-sm);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 12px;
+}
+
+.hrv.wiv .wiv-card__stat dt {
+  font-family: var(--ra-sans);
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ra-ink-3);
+  line-height: 1.25;
+}
+
+.hrv.wiv .wiv-card__stat dd {
+  margin: 2px 0 0;
+  font-family: var(--ra-sans);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ra-ink);
+  line-height: 1.3;
+}
+
+.hrv.wiv .wiv-card__hook {
+  margin: 0;
+  font-family: var(--ra-sans);
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ra-ink-2);
+  flex: 1 1 auto;
+}
+
+.hrv.wiv .wiv-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-top: 8px;
+  border-top: 1px solid var(--ra-line);
+}
+
+.hrv.wiv .wiv-card__more {
+  font-family: var(--ra-sans);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ra-islamic);
+}
+
+.hrv.wiv .wiv-classify-note {
+  margin-top: 18px;
+  padding: 16px 18px;
+  background: var(--ra-slate);
+  border: 1px solid var(--ra-navy-line);
+  border-left: 3px solid var(--ra-slate-rule);
+  border-radius: var(--ra-radius);
+}
+
+.hrv.wiv .wiv-classify-note__title {
+  margin: 0 0 10px;
+  padding: 0;
+  border: 0;
+  font-family: var(--ra-sans);
+  font-size: 12.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ra-navy);
+}
+
+.hrv.wiv .wiv-pill,
+.hrv.wiv .wiv-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-family: var(--ra-sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  background: var(--ra-well);
+  color: var(--ra-ink-2);
+  border: 1px solid var(--ra-line);
+}
+
+.hrv.wiv .wiv-pill--tier-a {
+  background: var(--ra-verify-bg);
+  color: var(--ra-verify-strong);
+  border-color: var(--ra-verify-rule);
+}
+
+.hrv.wiv .wiv-pill--tier-b {
+  background: var(--ra-sand);
+  color: var(--ra-sand-ink);
+  border-color: var(--ra-sand-line);
+}
+
+.hrv.wiv .wiv-pill--notice {
+  background: var(--ra-slate);
+  color: var(--ra-navy);
+  border-color: var(--ra-navy-line);
+}
+
+.hrv.wiv .wiv-badge--group {
+  background: var(--ra-islamic-bg);
+  color: var(--ra-islamic);
+  border-color: var(--ra-islamic-rule);
+  flex-shrink: 0;
+}
+
+/* ── Archive Divider & Collapsed Drawers (30 Other Notices) ────────────── */
+
+.hrv.wiv .wiv-archive-divider {
+  margin-top: 52px;
+  padding-top: 28px;
+  border-top: 2px solid var(--ra-line-strong);
+}
+
+.hrv.wiv .wiv-archive-divider__title {
+  margin: 0;
+  font-family: var(--ra-display);
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--ra-ink);
+}
+
+.hrv.wiv .wiv-archive-divider__note {
+  margin: 8px 0 18px;
+  font-family: var(--ra-sans);
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--ra-ink-2);
+}
+
+.hrv.wiv .wiv-drawers {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.hrv.wiv .wiv-group-drawer {
+  margin-top: 0;
+}
+
+.hrv.wiv .wiv-group-drawer__lead {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.hrv.wiv .wiv-group-drawer__title {
+  font-family: var(--ra-display);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ra-ink);
+}
+
+.hrv.wiv .wiv-group-drawer__body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ── Flat Sorted View ──────────────────────────────────────────────────── */
+
+.hrv.wiv .wiv-flat {
+  margin-top: 28px;
+}
+
+.hrv.wiv .wiv-flat-nulls {
+  margin-top: 40px;
+  padding-top: 22px;
+  border-top: 1px dashed var(--ra-line-strong);
+}
+
+.hrv.wiv .wiv-flat-nulls__title {
+  margin: 0;
+  font-family: var(--ra-display);
+  font-size: 18px;
+  color: var(--ra-ink);
+}
+
+.hrv.wiv .wiv-flat-nulls__note {
+  margin: 6px 0 16px;
+  font-size: 14px;
+  color: var(--ra-ink-2);
+}
+
+/* ── Profile Page Sticky Bar & Jump Menu ───────────────────────────────── */
+
+.hrv.wiv .wiv-index {
+  position: relative;
+  justify-self: center;
+}
+
+.hrv.wiv .wiv-index__sum {
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-family: var(--ra-sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ra-ink);
+  cursor: pointer;
+}
+
+.hrv.wiv .wiv-index__sum::-webkit-details-marker {
+  display: none;
+}
+
+.hrv.wiv .wiv-index[open] .wiv-index__sum svg {
+  transform: rotate(180deg);
+}
+
+.hrv.wiv .wiv-index__list {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 220px;
+  max-width: calc(100vw - 32px);
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  background: var(--ra-surface);
+  border: 1px solid var(--ra-line-strong);
+  border-radius: var(--ra-radius);
+  box-shadow: var(--ra-shadow);
+  z-index: 40;
+}
+
+.hrv.wiv .wiv-index__list a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: var(--ra-radius-sm);
+  font-family: var(--ra-sans);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ra-ink);
+  text-decoration: none;
+}
+
+.hrv.wiv .wiv-index__list a:hover {
+  background: var(--ra-well);
+}
+
+/* ── Profile Portrait Header ───────────────────────────────────────────── */
+
+.hrv.wiv .wiv-prof-head {
+  padding-top: 24px;
+  padding-bottom: 8px;
+}
+
+.hrv.wiv .wiv-prof-head__top {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.hrv.wiv .wiv-prof-head__meta {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.hrv.wiv .wiv-prof-eyebrow {
+  margin: 0 0 4px;
+}
+
+.hrv.wiv .wiv-prof-eyebrow a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  color: var(--ra-islamic);
+  text-decoration: none;
+}
+
+.hrv.wiv .wiv-prof-eyebrow a:hover {
+  text-decoration: underline;
+}
+
+.hrv.wiv .wiv-prof-h1 {
+  margin: 0;
+}
+
+.hrv.wiv .wiv-prof-titles {
+  margin: 6px 0 0;
+  font-family: var(--ra-display);
+  font-size: 14.5px;
+  font-style: italic;
+  color: var(--ra-sand-ink);
+}
+
+.hrv.wiv .wiv-prof-hook {
+  margin-top: 14px;
+}
+
+.hrv.wiv .wiv-prof-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.hrv.wiv .wiv-bio-strip {
+  margin: 18px 0 0;
+  padding: 14px;
+  background: var(--ra-surface);
+  border: 1px solid var(--ra-line);
+  border-radius: var(--ra-radius);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 16px;
+}
+
+@media (min-width: 640px) {
+  .hrv.wiv .wiv-bio-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.hrv.wiv .wiv-bio-strip__cell dt {
+  font-family: var(--ra-sans);
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ra-ink-3);
+}
+
+.hrv.wiv .wiv-bio-strip__cell dd {
+  margin: 3px 0 0;
+  font-family: var(--ra-sans);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ra-ink);
+  line-height: 1.35;
+}
+
+.hrv.wiv .wiv-alt-tag {
+  display: inline-block;
+  margin-left: 5px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--ra-sand);
+  color: var(--ra-sand-ink);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* ── Sections, Prose & Tappable Citation Chips ─────────────────────────── */
+
+.hrv.wiv .wiv-sec {
+  margin-top: 44px;
+  scroll-margin-top: 72px;
+}
+
+.hrv.wiv .wiv-sec-h {
+  margin-bottom: 14px;
+}
+
+.hrv.wiv .wiv-prose-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.hrv.wiv .wiv-para-block {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.hrv.wiv .wiv-prose-p {
+  margin: 0;
+  font-family: var(--ra-display);
+  font-size: 16px;
+  line-height: 1.68;
+  color: var(--ra-ink);
+}
+
+.hrv.wiv .wiv-cites {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.hrv.wiv .wiv-cites__overflow {
+  display: contents;
+}
+
+.hrv.wiv .wiv-cites__overflow[hidden] {
+  display: none;
+}
+
+.hrv.wiv .wiv-cite {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--ra-verify-rule);
+  background: var(--ra-verify-bg);
+  color: var(--ra-verify-strong);
+  font-family: var(--ra-sans);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.hrv.wiv .wiv-cite--tier-b {
+  border-color: var(--ra-sand-line);
+  background: var(--ra-sand);
+  color: var(--ra-sand-ink);
+}
+
+.hrv.wiv .wiv-cite--more {
+  border-color: var(--ra-line-strong);
+  background: var(--ra-well);
+  color: var(--ra-ink-2);
+}
+
+.hrv.wiv .wiv-cite:hover {
+  border-color: var(--ra-verify);
+  background: var(--ra-surface);
+  color: var(--ra-ink);
+}
+
+.hrv.wiv .wiv-sub-disclosure {
+  margin-top: 18px;
+}
+
+/* ── Biographical Fact Cards & Genealogy ───────────────────────────────── */
+
+.hrv.wiv .wiv-fact-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.hrv.wiv .wiv-fact-card {
+  padding: 18px;
+  background: var(--ra-surface);
+  border: 1px solid var(--ra-line);
+  border-radius: var(--ra-radius);
+}
+
+.hrv.wiv .wiv-fact-card__title {
+  margin: 0 0 12px;
+  padding: 0 0 8px;
+  border: 0;
+  border-bottom: 1px solid var(--ra-line);
+  font-family: var(--ra-display);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ra-ink);
+}
+
+.hrv.wiv .wiv-fact-list {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.hrv.wiv .wiv-fact-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--ra-well);
+}
+
+.hrv.wiv .wiv-fact-row:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+@media (min-width: 640px) {
+  .hrv.wiv .wiv-fact-row {
+    display: grid;
+    grid-template-columns: 185px minmax(0, 1fr);
+    gap: 14px;
+  }
+}
+
+.hrv.wiv .wiv-fact-row dt {
+  font-family: var(--ra-sans);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ra-ink-2);
+  padding-top: 2px;
+}
+
+.hrv.wiv .wiv-fact-row dd {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hrv.wiv .wiv-fact-val {
+  margin: 0;
+  font-family: var(--ra-sans);
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--ra-ink);
+}
+
+.hrv.wiv .wiv-fact-note {
+  margin: 0;
+  font-family: var(--ra-sans);
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ra-ink-3);
+}
+
+.hrv.wiv .wiv-fact-alts {
+  margin: 4px 0 0;
+  padding: 8px 10px 8px 24px;
+  background: var(--ra-paper);
+  border-radius: var(--ra-radius-sm);
+  border: 1px solid var(--ra-line);
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--ra-ink-2);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hrv.wiv .wiv-alt-label {
+  font-weight: 700;
+  color: var(--ra-sand-ink);
+}
+
+.hrv.wiv .wiv-unattested-line {
+  margin: 14px 0 0;
+  padding-top: 10px;
+  border-top: 1px dashed var(--ra-line);
+  font-family: var(--ra-sans);
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ra-ink-3);
+}
+
+.hrv.wiv .wiv-unattested-line__label {
+  font-weight: 700;
+}
+
+.hrv.wiv .wiv-mini-h {
+  margin: 0 0 8px;
+  padding: 0;
+  border: 0;
+  font-family: var(--ra-sans);
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ra-ink-3);
+}
+
+.hrv.wiv .wiv-lineage-body {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.hrv.wiv .wiv-rel-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.hrv.wiv .wiv-rel-item {
+  padding: 12px;
+  background: var(--ra-paper);
+  border: 1px solid var(--ra-line);
+  border-radius: var(--ra-radius-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hrv.wiv .wiv-rel-item__head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-family: var(--ra-display);
+  font-size: 15px;
+}
+
+/* ── Bespoke Life & Character Chapters ─────────────────────────────────── */
+
+.hrv.wiv .wiv-chapters {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.hrv.wiv .wiv-chapter {
+  padding: 20px;
+  background: var(--ra-surface);
+  border: 1px solid var(--ra-line);
+  border-radius: var(--ra-radius);
+  box-shadow: var(--ra-shadow-sm);
+}
+
+.hrv.wiv .wiv-chapter__head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--ra-line);
+}
+
+.hrv.wiv .wiv-chapter__num {
+  font-family: var(--ra-sans);
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--ra-islamic);
+  letter-spacing: 0.05em;
+  flex-shrink: 0;
+}
+
+.hrv.wiv .wiv-chapter__title {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-family: var(--ra-display);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ra-ink);
+}
+
+/* ── In Her Own Words ──────────────────────────────────────────────────── */
+
+.hrv.wiv .wiv-words-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.hrv.wiv .wiv-word-card {
+  padding: 18px;
+  background: var(--ra-sand);
+  border: 1px solid var(--ra-sand-line);
+  border-left: 4px solid var(--ra-sand-rule);
+  border-radius: var(--ra-radius);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hrv.wiv .wiv-word-card__ctx {
+  margin: 0;
+  font-family: var(--ra-display);
+  font-size: 16px;
+  line-height: 1.62;
+  color: var(--ra-ink);
+}
+
+.hrv.wiv .wiv-word-card__details > summary {
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 6px 12px;
+  border-radius: var(--ra-radius-sm);
+  background: var(--ra-surface);
+  border: 1px solid var(--ra-sand-line);
+  font-family: var(--ra-sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ra-sand-ink);
+  cursor: pointer;
+}
+
+.hrv.wiv .wiv-word-card__details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.hrv.wiv .wiv-word-card__details[open] > summary svg {
+  transform: rotate(180deg);
+}
+
+.hrv.wiv .wiv-word-card__report {
+  margin-top: 10px;
+  padding: 14px;
+  background: var(--ra-surface);
+  border: 1px solid var(--ra-sand-line);
+  border-radius: var(--ra-radius-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.hrv.wiv .wiv-word-card__ar {
+  margin: 0;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--ra-line);
+}
+
+.hrv.wiv .wiv-word-card__en {
+  margin: 0;
+  font-style: normal;
+  font-family: var(--ra-display);
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--ra-ink);
+}
+
+/* ── Qurʾān Passages & Open Questions ──────────────────────────────────── */
+
+.hrv.wiv .wiv-quran-list,
+.hrv.wiv .wiv-oq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.hrv.wiv .wiv-quran-item {
+  padding: 16px;
+  background: var(--ra-surface);
+  border: 1px solid var(--ra-line);
+  border-left: 3px solid var(--ra-islamic);
+  border-radius: var(--ra-radius);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hrv.wiv .wiv-quran-item__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.hrv.wiv .wiv-quran-item__ref {
+  font-family: var(--ra-display);
+  font-size: 16px;
+  color: var(--ra-islamic);
+}
+
+.hrv.wiv .wiv-quran-item__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--ra-verify-bg);
+  border: 1px solid var(--ra-verify-rule);
+  color: var(--ra-verify-strong);
+  font-family: var(--ra-sans);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.hrv.wiv .wiv-quran-item__link:hover {
+  border-color: var(--ra-verify);
+}
+
+.hrv.wiv .wiv-oq {
+  margin-top: 0;
+}
+
+.hrv.wiv .wiv-oq__body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.hrv.wiv .wiv-oq__pos {
+  padding: 12px;
+  background: var(--ra-paper);
+  border: 1px solid var(--ra-line);
+  border-radius: var(--ra-radius-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hrv.wiv .wiv-oq__num {
+  font-family: var(--ra-sans);
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ra-ink-3);
+}
+
+.hrv.wiv .wiv-overflow-note {
+  margin: 10px 0 0;
+  font-size: 13.5px;
+  color: var(--ra-ink-3);
+}
+
+/* ── Lazy Deeper Archive ───────────────────────────────────────────────── */
+
+.hrv.wiv .wiv-archive-box {
+  padding: 18px;
+  background: var(--ra-surface);
+  border: 1px solid var(--ra-line);
+  border-radius: var(--ra-radius);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.hrv.wiv .wiv-archive-box__meta {
+  margin: 0;
+  font-family: var(--ra-sans);
+  font-size: 14px;
+  color: var(--ra-ink-2);
+}
+
+.hrv.wiv .wiv-archive-btn {
+  align-self: flex-start;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: var(--ra-radius-sm);
+  border: 1px solid var(--ra-islamic);
+  background: var(--ra-islamic);
+  color: var(--ra-on-accent);
+  font-family: var(--ra-sans);
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.hrv.wiv .wiv-archive-btn:disabled {
+  opacity: 0.65;
+  cursor: progress;
+}
+
+.hrv.wiv .wiv-archive-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.hrv.wiv .wiv-archive-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.hrv.wiv .wiv-dossier-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.hrv.wiv .wiv-dossier-search {
+  flex: 1 1 200px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--ra-line-strong);
+  border-radius: var(--ra-radius-sm);
+  background: var(--ra-paper);
+  font-family: var(--ra-sans);
+  font-size: 14px;
+  color: var(--ra-ink);
+}
+
+.hrv.wiv .wiv-dossier-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.hrv.wiv .wiv-dossier-card {
+  padding: 14px;
+  background: var(--ra-paper);
+  border: 1px solid var(--ra-line);
+  border-radius: var(--ra-radius-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hrv.wiv .wiv-dossier-card__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.hrv.wiv .wiv-dossier-card__title {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-family: var(--ra-display);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ra-ink);
+}
+
+.hrv.wiv .wiv-dossier-card__sum {
+  margin: 0;
+  font-family: var(--ra-sans);
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ra-ink-2);
+}
+
+.hrv.wiv .wiv-variants > summary {
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ra-verify-strong);
+  padding: 4px 0;
+}
+
+.hrv.wiv .wiv-variants__list {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13.5px;
+  color: var(--ra-ink-2);
+}
+
+.hrv.wiv .wiv-variants__list p {
+  margin: 0 0 4px;
+}
+
+/* ── Source Notes & Pager ──────────────────────────────────────────────── */
+
+.hrv.wiv .wiv-notes-body {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.hrv.wiv .wiv-ref-links,
+.hrv.wiv .wiv-excl-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ra-ink-2);
+}
+
+.hrv.wiv .wiv-ref-links a {
+  color: var(--ra-verify-strong);
+}
+
+.hrv.wiv .wiv-muted {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ra-ink-3);
+}
+
+.hrv.wiv .wiv-pager {
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid var(--ra-line);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.hrv.wiv .wiv-pager__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.hrv.wiv .wiv-pager__link {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 56px;
+  padding: 12px 14px;
+  background: var(--ra-surface);
+  border: 1px solid var(--ra-line);
+  border-radius: var(--ra-radius);
+  text-decoration: none;
+  color: var(--ra-ink);
+}
+
+.hrv.wiv .wiv-pager__link--next {
+  text-align: right;
+  align-items: flex-end;
+}
+
+.hrv.wiv .wiv-pager__link:hover {
+  border-color: var(--ra-islamic);
+}
+
+.hrv.wiv .wiv-pager__dir {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--ra-sans);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ra-ink-3);
+}
+
+.hrv.wiv .wiv-pager__name {
+  font-family: var(--ra-display);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ra-ink);
+}
+
+.hrv.wiv .wiv-pager__hub {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 10px 18px;
+  background: var(--ra-well);
+  border: 1px solid var(--ra-line-strong);
+  border-radius: var(--ra-radius);
+  font-family: var(--ra-sans);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ra-ink);
+  text-decoration: none;
+}
+
+/* ── Inline Primary-Source Drawer (<dialog>) ───────────────────────────── */
+
+.wiv-drawer {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  width: min(640px, 100vw);
+  max-width: 100vw;
+  max-height: 88dvh;
+  margin: auto auto 0;
+  overflow: visible;
+}
+
+@media (min-width: 768px) {
+  .wiv-drawer {
+    margin: auto;
+  }
+}
+
+.wiv-drawer::backdrop {
+  background: rgba(27, 25, 23, 0.52);
+  backdrop-filter: blur(2px);
+}
+
+.wiv-drawer__shell {
+  display: flex;
+  flex-direction: column;
+  max-height: 88dvh;
+  background: var(--ra-paper);
+  color: var(--ra-ink);
+  border: 1px solid var(--ra-line-strong);
+  border-radius: var(--ra-radius-lg) var(--ra-radius-lg) 0 0;
+  box-shadow: var(--ra-shadow);
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .wiv-drawer__shell {
+    border-radius: var(--ra-radius-lg);
+  }
+}
+
+.wiv-drawer__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px;
+  background: var(--ra-surface);
+  border-bottom: 1px solid var(--ra-line);
+}
+
+.wiv-drawer__eyebrow {
+  display: block;
+  font-family: var(--ra-sans);
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--ra-verify-strong);
+}
+
+.wiv-drawer__title {
+  margin: 4px 0 0;
+  font-family: var(--ra-display);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ra-ink);
+}
+
+.wiv-drawer__close {
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--ra-radius-sm);
+  border: 1px solid var(--ra-line);
+  background: var(--ra-paper);
+  color: var(--ra-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.wiv-drawer__body {
+  padding: 18px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.wiv-drawer__status {
+  margin: 0;
+  font-family: var(--ra-sans);
+  font-size: 14.5px;
+  color: var(--ra-ink-2);
+}
+
+.wiv-drawer__grades {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.wiv-drawer__lang-bar {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--ra-well);
+  border: 1px solid var(--ra-line);
+  gap: 2px;
+}
+
+.wiv-drawer__lang-btn {
+  min-height: 36px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 0;
+  background: transparent;
+  color: var(--ra-ink-2);
+  font-family: var(--ra-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.wiv-drawer__lang-btn.is-active {
+  background: var(--ra-surface);
+  color: var(--ra-ink);
+  box-shadow: var(--ra-shadow-sm);
+}
+
+.wiv-grade-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  margin-left: 4px;
+  border-radius: 999px;
+  background: var(--ra-navy-bg);
+  border: 1px solid var(--ra-navy-line);
+  color: var(--ra-navy);
+  font-family: var(--ra-sans);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.wiv-drawer__ar-box {
+  margin: 0;
+  padding: 14px 16px;
+  background: var(--ra-sand);
+  border-left: 3px solid var(--ra-sand-rule);
+  border-radius: var(--ra-radius-sm);
+}
+
+.wiv-drawer__ar-box .hrv-quote__ar {
+  margin: 0;
+  font-family: var(--ra-arabic);
+  font-size: 1.3rem;
+  line-height: 1.95;
+  color: var(--ra-ink);
+  direction: rtl;
+  text-align: right;
+}
+
+.wiv-drawer__en {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.wiv-drawer__en p {
+  margin: 0;
+  font-family: var(--ra-display);
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: var(--ra-ink);
+}
+
+.wiv-drawer__foot {
+  padding: 12px 18px;
+  background: var(--ra-surface);
+  border-top: 1px solid var(--ra-line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.wiv-drawer__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: var(--ra-radius-sm);
+  border: 1px solid var(--ra-line-strong);
+  background: var(--ra-paper);
+  color: var(--ra-ink);
+  font-family: var(--ra-sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.wiv-drawer__btn--primary {
+  background: var(--ra-verify);
+  border-color: var(--ra-verify);
+  color: var(--ra-on-accent);
+}
+
+/* One card template (ProfileCard.astro): group badge only in the flat sorted view, wife number only when grouped. */
+.hrv.wiv .wiv-badge--group {
+  display: none;
+}
+
+.hrv.wiv .wiv-flat .wiv-badge--group {
+  display: inline-flex;
+}
+
+.hrv.wiv .wiv-flat .wiv-monogram__num {
+  display: none;
+}
