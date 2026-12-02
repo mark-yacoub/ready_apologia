@@ -1,6 +1,27 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import booksMeta from '../data/books_meta.json' with { type: 'json' };
+import { NT_TRANSLATION_ID } from './bible_config.js';
 import { hasReaderChapter, getAllEvidenceVerseSets } from './path_generator.js';
+
+test('books_meta.json chapter counts match the reader text (chapters 1..N, no gaps)', () => {
+  // books_meta is hand-maintained; Daniel once said 12 while the reader had Susanna and Bel (13-14),
+  // which hid both chapters and failed a later data deploy.
+  const problems = [];
+  for (const [folder, books] of [[NT_TRANSLATION_ID, booksMeta.nt], ['lxx2012', booksMeta.ot]]) {
+    for (const b of books) {
+      const file = new URL(`../data/scripture/${folder}/${b.id}.json`, import.meta.url);
+      if (!fs.existsSync(file)) { problems.push(`${b.id}: no ${folder}/${b.id}.json`); continue; }
+      const chapters = Object.keys(JSON.parse(fs.readFileSync(file, 'utf8'))).map(Number).sort((x, y) => x - y);
+      const expected = Array.from({ length: b.chapters }, (_, i) => i + 1);
+      if (chapters.join() !== expected.join()) {
+        problems.push(`${b.id}: books_meta says ${b.chapters} chapters, ${folder}/${b.id}.json has [${chapters.join(', ')}]`);
+      }
+    }
+  }
+  assert.deepEqual(problems, []);
+});
 
 test('hasReaderChapter accepts verses in a chapter the reader has', () => {
   assert.equal(hasReaderChapter('jn_1_1'), true);

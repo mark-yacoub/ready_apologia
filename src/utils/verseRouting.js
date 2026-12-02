@@ -3,20 +3,25 @@
  * evidence reference belongs to. Route generation (path_generator.js), the verse page, the chapter
  * reader's badges, video/verse-response links and the apologist pages all use it, so they agree.
  *
- * Evidence (contradictions, apologetics, videos, manuscript rows tagged 'MT') uses MT/English
- * numbering; reader pages use LXX2012 numbering for the OT (see scripture_mapper.js).
+ * Evidence ids (contradictions, apologetics, videos, manuscript rows tagged 'MT') use MT/English
+ * numbering; reader pages use LXX2012 numbering for the OT (see scripture_mapper.js). An id that
+ * is not a verse in MT numbering at all (the LXX additions Dan 13-14 and Ps 151, or a mis-keyed
+ * row) can only be meant in reader numbering, so it is read that way. The function names keep
+ * "Mt" because MT ids are the normal case.
  *
- * For an OT reference `book_c_v` (MT numbering):
+ * For a canonical OT reference `book_c_v`:
  *   1. It has an LXX equivalent            -> the mapped LXX verse (Jonah 1:17 -> jon_2_1).
- *   2. The LXX lacks it and the reader has
+ *   2. It is not a verse in MT numbering   -> its own page under that number (dn_13_1, ps_151_1).
+ *   3. The LXX lacks it and the reader has
  *      no verse with that number           -> its own page under the MT number (prv_22_6).
- *   3. The LXX lacks it but the reader uses
+ *   4. The LXX lacks it but the reader uses
  *      that number for another verse        -> the page of its host verse (mtOnlyHostVerse: the
  *                                              neighbouring verse the LXX folds it into, e.g.
  *                                              1 Sam 13:1 -> the page of MT 13:2 = LXX 13:1).
- *   4. LXX-only verse not in MT
- *      (e.g. Dan 13-14, Ps 151)              -> its own page under the LXX number.
  * NT and deuterocanonical references are identical in both numberings.
+ *
+ * mtIdsForReaderRoute is the inverse. It is derived from readerRouteForMt (it lists candidate
+ * ids and keeps those that route to the page), so the two cannot disagree.
  * Server-side only (reads the reader text via scripture_service).
  */
 import booksMeta from '../data/books_meta.json' with { type: 'json' };
@@ -38,16 +43,17 @@ function isCanonicalOt(book) {
 /**
  * Reader route id (`book_c_v`, reader numbering) for an evidence reference, or null if it can't
  * be placed (malformed, or an MT-only verse in a chapter with no paired verse at all).
- * @param {string} verseId evidence id in MT/English numbering (e.g. 'jon_1_17'), or an LXX-only id (e.g. 'dn_13_1')
+ * @param {string} verseId evidence id, normally MT/English numbering (e.g. 'jon_1_17'); ids that
+ *   are not MT verses are read in reader numbering (e.g. 'dn_13_1')
  */
 export function readerRouteForMt(verseId) {
   const r = split(verseId);
   if (!r) return null;
   if (!isCanonicalOt(r.book)) return id(r);
-  if (hasLxxEquivalent(r.book, r.chapter, r.verse)) return id(mapMtToLxx(r.book, r.chapter, r.verse));
-  if (!hasMtVerse(r.book, r.chapter, r.verse)) return id(r);
-  if (!readerHasVerse(r.book, r.chapter, r.verse)) return id(r);
-  const host = mtOnlyHostVerse(r.book, r.chapter, r.verse);
+  if (hasLxxEquivalent(r.book, r.chapter, r.verse)) return id(mapMtToLxx(r.book, r.chapter, r.verse)); // rule 1
+  // Rules 2 and 3: the number is either reader numbering already, or free in the reader.
+  if (!hasMtVerse(r.book, r.chapter, r.verse) || !readerHasVerse(r.book, r.chapter, r.verse)) return id(r);
+  const host = mtOnlyHostVerse(r.book, r.chapter, r.verse); // rule 4
   return host ? id(mapMtToLxx(host.book, host.chapter, host.verse)) : null;
 }
 
@@ -62,12 +68,11 @@ export function readerAnchorForMt(verseId) {
 }
 
 let hostedIndex = null;
-/** reader route id -> MT ids placed there by rule 3 (built once). */
+/** reader route id -> MT-only ids routed there (built once; a superset is fine, callers filter). */
 function hosted() {
   if (hostedIndex) return hostedIndex;
   hostedIndex = new Map();
   for (const r of listMtOnlyVerses()) {
-    if (!readerHasVerse(r.book, r.chapter, r.verse)) continue; // rule 2: own page
     const route = readerRouteForMt(id(r));
     if (!route) continue;
     if (!hostedIndex.has(route)) hostedIndex.set(route, []);
@@ -77,19 +82,18 @@ function hosted() {
 }
 
 /**
- * The MT/English evidence ids whose evidence belongs on a reader verse page (inverse of
- * readerRouteForMt): its paired MT verse, the MT id itself for rule-2 pages, pure LXX-only
- * verses (not in MT, e.g. Dan 13-14, Ps 151), and any rule-3 verses hosted here.
- * NT/deuterocanonical pages return their own id.
+ * The evidence ids whose evidence belongs on a reader verse page: exactly the ids x with
+ * readerRouteForMt(x) === readerVerseId. Every such id is one of three candidates (the paired MT
+ * verse, the page's own number, or an MT-only verse routed here); each is kept only if it
+ * really routes here. NT/deuterocanonical pages return their own id.
  * @param {string} readerVerseId route id in reader numbering (e.g. 'jon_2_1')
  */
 export function mtIdsForReaderRoute(readerVerseId) {
   const r = split(readerVerseId);
   if (!r) return [];
-  if (!isCanonicalOt(r.book)) return [id(r)];
-  const ids = [];
-  if (hasMtEquivalent(r.book, r.chapter, r.verse)) ids.push(id(mapLxxToMt(r.book, r.chapter, r.verse)));
-  else if (!readerHasVerse(r.book, r.chapter, r.verse) || !hasMtVerse(r.book, r.chapter, r.verse)) ids.push(id(r));
-  ids.push(...(hosted().get(id(r)) || []));
-  return ids;
+  const self = id(r);
+  if (!isCanonicalOt(r.book)) return [self];
+  const candidates = [self, ...(hosted().get(self) || [])];
+  if (hasMtEquivalent(r.book, r.chapter, r.verse)) candidates.unshift(id(mapLxxToMt(r.book, r.chapter, r.verse)));
+  return [...new Set(candidates)].filter(c => readerRouteForMt(c) === self);
 }

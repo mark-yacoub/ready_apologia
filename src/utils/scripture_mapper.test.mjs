@@ -169,6 +169,7 @@ test('Major OT versification differences across Psalms, Exodus, 1 Kings, Daniel,
   assert.equal(hasMtVerse('ps', '151', '1'), false);
   assert.equal(hasMtVerse('gn', '8', '4'), true);
   assert.equal(hasMtVerse('prazar', '1', '1'), false);
+  assert.equal(hasMtVerse('jn', '3', '16'), false); // NT: no MT table
 
   // Malachi 4:4-6 reorder & Joel identity (Brenton LXX2012 matches English Joel)
   assert.deepEqual(mapMtToLxx('mal', '4', '4'), { book: 'mal', chapter: '4', verse: '6' });
