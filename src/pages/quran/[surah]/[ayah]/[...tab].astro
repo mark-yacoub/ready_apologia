@@ -387,7 +387,7 @@ const { seoTitle, seoDescription, seoKeywords, seoSchema } = generateQuranTabSEO
               <div class="contradiction-card-content">
                 {card.claimMarkdown && (
                   <div class="debunking-claim-box">
-                    <span class="debunking-claim-label">CLAIMED SCIENTIFIC MIRACLE</span>
+                    <span class="debunking-claim-label">{card.claimLabel}</span>
                     <div class="debunking-claim-text" set:html={parseMarkdown(card.claimMarkdown)} />
                   </div>
                 )}
@@ -473,12 +473,12 @@ const { seoTitle, seoDescription, seoKeywords, seoSchema } = generateQuranTabSEO
                     )}
 
                     <div class="debunking-pillars-stack">
-                      {card.sections.map((section) => (
-                        <details class="debunking-pillar-card" id={section.id} open>
+                      {card.drawers.map((drawer) => (
+                        <details class="debunking-pillar-card" id={drawer.id} open={drawer.open}>
                           <summary class="debunking-pillar-summary">
                             <div class="debunking-pillar-heading-left">
-                              <span class="pillar-num-badge">{section.number}</span>
-                              <span class="pillar-title-text">{section.title}</span>
+                              <span class="pillar-num-badge" aria-hidden={drawer.kind === 'markdown' ? undefined : 'true'}>{drawer.badge}</span>
+                              <span class="pillar-title-text">{drawer.title}</span>
                             </div>
                             <span class="pillar-chevron-icon" aria-hidden="true">
                               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
@@ -486,7 +486,44 @@ const { seoTitle, seoDescription, seoKeywords, seoSchema } = generateQuranTabSEO
                               </svg>
                             </span>
                           </summary>
-                          <div class="ct-answer-body debunking-pillar-body" set:html={parseMarkdown(section.bodyMarkdown)} />
+                          {drawer.kind === 'markdown' && (
+                            <div class="ct-answer-body debunking-pillar-body" set:html={parseMarkdown(drawer.bodyMarkdown)} />
+                          )}
+                          {drawer.kind === 'quotes' && (
+                            <div class="ct-answer-body debunking-pillar-body">
+                              {drawer.quotes.map((q) => (
+                                <div class="prophecy-quote-item">
+                                  {q.citation && <div class="prophecy-quote-citation">{q.citation}</div>}
+                                  {q.arabic_text && <p class="prophecy-quote-arabic" dir="rtl" lang="ar">{q.arabic_text}</p>}
+                                  {q.english_translation && <p class="prophecy-quote-english">{q.english_translation}</p>}
+                                </div>
+                              ))}
+                            </div>
+                          )}
+                          {drawer.kind === 'links' && (
+                            <div class="ct-answer-body debunking-pillar-body">
+                              {[
+                                { heading: null, links: drawer.references },
+                                { heading: 'Further Reading', links: drawer.furtherReading },
+                              ].filter((group) => group.links.length > 0).map((group) => (
+                                <>
+                                  {group.heading && <h5 class="prophecy-refs-subheading">{group.heading}</h5>}
+                                  <ul class="response-list">
+                                    {group.links.map((link) => (
+                                      <li class="response-list-item">
+                                        <a
+                                          href={link.href}
+                                          class="exegesis-inline-link"
+                                          target={link.external ? '_blank' : undefined}
+                                          rel={link.external ? 'noopener noreferrer' : undefined}
+                                        >{link.label}</a>
+                                      </li>
+                                    ))}
+                                  </ul>
+                                </>
+                              ))}
+                            </div>
+                          )}
                         </details>
                       ))}
                     </div>
@@ -1293,5 +1330,43 @@ const { seoTitle, seoDescription, seoKeywords, seoSchema } = generateQuranTabSEO
   }
   .debunking-methodology-body p {
     margin: 0;
+  }
+  .prophecy-quote-item {
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    border-radius: 8px;
+    background-color: var(--ra-well);
+    border: 1px solid var(--ra-line);
+  }
+  .prophecy-quote-item:last-child {
+    margin-bottom: 0;
+  }
+  .prophecy-quote-citation {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ra-ink-2);
+    margin-bottom: 8px;
+  }
+  .prophecy-quote-arabic {
+    font-family: var(--ra-arabic);
+    font-size: 18px;
+    line-height: 1.9;
+    color: var(--ra-ink);
+    text-align: right;
+    margin: 0 0 8px 0;
+  }
+  .prophecy-quote-english {
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--ra-ink-2);
+    margin: 0;
+  }
+  .prophecy-refs-subheading {
+    font-size: 12.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--ra-ink-3);
+    margin: 14px 0 6px 0;
   }
 </style>

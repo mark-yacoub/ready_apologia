@@ -1,6 +1,7 @@
 import booksMeta from '../data/books_meta.json' with { type: 'json' };
 import { hasLxxEquivalent, mapMtToLxx } from './scripture_mapper.js';
 import { SEO_DRAWER } from './quranSources/drawerCopy.js';
+import { DEBUNKING_KIND } from './quran_debunking_kind.js';
 import {
   formatDate,
   formatMsDateRange,
@@ -631,6 +632,21 @@ export const generateQuranTabSEO = createTabSEOResolver(
         const items = Array.isArray(data.verseDebunking) ? data.verseDebunking : [];
         const hasData = items.length > 0;
         const first = items[0];
+
+        // Alleged prophecies share this tab with scientific-miracle claims but carry no
+        // miracle_category, so they get their own title/keyword template.
+        if (first?.kind === DEBUNKING_KIND.PROPHECY) {
+          const summaryStr = sanitizeQuestionText(first.summary || first.classification_explanation || first.claim || '');
+          return {
+            title: `${qRef} Prophecy Claim: Classical Tafsir & Text`,
+            description: summaryStr
+              ? clampDescription(summaryStr)
+              : `Compare claimed fulfilled prophecies in ${qRef} with Tafsir al-Tabari, Tafsir Ibn Kathir, and the hadith record.`,
+            keywords: `${qRef} prophecy claim, ${qRef} classical tafsir, quran prophecy claims context`,
+            faqEntity: buildFaqEntity(items, vd => vd.claim, vd => vd.summary || vd.classification_explanation || vd.claim, data.canonicalUrl),
+          };
+        }
+
         const rawCat = sanitizeQuestionText(first?.miracle_category || 'Scientific');
         const catParts = rawCat.split(/\s*[\/&]\s*/).filter(Boolean);
         const shortCat = catParts.length > 1 ? catParts[catParts.length - 1] : rawCat;

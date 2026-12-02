@@ -66,6 +66,86 @@ export function resolveQuranComUrl(url) {
 }
 
 /**
+ * Resolves a raw link URL with the same rules parseMarkdown applies to inline anchors:
+ * quran.com and custom schemes (quran://, bible://, tabari://, ibnkathir://, tafseer/) open
+ * in-app; /hadith/ links without a built page go to Sunnah.com; site-relative links copied
+ * from a source site resolve against it; unsafe schemes (javascript:, data:, ...) are rejected.
+ * @param {string} url
+ * @param {string|null} sourceOrigin
+ * @param {Set<string>} [hadithPages]
+ * @returns {{ href: string, external: boolean } | null} null when the URL must not be linked
+ */
+function resolveLinkWithOrigin(url, sourceOrigin, hadithPages) {
+  const raw = String(url || '').trim();
+  const inAppQuranUrl = resolveQuranComUrl(raw);
+  if (inAppQuranUrl) return { href: inAppQuranUrl, external: false };
+
+  if (raw.startsWith('bible://')) {
+    const rawPath = raw.slice('bible://'.length).replace(/^\/+|\/+$/g, '');
+    const [book, chapter, ...rest] = rawPath.split('/').filter(Boolean);
+    const verseStr = rest.join('/');
+    if (book && chapter) return { href: getBibleUrl({ book, chapter, verse: verseStr, isMt: true }), external: false };
+    if (book) return { href: getBibleUrl({ book, isMt: true }), external: false };
+    return { href: getBibleUrl(), external: false };
+  }
+
+  if (raw.startsWith('quran://') || raw.startsWith('quran/') || raw.startsWith('/quran/')) {
+    const rawPath = raw.replace(/^(\/)?quran:\/\//, '').replace(/^(\/)?quran\//, '').replace(/^\/+|\/+$/g, '');
+    const [surah, ...rest] = rawPath.split('/').filter(Boolean);
+    const ayahStr = rest.join('/');
+    if (surah && ayahStr) return { href: getQuranUrl({ surah, ayah: ayahStr }), external: false };
+    if (surah) return { href: getQuranUrl({ surah }), external: false };
+    return { href: getQuranUrl(), external: false };
+  }
+
+  if (raw.startsWith('tafseer/') || raw.startsWith('/tafseer/')) {
+    const rawPath = raw.replace(/^(\/)?tafseer\//, '').replace(/^\/+|\/+$/g, '');
+    const [surah, ...rest] = rawPath.split('/').filter(Boolean);
+    const ayahStr = rest.join('/');
+    if (surah && ayahStr) return { href: getQuranUrl({ surah, ayah: ayahStr, tab: 'tafsir/tabari' }), external: false };
+    if (surah) return { href: getQuranUrl({ surah }), external: false };
+    return { href: getQuranUrl(), external: false };
+  }
+
+  if (raw.startsWith('ibnkathir://') || raw.startsWith('tabari://')) {
+    const commentary = raw.startsWith('ibnkathir://') ? 'ibn_kathir' : 'tabari';
+    const [surah, ayah] = raw.replace(/^\w+:\/\//, '').split('/').filter(Boolean);
+    return {
+      href: surah && ayah ? getQuranUrl({ surah, ayah, tab: `tafsir/${commentary}` }) : getQuranUrl({ surah }),
+      external: false,
+    };
+  }
+
+  if (raw.startsWith('/hadith/')) {
+    const [, collection, num] = raw.split(/[/?#]/).filter(Boolean);
+    if (hadithPages && collection && num && !hadithPages.has(`${collection}/${num}`)) {
+      return { href: getHadithUrl(collection, num), external: true };
+    }
+    return { href: `${getBaseUrl()}${raw}`, external: false };
+  }
+
+  if (sourceOrigin && /^\/(?!\/)/.test(raw)) {
+    // Site-relative link copied from the source site: open it there (new tab, as external).
+    return { href: new URL(raw, sourceOrigin).href, external: true };
+  }
+
+  // Block unsafe schemes (e.g., javascript:, data:, vbscript:)
+  if (!/^(?:https?:\/\/|mailto:|\/|#)/i.test(raw)) return null;
+  return { href: raw, external: true };
+}
+
+/**
+ * Public wrapper of the inline-anchor link rules for templates that render links outside
+ * Markdown (e.g. reference lists), so they behave exactly like links inside parsed prose.
+ * @param {string} url
+ * @param {{ sourceUrl?: string, hadithPages?: Set<string> }} [options]
+ * @returns {{ href: string, external: boolean } | null}
+ */
+export function resolveLinkTarget(url, { sourceUrl, hadithPages } = {}) {
+  return resolveLinkWithOrigin(url, originOf(sourceUrl), hadithPages);
+}
+
+/**
  * Safe, high-performance, zero-dependency Markdown to HTML regex parser.
  * Built specifically for high-performance speeds, parsing headers, bold text,
  * inline links, tables, blockquotes (including indented/multi-line), nested lists,
@@ -138,76 +218,11 @@ export function parseMarkdown(text, { sourceUrl, hadithPages } = {}) {
   const scriptureRegex = /(?<![\p{L}\p{N}])((?:Tafs[iī]r\s+(?:Ibn\s+|al-)?|(?:[123]\s+)?)\p{Lu}[\p{Ll}\p{M}]+\.?\s+\d+:\d+(?:[-–—]\d+)?(?:(?:[;,]\s+)(?:\d+:)?\d+(?:[-–—]\d+)?)*)(?![\p{L}\p{N}])/gu;
 
   html = html.replace(new RegExp(MD_LINK_SOURCE, 'g'), (_, labelText, url) => {
-    let finalUrl = url.trim();
-    let targetAttrs = 'target="_blank" rel="noopener noreferrer"';
-    const inAppQuranUrl = resolveQuranComUrl(finalUrl);
+    const target = resolveLinkWithOrigin(url, sourceOrigin, hadithPages);
+    if (!target) return labelText;
+    const targetAttrs = target.external ? 'target="_blank" rel="noopener noreferrer"' : '';
 
-    if (inAppQuranUrl) {
-      finalUrl = inAppQuranUrl;
-      targetAttrs = '';
-    } else if (finalUrl.startsWith('bible://')) {
-      const rawPath = finalUrl.slice('bible://'.length).replace(/^\/+|\/+$/g, '');
-      const [book, chapter, ...rest] = rawPath.split('/').filter(Boolean);
-      const verseStr = rest.join('/');
-
-      if (book && chapter) {
-        finalUrl = getBibleUrl({ book, chapter, verse: verseStr, isMt: true });
-      } else if (book) {
-        finalUrl = getBibleUrl({ book, isMt: true });
-      } else {
-        finalUrl = getBibleUrl();
-      }
-      targetAttrs = '';
-    } else if (finalUrl.startsWith('quran://') || finalUrl.startsWith('quran/') || finalUrl.startsWith('/quran/')) {
-      const rawPath = finalUrl.replace(/^(\/)?quran:\/\//, '').replace(/^(\/)?quran\//, '').replace(/^\/+|\/+$/g, '');
-      const [surah, ...rest] = rawPath.split('/').filter(Boolean);
-      const ayahStr = rest.join('/');
-
-      if (surah && ayahStr) {
-        finalUrl = getQuranUrl({ surah, ayah: ayahStr });
-      } else if (surah) {
-        finalUrl = getQuranUrl({ surah });
-      } else {
-        finalUrl = getQuranUrl();
-      }
-      targetAttrs = '';
-    } else if (finalUrl.startsWith('tafseer/') || finalUrl.startsWith('/tafseer/')) {
-      const rawPath = finalUrl.replace(/^(\/)?tafseer\//, '').replace(/^\/+|\/+$/g, '');
-      const [surah, ...rest] = rawPath.split('/').filter(Boolean);
-      const ayahStr = rest.join('/');
-
-      if (surah && ayahStr) {
-        finalUrl = getQuranUrl({ surah, ayah: ayahStr, tab: 'tafsir/tabari' });
-      } else if (surah) {
-        finalUrl = getQuranUrl({ surah });
-      } else {
-        finalUrl = getQuranUrl();
-      }
-      targetAttrs = '';
-    } else if (finalUrl.startsWith('ibnkathir://') || finalUrl.startsWith('tabari://')) {
-      const commentary = finalUrl.startsWith('ibnkathir://') ? 'ibn_kathir' : 'tabari';
-      const [surah, ayah] = finalUrl.replace(/^\w+:\/\//, '').split('/').filter(Boolean);
-      finalUrl = surah && ayah
-        ? getQuranUrl({ surah, ayah, tab: `tafsir/${commentary}` })
-        : getQuranUrl({ surah });
-      targetAttrs = '';
-    } else if (finalUrl.startsWith('/hadith/')) {
-      const [, collection, num] = finalUrl.split(/[/?#]/).filter(Boolean);
-      if (hadithPages && collection && num && !hadithPages.has(`${collection}/${num}`)) {
-        finalUrl = getHadithUrl(collection, num);
-      } else {
-        finalUrl = `${getBaseUrl()}${finalUrl}`;
-        targetAttrs = '';
-      }
-    } else if (sourceOrigin && /^\/(?!\/)/.test(finalUrl)) {
-      // Site-relative link copied from the source site: open it there (new tab, as external).
-      finalUrl = new URL(finalUrl, sourceOrigin).href;
-    } else if (!/^(?:https?:\/\/|mailto:|\/|#)/i.test(finalUrl)) {
-      // Block unsafe schemes (e.g., javascript:, data:, vbscript:)
-      return labelText;
-    }
-
-    const safeUrl = finalUrl.replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    const safeUrl = target.href.replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     const styledLabel = labelText.replace(scriptureRegex, '<span class="exegesis-scripture-pill">$1</span>');
     const idx = anchorTokens.length;
     anchorTokens.push(`<a href="${safeUrl}" ${targetAttrs} class="exegesis-inline-link">${styledLabel}</a>`);

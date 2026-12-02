@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parseMarkdown, stripMarkdownToPlainText } from './markdown.js';
+import { parseMarkdown, resolveLinkTarget, stripMarkdownToPlainText } from './markdown.js';
 
 test('MD_LINK_SOURCE renders standard and nested-parenthesis URLs', () => {
   const md = 'See [Tacitus](https://en.wikipedia.org/wiki/Tacitus_(historian)#Notes) and [John 1:1](/bible/jn/1#1).';
@@ -80,4 +80,12 @@ test('parseMarkdown sends /hadith/ links without a built page to Sunnah.com (had
   assert.match(html, /href="[^"]*\/hadith\/bukhari\/1"/);
   assert.match(html, /href="https:\/\/sunnah\.com\/bukhari:6860" target="_blank"/);
   assert.match(parseMarkdown('[b](/hadith/bukhari/6860)'), /href="[^"]*\/hadith\/bukhari\/6860"/);
+});
+
+test('resolveLinkTarget mirrors Markdown link rules and rejects unsafe schemes', () => {
+  assert.deepEqual(resolveLinkTarget('https://quran.com/30/2'), { href: '/quran/30#2', external: false });
+  assert.equal(resolveLinkTarget('tabari://30/2').external, false);
+  assert.deepEqual(resolveLinkTarget('https://sunnah.com/bukhari:2941'), { href: 'https://sunnah.com/bukhari:2941', external: true });
+  assert.equal(resolveLinkTarget('javascript:alert(1)'), null);
+  assert.equal(resolveLinkTarget('data:text/html,x'), null);
 });
