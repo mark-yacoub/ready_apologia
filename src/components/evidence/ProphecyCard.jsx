@@ -2,31 +2,52 @@ import React from 'react';
 import { formatBookName } from '../../utils/evidenceHelpers.js';
 import { getBibleUrl } from '../../utils/urlFactory.js';
 
-const ProphecyCard = ({ prophecy, verseTexts, evidenceId }) => {
+const ProphecyCard = ({ prophecy, verseTexts, isTargeted = false, onOpenAncientJudaism }) => {
   const otBookId = prophecy.ot_verses?.[0]?.split('_')[0];
   const bookName = otBookId ? formatBookName(otBookId) : '';
   const otText = (prophecy.ot_verses || []).map(vId => verseTexts[vId] || '').filter(Boolean).join(' ');
+  const isDirect = prophecy.type === 'Direct Prediction' || prophecy.type === 'Direct Prophecy';
+  const hasDiscussion = !!(prophecy.scholarly_discussion?.critical_objection || prophecy.scholarly_discussion?.scholarly_evaluation);
+  const ajWitnesses = prophecy.ancient_jewish_witness || [];
+  const patWitnesses = prophecy.early_church_witness || [];
+  const hasWitnesses = ajWitnesses.length > 0 || patWitnesses.length > 0;
 
   return (
-    <div className="prophecy-card">
+    <div id={prophecy.id || undefined} className={`prophecy-card${isTargeted ? ' prophecy-card-targeted' : ''}`}>
       <div className="prophecy-card-header">
         <div className="prophecy-header-top">
-          <h2 className="prophecy-title">{prophecy.name}</h2>
-          {prophecy.type && <span className="prophecy-type-badge">{prophecy.type}</span>}
+          <div className="prophecy-title-row">
+            {prophecy.rank != null && <span className="prophecy-rank-pill">#{prophecy.rank}</span>}
+            <h2 className="prophecy-title">{prophecy.name}</h2>
+          </div>
+          {prophecy.type && (
+            <span className={`prophecy-type-badge ${isDirect ? 'is-direct' : 'is-typological'}`}>
+              {prophecy.type}
+            </span>
+          )}
         </div>
-        {prophecy.date && <p className="prophecy-date-meta">{prophecy.date}</p>}
+        {(prophecy.mt_reference || prophecy.date) && (
+          <p className="prophecy-date-meta">
+            {prophecy.mt_reference && <strong>{prophecy.mt_reference}</strong>}
+            {prophecy.mt_reference && prophecy.date && ' · '}
+            {prophecy.date}
+          </p>
+        )}
+        {prophecy.plain_english_hook && (
+          <p className="prophecy-hook-summary">{prophecy.plain_english_hook}</p>
+        )}
       </div>
 
       <div className="prophecy-card-body">
         <div className="prophecy-ot-pane">
-          <h4 className="prophecy-pane-label">Old Testament Promise {bookName ? `(${bookName})` : ''}</h4>
+          <h4 className="prophecy-pane-label">Old Testament Promise {bookName ? `(${bookName} · LXX)` : ''}</h4>
           <div className="prophecy-ot-text">{otText}</div>
           <div className="prophecy-ot-refs">
-            {(prophecy.ot_verses || []).map(vId => {
+            {(prophecy.ot_verses || []).map((vId, i) => {
               const p = vId.split('_');
               const url = getBibleUrl({ book: p[0], chapter: p[1], verse: p.slice(2).join('_') });
               return (
-                <a key={vId} href={url} className="verse-ref-link" onClick={(e) => {
+                <a key={`${vId}-${i}`} href={url} className="verse-ref-link" onClick={(e) => {
                   e.stopPropagation();
                 }}>
                   <span className="verse-ref-pill">{formatBookName(p[0])} {p[1]}:{p.slice(2).join('_')} <span className="ref-arrow">&gt;</span></span>
@@ -46,11 +67,11 @@ const ProphecyCard = ({ prophecy, verseTexts, evidenceId }) => {
                   {idx > 0 && <div className="prophecy-nt-divider" />}
                   <div className="prophecy-nt-text">{ntText}</div>
                   <div className="prophecy-nt-refs">
-                    {(nt.verses || []).map(vId => {
+                    {(nt.verses || []).map((vId, i) => {
                       const p = vId.split('_');
                       const url = getBibleUrl({ book: p[0], chapter: p[1], verse: p.slice(2).join('_') });
                       return (
-                        <a key={vId} href={url} className="verse-ref-link" onClick={(e) => {
+                        <a key={`${vId}-${i}`} href={url} className="verse-ref-link" onClick={(e) => {
                           e.stopPropagation();
                         }}>
                           <span className="verse-ref-pill">{formatBookName(p[0])} {p[1]}:{p.slice(2).join('_')} <span className="ref-arrow">&gt;</span></span>
@@ -64,10 +85,88 @@ const ProphecyCard = ({ prophecy, verseTexts, evidenceId }) => {
             })}
           </div>
         </div>
+
+        {(prophecy.textual_note || hasDiscussion || hasWitnesses) && (
+          <div className="prophecy-disclosures">
+            {prophecy.textual_note && (
+              <details className="prophecy-disclosure">
+                <summary className="prophecy-disclosure-summary">
+                  <span>Textual &amp; Manuscript Note (MT / LXX / DSS)</span>
+                </summary>
+                <div className="prophecy-disclosure-body">
+                  <p>{prophecy.textual_note}</p>
+                </div>
+              </details>
+            )}
+
+            {hasDiscussion && (
+              <details className="prophecy-disclosure">
+                <summary className="prophecy-disclosure-summary">
+                  <span>Objections &amp; Scholarly Response</span>
+                </summary>
+                <div className="prophecy-disclosure-body prophecy-discussion-grid">
+                  {prophecy.scholarly_discussion?.critical_objection && (
+                    <div className="prophecy-objection-box">
+                      <span className="prophecy-sub-label">Strongest Objection</span>
+                      <p>{prophecy.scholarly_discussion.critical_objection}</p>
+                    </div>
+                  )}
+                  {prophecy.scholarly_discussion?.scholarly_evaluation && (
+                    <div className="prophecy-evaluation-box">
+                      <span className="prophecy-sub-label">Scholarly Evaluation</span>
+                      <p>{prophecy.scholarly_discussion.scholarly_evaluation}</p>
+                    </div>
+                  )}
+                </div>
+              </details>
+            )}
+
+            {hasWitnesses && (
+              <details className="prophecy-disclosure">
+                <summary className="prophecy-disclosure-summary">
+                  <span>Second Temple &amp; Early Church Witnesses ({ajWitnesses.length + patWitnesses.length})</span>
+                </summary>
+                <div className="prophecy-disclosure-body">
+                  {ajWitnesses.length > 0 && (
+                    <div className="prophecy-witness-group">
+                      <span className="prophecy-sub-label">Ancient Jewish Expectations</span>
+                      <div className="prophecy-witness-chips">
+                        {ajWitnesses.map((w, i) => (
+                          onOpenAncientJudaism ? (
+                            <button
+                              key={i}
+                              type="button"
+                              className="prophecy-witness-chip is-link"
+                              onClick={onOpenAncientJudaism}
+                              title="View full primary quote in Ancient Judaism tab"
+                            >
+                              {w} &rarr;
+                            </button>
+                          ) : (
+                            <span key={i} className="prophecy-witness-chip">{w}</span>
+                          )
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                  {patWitnesses.length > 0 && (
+                    <div className="prophecy-witness-group">
+                      <span className="prophecy-sub-label">Early Church Fathers</span>
+                      <div className="prophecy-witness-chips">
+                        {patWitnesses.map((w, i) => (
+                          <span key={i} className="prophecy-witness-chip">{w}</span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </details>
+            )}
+          </div>
+        )}
       </div>
     </div>
   );
 };
-
 
 export { ProphecyCard };

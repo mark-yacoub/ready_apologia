@@ -68,11 +68,18 @@ const { msSet, ctSet, apSet, vdSet } = getAllEvidenceVerseSets();
 
 const base = import.meta.env.BASE_URL === '/' ? '' : import.meta.env.BASE_URL;
 
+const escapeHtml = (str) => String(str ?? '')
+  .replace(/&/g, '&amp;')
+  .replace(/</g, '&lt;')
+  .replace(/>/g, '&gt;')
+  .replace(/"/g, '&quot;')
+  .replace(/'/g, '&#39;');
+
 const formatRef = (vId) => {
   const p = vId.split('_');
   const bMeta = [...booksMeta.nt, ...booksMeta.ot].find(b => b.id === p[0]);
   const bName = bMeta ? bMeta.name : p[0];
-  return `<a href="${base}/bible/${p[0]}/${p[1]}#${p.slice(2).join('_')}">${bName} ${p[1]}:${p.slice(2).join('_')}</a>`;
+  return `<a href="${base}/bible/${p[0]}/${p[1]}#${p.slice(2).join('_')}">${escapeHtml(bName)} ${escapeHtml(p[1])}:${escapeHtml(p.slice(2).join('_'))}</a>`;
 };
 
 const evidenceMap = {};
@@ -95,8 +102,26 @@ loadAllEvidenceData().forEach(({ evidenceId, evidenceData }) => {
   });
 
   if (Array.isArray(evidenceData?.prophecies)) {
-    evidenceData.prophecies.forEach(prophecy => {
+    const prophecyBlocksByVerse = {};
+    const seenProphecyPerVerse = {};
+
+    const addProphecyBlock = (vNum, prophecyId, blockHtml) => {
+      if (!prophecyBlocksByVerse[vNum]) prophecyBlocksByVerse[vNum] = [];
+      if (!seenProphecyPerVerse[vNum]) seenProphecyPerVerse[vNum] = new Set();
+      if (seenProphecyPerVerse[vNum].has(prophecyId)) return;
+      seenProphecyPerVerse[vNum].add(prophecyId);
+      prophecyBlocksByVerse[vNum].push(blockHtml);
+    };
+
+    evidenceData.prophecies.forEach((prophecy, pIdx) => {
+      const prophecySlug = prophecy.id || `prophecy-${pIdx + 1}`;
+      const prophecyUrl = `${base}/evidence/prophecies#${encodeURIComponent(prophecySlug)}`;
       const otRefs = (prophecy.ot_verses || []).map(formatRef).join(', ');
+      const typeBadge = prophecy.type
+        ? `<span class="prophecy-inline-type">${escapeHtml(prophecy.type)}</span>`
+        : '';
+      const headerHtml = `<div class="prophecy-inline-head"><strong>Prophecy:</strong> ${escapeHtml(prophecy.name)} ${typeBadge}</div>`;
+      const returnLinkHtml = `<div class="prophecy-return-row"><a class="prophecy-return-link" href="${prophecyUrl}">Full study, textual notes &amp; objections &rarr;</a></div>`;
 
       (prophecy.ot_verses || []).forEach(vId => {
         const parts = vId.split('_');
@@ -105,16 +130,18 @@ loadAllEvidenceData().forEach(({ evidenceId, evidenceData }) => {
           if (!evidenceMap[vNum]) evidenceMap[vNum] = [];
           if (!evidenceMap[vNum].includes(evidenceId)) evidenceMap[vNum].push(evidenceId);
 
+          const hookHtml = prophecy.plain_english_hook
+            ? `<div class="prophecy-inline-hook">${escapeHtml(prophecy.plain_english_hook)}</div>`
+            : '';
           const ntListItems = (prophecy.nt_fulfillments || []).map(nt => {
             const ntRefs = (nt.verses || []).map(formatRef).join(', ');
             return `<li>${ntRefs}</li>`;
           }).join('');
-          const noteHtml = `<div><strong>Prophecy:</strong> ${prophecy.name}</div><div style="margin-top: 8px;"><strong>Fulfillments:</strong></div><ul style="margin: 4px 0 0; padding-left: 16px;">${ntListItems}</ul>`;
-
-          if (!evidenceNotesMap[vNum]) evidenceNotesMap[vNum] = {};
-          evidenceNotesMap[vNum][evidenceId] = noteHtml;
+          const blockHtml = `<div class="prophecy-inline-entry">${headerHtml}${hookHtml}<div style="margin-top: 8px;"><strong>Fulfillments:</strong></div><ul style="margin: 4px 0 0; padding-left: 16px;">${ntListItems}</ul>${returnLinkHtml}</div>`;
+          addProphecyBlock(vNum, prophecySlug, blockHtml);
         }
       });
+
       (prophecy.nt_fulfillments || []).forEach(nt => {
         (nt.verses || []).forEach(vId => {
           const parts = vId.split('_');
@@ -123,13 +150,19 @@ loadAllEvidenceData().forEach(({ evidenceId, evidenceData }) => {
             if (!evidenceMap[vNum]) evidenceMap[vNum] = [];
             if (!evidenceMap[vNum].includes(evidenceId)) evidenceMap[vNum].push(evidenceId);
 
-            const noteHtml = `<div><strong>Prophecy:</strong> ${prophecy.name}</div><div style="margin-top: 8px;"><strong>Promise:</strong> ${otRefs}</div>` + (nt.note ? `<div style="margin-top: 8px;"><strong>Note:</strong> ${nt.note}</div>` : '');
-
-            if (!evidenceNotesMap[vNum]) evidenceNotesMap[vNum] = {};
-            evidenceNotesMap[vNum][evidenceId] = noteHtml;
+            const noteTextHtml = nt.note
+              ? `<div style="margin-top: 8px;"><strong>Note:</strong> ${escapeHtml(nt.note)}</div>`
+              : '';
+            const blockHtml = `<div class="prophecy-inline-entry">${headerHtml}<div style="margin-top: 8px;"><strong>Promise:</strong> ${otRefs}</div>${noteTextHtml}${returnLinkHtml}</div>`;
+            addProphecyBlock(vNum, prophecySlug, blockHtml);
           }
         });
       });
+    });
+
+    Object.entries(prophecyBlocksByVerse).forEach(([vNum, blocks]) => {
+      if (!evidenceNotesMap[vNum]) evidenceNotesMap[vNum] = {};
+      evidenceNotesMap[vNum][evidenceId] = blocks.join('<hr class="prophecy-note-sep" />');
     });
   }
 });
@@ -1016,5 +1049,45 @@ const { seoTitle, seoDescription, chapterSchema } = generateBibleChapterSEO({
 		padding: 32px 16px;
 		color: var(--ra-ink-3);
 		font-size: 13px;
+	}
+
+	:global(.prophecy-note-sep) {
+		border: 0;
+		border-top: 1px dashed rgba(133, 91, 38, 0.28);
+		margin: 12px 0;
+	}
+	:global(.prophecy-inline-head) {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 6px;
+	}
+	:global(.prophecy-inline-type) {
+		font-size: 10px;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.04em;
+		padding: 1px 6px;
+		border-radius: 4px;
+		background: rgba(133, 91, 38, 0.12);
+		color: #855b26;
+	}
+	:global(.prophecy-inline-hook) {
+		margin-top: 6px;
+		color: var(--ra-ink-2, #57514a);
+		font-size: 13px;
+		line-height: 1.48;
+	}
+	:global(.prophecy-return-row) {
+		margin-top: 8px;
+	}
+	:global(.prophecy-return-link) {
+		font-size: 12.5px;
+		font-weight: 700;
+		color: #855b26;
+		text-decoration: none;
+	}
+	:global(.prophecy-return-link:hover) {
+		text-decoration: underline;
 	}
 </style>

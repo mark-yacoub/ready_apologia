@@ -1015,6 +1015,11 @@
   border-radius: 14px;
   overflow: hidden;
   box-shadow: var(--ra-shadow-sm, 0 1px 2px rgba(27, 25, 23, 0.04));
+  scroll-margin-top: 90px;
+}
+.prophecy-card-targeted {
+  border-color: var(--ra-sand-rule, #b8893a);
+  box-shadow: 0 0 0 3px rgba(184, 137, 58, 0.18);
 }
 .prophecy-card-header {
   padding: 16px 18px 13px;
@@ -1027,6 +1032,24 @@
   justify-content: space-between;
   gap: 10px;
   margin-bottom: 6px;
+}
+.prophecy-title-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+.prophecy-rank-pill {
+  font-family: var(--ra-sans, 'Public Sans', sans-serif);
+  font-size: 11px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--ra-christian, #7a3530);
+  background: var(--ra-christian-bg, #f6eeec);
+  border: 1px solid var(--ra-christian-rule, #dfc5c2);
+  padding: 2px 7px;
+  border-radius: 999px;
+  flex-shrink: 0;
 }
 .prophecy-title {
   font-family: var(--ra-display, 'Literata', Georgia, serif);
@@ -1050,11 +1073,23 @@
   white-space: nowrap;
   flex-shrink: 0;
 }
+.prophecy-type-badge.is-direct {
+  background-color: var(--ra-christian-bg, #f6eeec);
+  border-color: var(--ra-christian-rule, #dfc5c2);
+  color: var(--ra-christian, #7a3530);
+}
 .prophecy-date-meta {
   font-family: var(--ra-sans, 'Public Sans', sans-serif);
   font-size: 13px;
   color: var(--ra-ink-3, #6b6560);
   margin: 0;
+}
+.prophecy-hook-summary {
+  font-family: var(--ra-sans, 'Public Sans', sans-serif);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ra-ink-2, #57514a);
+  margin: 8px 0 0;
 }
 .prophecy-card-body {
   display: flex;
@@ -1115,6 +1150,104 @@
   font-size: 13.5px;
   line-height: 1.55;
   color: var(--ra-ink, #1b1917);
+}
+.prophecy-disclosures {
+  border-top: 1px solid var(--ra-line, #e8e2d9);
+  background: var(--ra-paper, #fbf9f5);
+}
+.prophecy-disclosure {
+  border-bottom: 1px solid var(--ra-line, #e8e2d9);
+}
+.prophecy-disclosure:last-child {
+  border-bottom: none;
+}
+.prophecy-disclosure-summary {
+  padding: 11px 18px;
+  font-family: var(--ra-sans, 'Public Sans', sans-serif);
+  font-size: 12.5px;
+  font-weight: 750;
+  color: var(--ra-ink-2, #57514a);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  user-select: none;
+}
+.prophecy-disclosure-summary::-webkit-details-marker {
+  display: none;
+}
+.prophecy-disclosure-summary::after {
+  content: '+';
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ra-ink-3, #6b6560);
+}
+.prophecy-disclosure[open] .prophecy-disclosure-summary::after {
+  content: '−';
+}
+.prophecy-disclosure-body {
+  padding: 0 18px 14px;
+  font-family: var(--ra-sans, 'Public Sans', sans-serif);
+  font-size: 13.5px;
+  line-height: 1.58;
+  color: var(--ra-ink, #1b1917);
+}
+.prophecy-disclosure-body p {
+  margin: 0;
+}
+.prophecy-discussion-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.prophecy-objection-box,
+.prophecy-evaluation-box {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--ra-surface, #ffffff);
+  border: 1px solid var(--ra-line, #e8e2d9);
+}
+.prophecy-evaluation-box {
+  border-left: 3px solid var(--ra-christian, #7a3530);
+}
+.prophecy-sub-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ra-ink-3, #6b6560);
+  margin-bottom: 4px;
+}
+.prophecy-witness-group + .prophecy-witness-group {
+  margin-top: 10px;
+}
+.prophecy-witness-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.prophecy-witness-chip {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--ra-sans, 'Public Sans', sans-serif);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--ra-surface, #ffffff);
+  border: 1px solid var(--ra-line-strong, #d8d0c4);
+  color: var(--ra-ink-2, #57514a);
+}
+.prophecy-witness-chip.is-link {
+  cursor: pointer;
+  color: var(--ra-sand-ink, #855b26);
+  border-color: var(--ra-sand-line, #e3d3b6);
+  background: var(--ra-sand, #f6efe3);
+}
+.prophecy-witness-chip.is-link:hover {
+  filter: brightness(0.97);
 }
 
 /* Inset Grouped Lists */

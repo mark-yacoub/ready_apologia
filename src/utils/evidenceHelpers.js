@@ -64,6 +64,15 @@ export const buildEvidenceItemList = (evidenceData, title) => {
     );
   }
 
+  if (Array.isArray(evidenceData?.prophecies)) {
+    return toListItems(
+      evidenceData.prophecies.slice(0, 10).map((p) => ({
+        name: p.name,
+        description: p.plain_english_hook || p.mt_reference || `${title} — ${p.category}`,
+      }))
+    );
+  }
+
   const scripture = evidenceData?.Scripture || {};
   const categories = [
     ...(scripture['New Testament']?.structure || []),

@@ -160,7 +160,12 @@ export default function EvidenceExplorer({ evidence = [], initialEvidenceId = nu
                   )}
                 </header>
                 {tData.prophecies ? (
-                  <PropheciesDedicatedView prophecies={tData.prophecies} verseTexts={t.verseTexts} evidenceId={tId} />
+                  <PropheciesDedicatedView
+                    prophecies={tData.prophecies}
+                    ancientJudaism={tData['Ancient Judaism']}
+                    verseTexts={t.verseTexts}
+                    evidenceId={tId}
+                  />
                 ) : tData.authorship_data ? (
                   <AuthorshipDedicatedView tData={tData} />
                 ) : (
