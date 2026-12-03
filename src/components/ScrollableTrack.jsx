@@ -1,6 +1,6 @@
 import React, { useRef, useState, useEffect } from 'react';
 
-export default function ScrollableTrack({ children, containerClass, activeTrigger }) {
+export default function ScrollableTrack({ children, containerClass, activeTrigger, containerProps = {} }) {
   const containerRef = useRef(null);
   const [showLeft, setShowLeft] = useState(false);
   const [showRight, setShowRight] = useState(false);
@@ -20,18 +20,36 @@ export default function ScrollableTrack({ children, containerClass, activeTrigge
     checkScroll();
 
     const handleResize = () => checkScroll();
+    const handleWheel = (e) => {
+      if (el.scrollWidth <= el.clientWidth) return;
+      if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && e.deltaY !== 0) {
+        const atStart = el.scrollLeft <= 0 && e.deltaY < 0;
+        const atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 1 && e.deltaY > 0;
+        if (atStart || atEnd) return;
+        el.scrollBy({ left: e.deltaY, behavior: 'instant' });
+        e.preventDefault();
+      }
+    };
     window.addEventListener('resize', handleResize);
+    el.addEventListener('wheel', handleWheel, { passive: false });
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(checkScroll) : null;
+    if (ro) ro.observe(el);
     const t = setTimeout(checkScroll, 200);
 
     return () => {
       window.removeEventListener('resize', handleResize);
+      el.removeEventListener('wheel', handleWheel);
+      if (ro) ro.disconnect();
       clearTimeout(t);
     };
   }, [children]);
 
   useEffect(() => {
+    checkScroll();
     if (containerRef.current) {
-      const activeEl = containerRef.current.querySelector('.active, .is-active');
+      const activeEl = containerRef.current.querySelector(
+        '.active, .is-active, [aria-selected="true"], [aria-current="page"], [aria-current="location"]'
+      );
       if (activeEl) {
         const containerRect = containerRef.current.getBoundingClientRect();
         const elRect = activeEl.getBoundingClientRect();
@@ -145,7 +163,7 @@ export default function ScrollableTrack({ children, containerClass, activeTrigge
           </svg>
         </button>
       )}
-      <div className={containerClass} ref={containerRef} onScroll={checkScroll}>
+      <div className={containerClass} ref={containerRef} onScroll={checkScroll} {...containerProps}>
         {children}
       </div>
       {showRight && (

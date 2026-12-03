@@ -418,6 +418,13 @@
 .pills-scroll-container::-webkit-scrollbar {
   display: none;
 }
+.feed-controls-bar .scrollable-track-wrapper {
+  margin-bottom: 18px;
+}
+.feed-controls-bar .scrollable-track-wrapper .pills-scroll-container {
+  padding-bottom: 0;
+  margin-bottom: 0;
+}
 
 .filter-pill {
   background-color: var(--ra-surface, #ffffff);

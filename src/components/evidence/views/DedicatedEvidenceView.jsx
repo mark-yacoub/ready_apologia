@@ -77,7 +77,7 @@ export const DedicatedEvidenceView = ({ evidenceObj, verseTexts }) => {
     return (
       <div className="scripture-feed-container">
         <div className="feed-controls-bar">
-          <div className="pills-scroll-container">
+          <ScrollableTrack containerClass="pills-scroll-container" activeTrigger={`${activeTab}::${activeFilter}`}>
             {availableFilters.map(filter => (
               <button
                 key={filter.id}
@@ -87,7 +87,7 @@ export const DedicatedEvidenceView = ({ evidenceObj, verseTexts }) => {
                 {filter.label}
               </button>
             ))}
-          </div>
+          </ScrollableTrack>
         </div>
         <div className="feed-content-area">
           {feedContent}
@@ -129,7 +129,7 @@ export const DedicatedEvidenceView = ({ evidenceObj, verseTexts }) => {
     return (
       <div className="scripture-feed-container">
         <div className="feed-controls-bar">
-          <div className="pills-scroll-container">
+          <ScrollableTrack containerClass="pills-scroll-container" activeTrigger={`${activeTab}::${activeFilter}`}>
             {availableFilters.map(filter => (
               <button
                 key={filter.id}
@@ -139,7 +139,7 @@ export const DedicatedEvidenceView = ({ evidenceObj, verseTexts }) => {
                 {filter.label}
               </button>
             ))}
-          </div>
+          </ScrollableTrack>
         </div>
         <div className="feed-content-area">
           {feedContent}
@@ -181,7 +181,7 @@ export const DedicatedEvidenceView = ({ evidenceObj, verseTexts }) => {
     return (
       <div className="scripture-feed-container">
         <div className="feed-controls-bar">
-          <div className="pills-scroll-container">
+          <ScrollableTrack containerClass="pills-scroll-container" activeTrigger={`${activeTab}::${activeFilter}`}>
             {availableFilters.map(filter => (
               <button
                 key={filter.id}
@@ -191,7 +191,7 @@ export const DedicatedEvidenceView = ({ evidenceObj, verseTexts }) => {
                 {filter.label}
               </button>
             ))}
-          </div>
+          </ScrollableTrack>
         </div>
         <div className="feed-content-area">
           {feedContent}

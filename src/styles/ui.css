@@ -47,3 +47,63 @@
   outline: 2px solid var(--ra-accent);
   outline-offset: 2px;
 }
+
+/* --------------------------------------------------------------------------
+   Horizontal Pill & Tab Rail Enhancement (static Astro rails)
+   Progressive enhancement for src/utils/horizontal_rails.js: hides native
+   overflow indicators on mobile and adds < / > buttons + wheel scroll on
+   desktop pointers (>=768px).
+   -------------------------------------------------------------------------- */
+.ra-rail-wrap {
+  display: block;
+  position: relative;
+  min-width: 0;
+  width: 100%;
+}
+
+.ra-rail-btn {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .ra-rail-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 10;
+    background-color: var(--ra-surface);
+    color: var(--ra-ink-2);
+    border: 1px solid var(--ra-line-strong);
+    box-shadow: 0 2px 8px color-mix(in srgb, var(--ra-ink) 10%, transparent);
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+  .ra-rail-btn[hidden] {
+    display: none;
+  }
+  .ra-rail-btn:hover {
+    background-color: var(--ra-accent-bg);
+    color: var(--ra-accent);
+    border-color: var(--ra-accent-rule);
+  }
+  .ra-rail-btn svg {
+    width: 13px;
+    height: 13px;
+  }
+  .ra-rail-btn--left {
+    left: 2px;
+  }
+  .ra-rail-btn--right {
+    right: 2px;
+  }
+  .hx-sticky .ra-rail-btn {
+    top: calc(50% - 4px);
+  }
+}

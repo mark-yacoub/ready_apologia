@@ -12,6 +12,7 @@ import {
   formatStatStrip,
 } from '../../utils/quranSources/config.js';
 import { replaceUrl } from '../../utils/url_history.js';
+import ScrollableTrack from '../ScrollableTrack.jsx';
 import '../../styles/quran-sources-highlight.css';
 import '../../styles/quran-sources.css';
 
@@ -572,7 +573,11 @@ export default function QuranSourcesExplorer({
         </header>
 
         <nav className="qs-switcher" aria-label={UI_COPY.categoryNavLabel}>
-          <div className="qs-cat-tabs" role="tablist" aria-label={UI_COPY.categoryNavLabel}>
+          <ScrollableTrack
+            containerClass="qs-cat-tabs"
+            activeTrigger={activeCatSlug}
+            containerProps={{ role: 'tablist', 'aria-label': UI_COPY.categoryNavLabel }}
+          >
             {CATEGORIES.map((c, idx) => {
               const cStat = statsByCatSlug[c.slug];
               const count = cStat?.cards ?? 0;
@@ -598,7 +603,7 @@ export default function QuranSourcesExplorer({
                 </button>
               );
             })}
-          </div>
+          </ScrollableTrack>
 
           <div className="qs-filter-row" role="group" aria-label={UI_COPY.traditionFilterLabel}>
             {availableFilters.map((f) => {

@@ -310,7 +310,7 @@ export const PropheciesDedicatedView = ({ prophecies = [], ancientJudaism = null
       </ScrollableTrack>
       <div className="scripture-feed-container">
         <div className="feed-controls-bar">
-          <div className="pills-scroll-container">
+          <ScrollableTrack containerClass="pills-scroll-container" activeTrigger={`${activeTab}::${activeFilter}`}>
             {availableFilters.map(filter => (
               <button
                 key={filter.id}
@@ -320,7 +320,7 @@ export const PropheciesDedicatedView = ({ prophecies = [], ancientJudaism = null
                 {filter.label}
               </button>
             ))}
-          </div>
+          </ScrollableTrack>
         </div>
         <div className={`feed-content-area ${activeTab !== 'Ancient Judaism' ? 'prophecies-feed' : ''}`}>
           {feedContent}

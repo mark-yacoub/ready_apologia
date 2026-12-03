@@ -80,7 +80,7 @@ export const AuthorshipDedicatedView = ({ tData }) => {
       <div className="scripture-feed-container">
         {metaLine && <p className="authorship-book-meta">{metaLine}</p>}
         <div className="feed-controls-bar">
-          <div className="pills-scroll-container">
+          <ScrollableTrack containerClass="pills-scroll-container" activeTrigger={`${activeBook}::${activeCentury}`}>
             {availableFilters.map(filter => (
               <button
                 key={filter.id}
@@ -90,7 +90,7 @@ export const AuthorshipDedicatedView = ({ tData }) => {
                 {filter.label}
               </button>
             ))}
-          </div>
+          </ScrollableTrack>
         </div>
         <div className="feed-content-area">
           {feedContent}
