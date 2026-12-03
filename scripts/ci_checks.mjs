@@ -36,6 +36,7 @@ const STAGES = {
     { name: 'test:quran-sources', cmd: 'node --test src/utils/quranSources/contract.test.mjs' },
     { name: 'test:apologists', cmd: 'node --test src/utils/apologistsLoader.test.mjs', env: SQLITE },
     { name: 'test:divinity-timeline', cmd: 'node --test src/utils/divinityTimeline/*.test.mjs' },
+    { name: 'test:prophecies', cmd: 'node --test src/utils/propheciesContract.test.mjs' },
     { name: 'test:extrabiblical-evidence', cmd: 'node --test src/utils/extrabiblicalEvidence/*.test.mjs' },
     { name: 'test:trustworthiness-bible', cmd: 'node --test src/utils/trustworthinessBible/*.test.mjs', env: SQLITE },
     { name: 'test:quick-points', cmd: 'node --test src/utils/quickPoints/loader.test.mjs' },

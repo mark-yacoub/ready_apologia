@@ -66,10 +66,13 @@ export const buildEvidenceItemList = (evidenceData, title) => {
 
   if (Array.isArray(evidenceData?.prophecies)) {
     return toListItems(
-      evidenceData.prophecies.slice(0, 10).map((p) => ({
-        name: p.name,
-        description: p.plain_english_hook || p.mt_reference || `${title} — ${p.category}`,
-      }))
+      [...evidenceData.prophecies]
+        .sort((a, b) => (a.rank ?? 999) - (b.rank ?? 999))
+        .slice(0, 10)
+        .map((p) => ({
+          name: p.name,
+          description: p.plain_english_hook || p.mt_reference || `${title} — ${p.category}`,
+        }))
     );
   }
 

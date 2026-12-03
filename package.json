@@ -44,6 +44,7 @@
     "test:apologists": "node --experimental-sqlite --test src/utils/apologistsLoader.test.mjs",
     "audit:apologists": "node scripts/test_apologist_pages.mjs",
     "test:divinity-timeline": "node --test src/utils/divinityTimeline/*.test.mjs",
+    "test:prophecies": "node --test src/utils/propheciesContract.test.mjs",
     "audit:divinity-timeline": "node scripts/test_divinity_timeline.mjs",
     "test:extrabiblical-evidence": "node --test src/utils/extrabiblicalEvidence/*.test.mjs",
     "audit:extrabiblical-evidence": "node scripts/test_extrabiblical_evidence.mjs --offline",

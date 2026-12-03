@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect, useCallback } from 'react';
+import React, { useState, useMemo, useEffect, useLayoutEffect, useCallback } from 'react';
 import booksMeta from '../../../data/books_meta.json' with { type: 'json' };
 import { formatBookName } from '../../../utils/evidenceHelpers.js';
 import { getAncientJudaismCount, getCenturyCount } from '../../../utils/evidenceCounters.js';
@@ -12,6 +12,7 @@ export const PropheciesDedicatedView = ({ prophecies = [], ancientJudaism = null
   const [activeTab, setActiveTab] = useState('Ranked');
   const [activeFilter, setActiveFilter] = useState('All');
   const [targetedId, setTargetedId] = useState(null);
+  const [targetAjQuoteId, setTargetAjQuoteId] = useState(null);
 
   const ajCount = useMemo(() => getAncientJudaismCount(ancientJudaism), [ancientJudaism]);
 
@@ -21,18 +22,40 @@ export const PropheciesDedicatedView = ({ prophecies = [], ancientJudaism = null
 
   const prophecyIdSet = useMemo(() => new Set(prophecies.map(p => p.id).filter(Boolean)), [prophecies]);
 
-  const scrollToCard = useCallback((id) => {
-    if (typeof window === 'undefined' || !id) return;
-    setTargetedId(id);
-    window.requestAnimationFrame(() => {
-      setTimeout(() => {
-        const el = document.getElementById(id);
-        if (el) {
-          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-      }, 60);
+  const ajQuoteIdSet = useMemo(() => {
+    const ids = new Set();
+    Object.values(ancientJudaism || {}).forEach((corpora) => {
+      Object.values(corpora || {}).forEach((corpus) => {
+        Object.values(corpus?.works || {}).forEach((work) => {
+          (work?.quotes || []).forEach((q) => {
+            if (q?.quote_id) ids.add(q.quote_id);
+          });
+        });
+      });
     });
-  }, []);
+    return ids;
+  }, [ancientJudaism]);
+
+  // Deterministic scroll once target DOM element has committed (no fragile 60ms timeout)
+  useLayoutEffect(() => {
+    if (typeof window === 'undefined') return;
+    const domId = targetedId || (targetAjQuoteId ? `aj-${targetAjQuoteId}` : null);
+    if (!domId) return;
+    const el = document.getElementById(domId);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }, [targetedId, targetAjQuoteId, activeTab, activeFilter]);
+
+  // Auto-clear target highlight after a few seconds
+  useEffect(() => {
+    if (!targetedId && !targetAjQuoteId) return undefined;
+    const timer = window.setTimeout(() => {
+      setTargetedId(null);
+      setTargetAjQuoteId(null);
+    }, 3500);
+    return () => window.clearTimeout(timer);
+  }, [targetedId, targetAjQuoteId]);
 
   const applyHash = useCallback(() => {
     if (typeof window === 'undefined' || !window.location.hash) return;
@@ -42,13 +65,23 @@ export const PropheciesDedicatedView = ({ prophecies = [], ancientJudaism = null
       if (ajCount > 0) {
         setActiveTab('Ancient Judaism');
         setActiveFilter('All');
+        setTargetedId(null);
+        setTargetAjQuoteId(null);
       }
+      return;
+    }
+    if (decoded.startsWith('aj-') && ajQuoteIdSet.has(decoded.slice(3))) {
+      setActiveTab('Ancient Judaism');
+      setActiveFilter('All');
+      setTargetedId(null);
+      setTargetAjQuoteId(decoded.slice(3));
       return;
     }
     if (prophecyIdSet.has(decoded)) {
       setActiveTab('Ranked');
       setActiveFilter('All');
-      scrollToCard(decoded);
+      setTargetAjQuoteId(null);
+      setTargetedId(decoded);
       return;
     }
     if (rawHash.includes('::')) {
@@ -58,9 +91,11 @@ export const PropheciesDedicatedView = ({ prophecies = [], ancientJudaism = null
       if (['Ranked', 'Category', 'Book', 'Ancient Judaism'].includes(tab)) {
         setActiveTab(tab);
         setActiveFilter(filter || 'All');
+        setTargetedId(null);
+        setTargetAjQuoteId(null);
       }
     }
-  }, [ajCount, prophecyIdSet, scrollToCard]);
+  }, [ajCount, ajQuoteIdSet, prophecyIdSet]);
 
   useEffect(() => {
     applyHash();
@@ -72,6 +107,7 @@ export const PropheciesDedicatedView = ({ prophecies = [], ancientJudaism = null
     setActiveTab(tab);
     setActiveFilter('All');
     setTargetedId(null);
+    setTargetAjQuoteId(null);
     if (typeof window !== 'undefined') {
       if (tab === 'Ancient Judaism') {
         replaceUrl('#ancient-judaism');
@@ -84,21 +120,28 @@ export const PropheciesDedicatedView = ({ prophecies = [], ancientJudaism = null
   const handleFilterChange = (filter) => {
     setActiveFilter(filter);
     setTargetedId(null);
+    setTargetAjQuoteId(null);
     if (typeof window !== 'undefined') {
       replaceUrl(`#${encodeURIComponent(activeTab)}::${encodeURIComponent(filter)}`);
     }
   };
 
-  const handleOpenAncientJudaism = useCallback(() => {
+  const handleOpenAncientJudaism = useCallback((quoteId = null) => {
     if (ajCount <= 0) return;
     setActiveTab('Ancient Judaism');
     setActiveFilter('All');
     setTargetedId(null);
+    const validId = quoteId && ajQuoteIdSet.has(quoteId) ? quoteId : null;
+    setTargetAjQuoteId(validId);
     if (typeof window !== 'undefined') {
-      replaceUrl('#ancient-judaism');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (validId) {
+        replaceUrl(`#aj-${encodeURIComponent(validId)}`);
+      } else {
+        replaceUrl('#ancient-judaism');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
     }
-  }, [ajCount]);
+  }, [ajCount, ajQuoteIdSet]);
 
   const categories = useMemo(() => {
     return [...new Set(sortedProphecies.map(p => p.category).filter(Boolean))];
@@ -233,7 +276,12 @@ export const PropheciesDedicatedView = ({ prophecies = [], ancientJudaism = null
               <h2 className="feed-category-title">{era} <span className="item-count">({eraCount})</span></h2>
               <div className="fathers-grid">
                 {Object.keys(authors || {}).map(authorName => (
-                  <SourceBlock key={authorName} sourceName={authorName} sData={authors[authorName]} />
+                  <SourceBlock
+                    key={authorName}
+                    sourceName={authorName}
+                    sData={authors[authorName]}
+                    autoExpandQuoteId={targetAjQuoteId}
+                  />
                 ))}
               </div>
             </div>

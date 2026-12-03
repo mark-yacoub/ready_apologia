@@ -8,10 +8,31 @@ import { getEvidenceTotalCount, getAncientJudaismCount } from './evidenceCounter
 const propheciesPath = path.resolve(process.cwd(), 'src/data/evidence/prophecies.json');
 const data = JSON.parse(fs.readFileSync(propheciesPath, 'utf-8'));
 
-test('prophecies.json v2 schema, ranking, and scholarly depth contract', () => {
+test('prophecies.json v2 schema, ranking, referential integrity, and attribution contract', () => {
   assert.equal(data.metadata?.schema_version, '2.0');
-  assert.ok(Array.isArray(data.prophecies));
-  assert.equal(data.prophecies.length, 49);
+  assert.ok(Array.isArray(data.prophecies) && data.prophecies.length >= 30);
+  assert.equal(data.metadata.total_prophecies, data.prophecies.length);
+
+  // Collect all Ancient Judaism quote_ids and verify attribution fields
+  const ajQuoteIds = new Set();
+  let ajCount = 0;
+  Object.values(data['Ancient Judaism'] || {}).forEach((corpora) => {
+    Object.values(corpora || {}).forEach((corpus) => {
+      Object.values(corpus?.works || {}).forEach((work) => {
+        (work?.quotes || []).forEach((q) => {
+          ajCount += 1;
+          assert.ok(q.quote_id && !ajQuoteIds.has(q.quote_id), `duplicate or missing quote_id: ${q.quote_id}`);
+          ajQuoteIds.add(q.quote_id);
+          assert.ok(['verbatim', 'scholarly_paraphrase'].includes(q.quote_type), `invalid quote_type on ${q.quote_id}`);
+          assert.ok(typeof q.translation === 'string' && q.translation.trim().length > 0, `missing translation on ${q.quote_id}`);
+          assert.ok(typeof q.license === 'string' && q.license.trim().length > 0, `missing license on ${q.quote_id}`);
+          assert.ok(typeof q.url === 'string' && q.url.startsWith('https://'), `invalid url on ${q.quote_id}`);
+        });
+      });
+    });
+  });
+  assert.equal(ajCount, getAncientJudaismCount(data['Ancient Judaism']));
+  assert.equal(data.metadata.ancient_judaism_quotes, ajCount);
 
   const ids = new Set();
   const names = new Set();
@@ -37,19 +58,25 @@ test('prophecies.json v2 schema, ranking, and scholarly depth contract', () => {
 
     assert.ok(p.scholarly_discussion?.critical_objection?.trim().length > 20);
     assert.ok(p.scholarly_discussion?.scholarly_evaluation?.trim().length > 20);
+
+    (p.ancient_jewish_witness || []).forEach((w) => {
+      assert.ok(w && typeof w === 'object', `expected {quote_id, label} object in ${p.id}`);
+      assert.ok(ajQuoteIds.has(w.quote_id), `dangling quote_id '${w.quote_id}' in ${p.id}`);
+      assert.ok(typeof w.label === 'string' && w.label.trim().length > 0);
+    });
   });
 
-  const ajCount = getAncientJudaismCount(data['Ancient Judaism']);
-  assert.equal(ajCount, 21);
   assert.equal(
     getEvidenceTotalCount({ evidenceId: 'prophecies', evidenceData: data }),
     data.prophecies.length + ajCount
   );
 });
 
-test('buildEvidenceItemList emits top 10 Schema.org items for prophecies', () => {
-  const items = buildEvidenceItemList(data, data.name);
+test('buildEvidenceItemList sorts by rank and emits top 10 Schema.org items', () => {
+  const reversed = { ...data, prophecies: [...data.prophecies].reverse() };
+  const items = buildEvidenceItemList(reversed, data.name);
   assert.equal(items.length, 10);
+  assert.equal(items[0].name, data.prophecies[0].name);
   items.forEach((item, idx) => {
     assert.equal(item['@type'], 'ListItem');
     assert.equal(item.position, idx + 1);

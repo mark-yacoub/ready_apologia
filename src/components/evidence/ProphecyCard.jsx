@@ -6,7 +6,7 @@ const ProphecyCard = ({ prophecy, verseTexts, isTargeted = false, onOpenAncientJ
   const otBookId = prophecy.ot_verses?.[0]?.split('_')[0];
   const bookName = otBookId ? formatBookName(otBookId) : '';
   const otText = (prophecy.ot_verses || []).map(vId => verseTexts[vId] || '').filter(Boolean).join(' ');
-  const isDirect = prophecy.type === 'Direct Prediction' || prophecy.type === 'Direct Prophecy';
+  const isDirect = prophecy.type === 'Direct Prediction';
   const hasDiscussion = !!(prophecy.scholarly_discussion?.critical_objection || prophecy.scholarly_discussion?.scholarly_evaluation);
   const ajWitnesses = prophecy.ancient_jewish_witness || [];
   const patWitnesses = prophecy.early_church_witness || [];
@@ -131,21 +131,23 @@ const ProphecyCard = ({ prophecy, verseTexts, isTargeted = false, onOpenAncientJ
                     <div className="prophecy-witness-group">
                       <span className="prophecy-sub-label">Ancient Jewish Expectations</span>
                       <div className="prophecy-witness-chips">
-                        {ajWitnesses.map((w, i) => (
-                          onOpenAncientJudaism ? (
+                        {ajWitnesses.map((w, i) => {
+                          const label = typeof w === 'object' ? w.label : w;
+                          const quoteId = typeof w === 'object' ? w.quote_id : null;
+                          return onOpenAncientJudaism ? (
                             <button
-                              key={i}
+                              key={quoteId || i}
                               type="button"
                               className="prophecy-witness-chip is-link"
-                              onClick={onOpenAncientJudaism}
-                              title="View full primary quote in Ancient Judaism tab"
+                              onClick={() => onOpenAncientJudaism(quoteId)}
+                              title="Jump directly to this source in the Ancient Judaism tab"
                             >
-                              {w} &rarr;
+                              {label} &rarr;
                             </button>
                           ) : (
-                            <span key={i} className="prophecy-witness-chip">{w}</span>
-                          )
-                        ))}
+                            <span key={quoteId || i} className="prophecy-witness-chip">{label}</span>
+                          );
+                        })}
                       </div>
                     </div>
                   )}

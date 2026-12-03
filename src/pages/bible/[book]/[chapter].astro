@@ -113,8 +113,9 @@ loadAllEvidenceData().forEach(({ evidenceId, evidenceData }) => {
       prophecyBlocksByVerse[vNum].push(blockHtml);
     };
 
-    evidenceData.prophecies.forEach((prophecy, pIdx) => {
-      const prophecySlug = prophecy.id || `prophecy-${pIdx + 1}`;
+    evidenceData.prophecies.forEach((prophecy) => {
+      if (!prophecy?.id) return;
+      const prophecySlug = prophecy.id;
       const prophecyUrl = `${base}/evidence/prophecies#${encodeURIComponent(prophecySlug)}`;
       const otRefs = (prophecy.ot_verses || []).map(formatRef).join(', ');
       const typeBadge = prophecy.type
@@ -137,7 +138,7 @@ loadAllEvidenceData().forEach(({ evidenceId, evidenceData }) => {
             const ntRefs = (nt.verses || []).map(formatRef).join(', ');
             return `<li>${ntRefs}</li>`;
           }).join('');
-          const blockHtml = `<div class="prophecy-inline-entry">${headerHtml}${hookHtml}<div style="margin-top: 8px;"><strong>Fulfillments:</strong></div><ul style="margin: 4px 0 0; padding-left: 16px;">${ntListItems}</ul>${returnLinkHtml}</div>`;
+          const blockHtml = `<div class="prophecy-inline-entry">${headerHtml}${hookHtml}<div class="prophecy-inline-section"><strong>Fulfillments:</strong></div><ul class="prophecy-inline-list">${ntListItems}</ul>${returnLinkHtml}</div>`;
           addProphecyBlock(vNum, prophecySlug, blockHtml);
         }
       });
@@ -151,9 +152,9 @@ loadAllEvidenceData().forEach(({ evidenceId, evidenceData }) => {
             if (!evidenceMap[vNum].includes(evidenceId)) evidenceMap[vNum].push(evidenceId);
 
             const noteTextHtml = nt.note
-              ? `<div style="margin-top: 8px;"><strong>Note:</strong> ${escapeHtml(nt.note)}</div>`
+              ? `<div class="prophecy-inline-section"><strong>Note:</strong> ${escapeHtml(nt.note)}</div>`
               : '';
-            const blockHtml = `<div class="prophecy-inline-entry">${headerHtml}<div style="margin-top: 8px;"><strong>Promise:</strong> ${otRefs}</div>${noteTextHtml}${returnLinkHtml}</div>`;
+            const blockHtml = `<div class="prophecy-inline-entry">${headerHtml}<div class="prophecy-inline-section"><strong>Promise:</strong> ${otRefs}</div>${noteTextHtml}${returnLinkHtml}</div>`;
             addProphecyBlock(vNum, prophecySlug, blockHtml);
           }
         });
@@ -1053,7 +1054,7 @@ const { seoTitle, seoDescription, chapterSchema } = generateBibleChapterSEO({
 
 	:global(.prophecy-note-sep) {
 		border: 0;
-		border-top: 1px dashed rgba(133, 91, 38, 0.28);
+		border-top: 1px dashed var(--ra-sand-line, #e3d3b6);
 		margin: 12px 0;
 	}
 	:global(.prophecy-inline-head) {
@@ -1069,8 +1070,9 @@ const { seoTitle, seoDescription, chapterSchema } = generateBibleChapterSEO({
 		letter-spacing: 0.04em;
 		padding: 1px 6px;
 		border-radius: 4px;
-		background: rgba(133, 91, 38, 0.12);
-		color: #855b26;
+		background: var(--ra-sand, #f6efe3);
+		border: 1px solid var(--ra-sand-line, #e3d3b6);
+		color: var(--ra-sand-ink, #855b26);
 	}
 	:global(.prophecy-inline-hook) {
 		margin-top: 6px;
@@ -1078,13 +1080,20 @@ const { seoTitle, seoDescription, chapterSchema } = generateBibleChapterSEO({
 		font-size: 13px;
 		line-height: 1.48;
 	}
+	:global(.prophecy-inline-section) {
+		margin-top: 8px;
+	}
+	:global(.prophecy-inline-list) {
+		margin: 4px 0 0;
+		padding-left: 16px;
+	}
 	:global(.prophecy-return-row) {
 		margin-top: 8px;
 	}
 	:global(.prophecy-return-link) {
 		font-size: 12.5px;
 		font-weight: 700;
-		color: #855b26;
+		color: var(--ra-sand-ink, #855b26);
 		text-decoration: none;
 	}
 	:global(.prophecy-return-link:hover) {

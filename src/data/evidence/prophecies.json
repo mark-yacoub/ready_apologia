@@ -1,6 +1,6 @@
 {
   "directionToLlm": {
-    "purpose": "Curated, red-teamed, CUJ-ranked Hebrew Bible Messianic Prophecies dataset linked bidirectionally with Brenton LXX2012 OT and NASB NT Bible pages.",
+    "purpose": "Curated, multi-pass red-teamed, CUJ-ranked Hebrew Bible Messianic Prophecies dataset linked bidirectionally with Brenton LXX2012 OT and NASB NT Bible pages.",
     "schema_version": "2.0",
     "versification_contract": "ot_verses ALWAYS use Brenton LXX2012 book abbreviations and chapter/verse coordinates (e.g. ps_21_16 = MT Ps 22:16, jer_38_31 = MT Jer 31:31). mt_reference gives the standard English/MT citation. nt_fulfillments[].verses use NASB coordinates.",
     "ui_layers": {
@@ -26,31 +26,48 @@
         "disclosures": [
           "textual_note",
           "scholarly_discussion.{critical_objection, scholarly_evaluation}",
-          "ancient_jewish_witness",
+          "ancient_jewish_witness.{quote_id, label}",
           "early_church_witness"
         ]
       },
-      "deep_link": "/evidence/prophecies#<id>"
+      "deep_link": "/evidence/prophecies#<id>",
+      "witness_deep_link": "/evidence/prophecies#aj-<quote_id>"
     }
   },
   "metadata": {
     "schema_version": "2.0",
     "total_prophecies": 49,
-    "direct_predictions": 22,
-    "typological_fulfillments": 27,
+    "direct_predictions": 19,
+    "typological_fulfillments": 30,
     "ancient_judaism_quotes": 21,
     "v1_original_count": 183,
-    "total_v1_and_stage_drops": 109,
-    "revised_in_redteam_audit": 48
+    "v1_entries_pre_dropped": 92,
+    "v1_entries_kept_or_consolidated": 91,
+    "candidates_dropped_stage1": 17,
+    "candidates_dropped_stage4": 0,
+    "redteam_convergence_passes": 4,
+    "convergence_revisions_applied": 34
   },
   "name": "Fulfilled Old Testament Prophecies",
   "prophecies": [
     {
       "ancient_jewish_witness": [
-        "Targum Jonathan on Isaiah — Isaiah 52:13 (My Servant the Messiah — With Ch. 53 Context)",
-        "Tractate Sanhedrin — Sanhedrin 98b (The 'Leper Scholar' and Isaiah 53:4)",
-        "Ruth Rabbah — Ruth Rabbah 5:6 (Vinegar, Afflictions, and Isaiah 53:5)",
-        "Midrash Tehillim (Midrash on Psalms) — Midrash Tehillim 2:9 (Psalm 2:7, Isaiah 52:13, Psalm 110:1 & Daniel 7:13)"
+        {
+          "quote_id": "tg-jon-isa-52-13",
+          "label": "Targum Jonathan on Isaiah: Isaiah 52:13"
+        },
+        {
+          "quote_id": "talmud-sanhedrin-98b",
+          "label": "Tractate Sanhedrin: Sanhedrin 98b"
+        },
+        {
+          "quote_id": "ruth-rabbah-5-6",
+          "label": "Ruth Rabbah: Ruth Rabbah 5:6"
+        },
+        {
+          "quote_id": "midrash-tehillim-2-9",
+          "label": "Midrash Tehillim (Midrash on Psalms): Midrash Tehillim 2:9"
+        }
       ],
       "canon": "Hebrew Bible",
       "category": "Suffering & Atonement",
@@ -66,7 +83,6 @@
         "Justin Martyr, First Apology",
         "Justin Martyr, Dialogue with Trypho",
         "Origen of Alexandria, Against Celsus (Contra Celsum)",
-        "Gregory the Theologian, Select Orations",
         "Augustine of Hippo, Tractates on the Gospel of John"
       ],
       "id": "isaiah-52-53-suffering-servant",
@@ -144,7 +160,10 @@
     },
     {
       "ancient_jewish_witness": [
-        "Lamentations Rabbah — Lamentations Rabbah 1:51 (The Messiah Born in Bethlehem of Judah)"
+        {
+          "quote_id": "lam-rabbah-1-51",
+          "label": "Lamentations Rabbah: Lamentations Rabbah 1:51"
+        }
       ],
       "canon": "Hebrew Bible",
       "category": "Birth & Origins",
@@ -195,8 +214,14 @@
     },
     {
       "ancient_jewish_witness": [
-        "The Book of Parables (1 Enoch 37–71) — 1 Enoch 49:1–4 (The Spirit of Isaiah 11 Resting on the Elect One)",
-        "Targum Jonathan on Isaiah — Isaiah 11:1 (The Messiah From the Sons of Jesse)"
+        {
+          "quote_id": "enoch-49-1-4",
+          "label": "The Book of Parables (1 Enoch 37–71): 1 Enoch 49:1–4"
+        },
+        {
+          "quote_id": "tg-jon-isa-11-1",
+          "label": "Targum Jonathan on Isaiah: Isaiah 11:1"
+        }
       ],
       "canon": "Hebrew Bible",
       "category": "Ministry & Kingdom",
@@ -209,8 +234,7 @@
       "date": "Traditional and many critical scholars: c. 740–700 BC; most critical scholars treat v. 10 as an exilic or post-exilic addition (6th–5th century BC), and many date vv. 1–9 there as well. Earliest MS: 1QIsaᵃ, c. 125 BC.",
       "early_church_witness": [
         "Justin Martyr, Dialogue with Trypho",
-        "Irenaeus of Lyons, Against Heresies",
-        "John Cassian, Conferences"
+        "Irenaeus of Lyons, Against Heresies"
       ],
       "id": "isaiah-11-1-10-shoot-of-jesse",
       "mt_reference": "Isaiah 11:1–2, 10",
@@ -249,8 +273,14 @@
     },
     {
       "ancient_jewish_witness": [
-        "Psalms of Solomon 17 — Psalm 17:21–22 (23–25) — Raise Up Their King, the Son of David",
-        "4Q246 (Aramaic Apocalypse) — Column II, Lines 1–9 ('Son of God' and 'Son of the Most High')"
+        {
+          "quote_id": "ps-sol-17-21",
+          "label": "Psalms of Solomon 17: Psalm 17:21–22"
+        },
+        {
+          "quote_id": "dss-4q246-col2",
+          "label": "4Q246 (Aramaic Apocalypse): Column II, Lines 1–9"
+        }
       ],
       "canon": "Hebrew Bible",
       "category": "Ancestry & Covenant",
@@ -302,8 +332,14 @@
     },
     {
       "ancient_jewish_witness": [
-        "Psalms of Solomon 17 — Psalm 17:21–22 (23–25) — Raise Up Their King, the Son of David",
-        "Midrash Tehillim (Midrash on Psalms) — Midrash Tehillim 2:9 (Psalm 2:7, Isaiah 52:13, Psalm 110:1 & Daniel 7:13)"
+        {
+          "quote_id": "ps-sol-17-21",
+          "label": "Psalms of Solomon 17: Psalm 17:21–22"
+        },
+        {
+          "quote_id": "midrash-tehillim-2-9",
+          "label": "Midrash Tehillim (Midrash on Psalms): Midrash Tehillim 2:9"
+        }
       ],
       "canon": "Hebrew Bible",
       "category": "Messianic Identity",
@@ -316,18 +352,14 @@
       "date": "c. 1000–400 BC (traditional: Davidic; critical: pre-exilic royal psalm, post-exilic Psalter gateway); earliest MSS: 4Q174 (late 1st c. BC, vv. 1–2), 11QPsᶜ & 3QPs (late 1st c. BC–1st c. AD)",
       "early_church_witness": [
         "Justin Martyr, Dialogue with Trypho",
-        "Cyril of Jerusalem, Catechetical Lectures",
-        "Ambrose of Milan, Exposition of the Christian Faith (De Fide)",
-        "Augustine of Hippo, Enchiridion (Handbook on Faith, Hope and Love)",
-        "Augustine of Hippo, Expositions on the Book of Psalms",
-        "Cyril of Alexandria, Commentary on the Gospel of John"
+        "Augustine of Hippo, Expositions on the Book of Psalms"
       ],
       "id": "psalm-2-anointed-king-and-son",
       "mt_reference": "Psalm 2:1–2, 7–9",
       "name": "The Nations Against the Lord's Anointed Son and King",
       "nt_fulfillments": [
         {
-          "note": "Jerusalem believers pray Psalm 2:1–2 verbatim from the Septuagint after authorities threaten Peter and John, identifying Herod, Pontius Pilate, Roman Gentiles, and Israel's leaders as the coalition gathered against 'Your holy servant Jesus, whom You anointed.' Notably, Acts attributes this untitled psalm to David as Israel's prototypical royal speaker.",
+          "note": "Jerusalem believers pray Psalm 2:1–2 verbatim from the Septuagint after authorities threaten Peter and John, identifying Herod, Pontius Pilate, the Gentiles, and the peoples of Israel as the coalition gathered against 'Your holy servant Jesus, whom You anointed.' Notably, Acts attributes this untitled psalm to David as Israel's prototypical royal speaker.",
           "verses": [
             "acts_4_25",
             "acts_4_26",
@@ -415,8 +447,14 @@
     },
     {
       "ancient_jewish_witness": [
-        "11Q13 (11QMelchizedek) — Column II (Melchizedek Proclaiming Isaiah 61 Liberty and Atonement)",
-        "4Q521 (Messianic Apocalypse) — Fragment 2, Column II (The Messiah's Deeds: Healing and Raising the Dead)"
+        {
+          "quote_id": "dss-11q13-col2",
+          "label": "11Q13 (11QMelchizedek): Column II"
+        },
+        {
+          "quote_id": "dss-4q521-col2",
+          "label": "4Q521 (Messianic Apocalypse): Fragment 2, Column II"
+        }
       ],
       "canon": "Hebrew Bible",
       "category": "Ministry & Kingdom",
@@ -458,21 +496,33 @@
       ],
       "plain_english_hook": "Isaiah introduces a Spirit-anointed messenger sent to announce good news to the poor and release to captives—the core passage Jesus claims to fulfill in his hometown synagogue.",
       "scholarly_discussion": {
-        "critical_objection": "Targum Jonathan ('The prophet said'), Rashi, Ibn Ezra, and many critical scholars identify the speaker as a post-exilic prophet addressing Judeans rebuilding ruined cities (v. 4) and receiving foreign wealth (vv. 5–6). Critics further object that Luke adopts the LXX 'blind' wording, inserts Isaiah 58:6, and cuts off mid-sentence before 'the day of vengeance' (v. 2b).",
+        "critical_objection": "Targum Jonathan ('The prophet said'), Rashi, and Ibn Ezra identify the speaker as the prophet himself, while many critical scholars posit a post-exilic prophet addressing Judeans rebuilding ruined cities (v. 4) and receiving foreign wealth (vv. 5–6). Critics further object that Luke adopts the LXX 'blind' wording, inserts Isaiah 58:6, and stops mid-sentence before 'the day of vengeance' (v. 2b).",
         "scholarly_evaluation": "Even as a first-person post-exilic commission, the speaker echoes Isaiah 11:2 and 42:1–7, using māšaḥ ('anointed') to announce Jubilee release (dᵉrôr). Pre-Christian Qumran texts already read Isaiah 61 eschatologically: 11Q13 calls its herald 'anointed of the Spirit,' while 4Q521 opens with 'his Messiah' before pairing sight for the blind, raising the dead, and good news for the poor (with the Lord as grammatical subject, arguably via an anointed agent). Linking Isaiah 61:1 and 58:6 through 'release' matches Jewish exegesis, while stopping before v. 2b separates present mercy from future judgment."
       },
       "short_title": "Anointed to Preach Good News",
-      "textual_note": "In v. 1, MT and 1QIsaᵃ read 'opening/release to the bound' (using the rare term pᵉqaḥ-qôaḥ), whereas LXX renders 'recovery of sight to the blind,' since Hebrew p-q-ḥ ordinarily means opening eyes (cf. Isaiah 35:5; 42:7). Luke 4:18–19 follows LXX here, omits 'heal the brokenhearted' in the earliest manuscripts (P75, Sinaiticus, Vaticanus), incorporates 'set free those who are oppressed' from Isaiah 58:6 LXX, and stops before 'day of vengeance.'",
+      "textual_note": "In v. 1, MT and 1QIsaᵃ read 'opening/release to the bound' (using the rare term pᵉqaḥ-qôaḥ), whereas LXX renders 'recovery of sight to the blind,' since Hebrew p-q-ḥ ordinarily means opening eyes (cf. Isaiah 35:5; 42:7). Luke 4:18–19 follows LXX here, omits 'heal the brokenhearted' in the earliest extant manuscripts (Sinaiticus, Vaticanus, Bezae; P75 has a lacuna across 4:3–33), incorporates 'set free those who are oppressed' from Isaiah 58:6 LXX, and stops before 'day of vengeance.'",
       "type": "Typological Fulfillment",
       "cuj_score": 82,
       "rank": 7
     },
     {
       "ancient_jewish_witness": [
-        "The Book of Parables (1 Enoch 37–71) — 1 Enoch 48:2–6 (Named Before Creation & Light of the Gentiles)",
-        "The Book of Parables (1 Enoch 37–71) — 1 Enoch 62:5–7 (The Son of Man on the Throne of Glory)",
-        "Tractate Sanhedrin — Sanhedrin 98a (Reconciling Daniel 7:13 'Clouds' and Zechariah 9:9 'Donkey')",
-        "Midrash Tehillim (Midrash on Psalms) — Midrash Tehillim 2:9 (Psalm 2:7, Isaiah 52:13, Psalm 110:1 & Daniel 7:13)"
+        {
+          "quote_id": "enoch-48-2-6",
+          "label": "The Book of Parables (1 Enoch 37–71): 1 Enoch 48:2–6"
+        },
+        {
+          "quote_id": "enoch-62-5-7",
+          "label": "The Book of Parables (1 Enoch 37–71): 1 Enoch 62:5–7"
+        },
+        {
+          "quote_id": "talmud-sanhedrin-98a",
+          "label": "Tractate Sanhedrin: Sanhedrin 98a"
+        },
+        {
+          "quote_id": "midrash-tehillim-2-9",
+          "label": "Midrash Tehillim (Midrash on Psalms): Midrash Tehillim 2:9"
+        }
       ],
       "canon": "Hebrew Bible",
       "category": "Messianic Identity",
@@ -514,7 +564,7 @@
       "plain_english_hook": "Daniel sees a human-like figure approaching God with heaven's clouds to receive an eternal, worldwide kingdom. At his trial, Jesus claims that figure's identity and heavenly authority for himself.",
       "scholarly_discussion": {
         "critical_objection": "Aramaic kəbar ʾĕnāš simply means 'one like a human,' contrasting with four monstrous empires, and Daniel 7:18 and 27 assign the kingdom collectively to 'the saints of the Most High' (some scholars also propose the archangel Michael). Moreover, Jesus died without visible global rule, and the Sanhedrin never literally saw him arriving on heaven's clouds.",
-        "scholarly_evaluation": "Daniel 7 pairs individual kings with their kingdoms (verses 17 and 23), so the human figure naturally functions as the royal representative heading the saints. Early Jewish texts independently read Daniel 7:13–14 as an individual exalted messianic ruler (1 Enoch 48 and 62; 4 Ezra 13; b. Sanhedrin 98a). Because Daniel depicts cloud-borne ascent to God for enthronement, Christians view the resurrection and ascension as inaugurating this reign, while transparently recognizing that Matthew 24:30's visible consummation remains future."
+        "scholarly_evaluation": "Daniel 7 pairs individual kings with their kingdoms (verses 17 and 23), so the human figure naturally functions as the royal representative heading the saints. Early Jewish and rabbinic texts independently read Daniel 7:13–14 as an individual exalted messianic ruler (1 Enoch 48 and 62; 4 Ezra 13; b. Sanhedrin 98a). Because Daniel depicts cloud-borne ascent to God for enthronement, Christians view the resurrection and ascension as inaugurating this reign, while transparently recognizing that Matthew 24:30's visible consummation remains future."
       },
       "short_title": "Son of Man on the Clouds of Heaven",
       "textual_note": "Masoretic Aramaic and Theodotion (printed in Brenton) say the figure came 'up to' (ʿad, Greek heōs) the Ancient of Days, distinguishing two figures. In contrast, the Old Greek (Papyrus 967, Codex 88, Syrohexapla) reads 'as' (hōs) the Ancient of Days, debated as a transcriptional slip or theological assimilation. Aramaic 'with' the clouds (Mark 14:62) also becomes 'upon' in Old Greek (Matthew 24:30; 26:64).",
@@ -524,7 +574,10 @@
     },
     {
       "ancient_jewish_witness": [
-        "The Book of Parables (1 Enoch 37–71) — 1 Enoch 48:2–6 (Named Before Creation & Light of the Gentiles)"
+        {
+          "quote_id": "enoch-48-2-6",
+          "label": "The Book of Parables (1 Enoch 37–71): 1 Enoch 48:2–6"
+        }
       ],
       "canon": "Hebrew Bible",
       "category": "Ministry & Kingdom",
@@ -536,8 +589,6 @@
       },
       "date": "Traditional: 8th c. BC (c. 740–680 BC); critical consensus: late exilic Deutero-Isaiah (c. 545–539 BC); earliest manuscript: Great Isaiah Scroll (1QIsaᵃ, c. 125 BC)",
       "early_church_witness": [
-        "Gregory the Theologian, Select Orations",
-        "Origen of Alexandria, Commentary on the Gospel of John",
         "Epistle of Barnabas",
         "Justin Martyr, Dialogue with Trypho"
       ],
@@ -701,7 +752,10 @@
     },
     {
       "ancient_jewish_witness": [
-        "Tractate Sanhedrin — Sanhedrin 98a (Reconciling Daniel 7:13 'Clouds' and Zechariah 9:9 'Donkey')"
+        {
+          "quote_id": "talmud-sanhedrin-98a",
+          "label": "Tractate Sanhedrin: Sanhedrin 98a"
+        }
       ],
       "canon": "Hebrew Bible",
       "category": "Ministry & Kingdom",
@@ -721,7 +775,7 @@
       "name": "Zion's Humble King Entering Jerusalem on a Donkey",
       "nt_fulfillments": [
         {
-          "note": "Matthew presents Jesus's Passover arrival as fulfilling Zechariah 9:9, blending its opening call with Isaiah 62:11 and omitting 'just and endowed with salvation.' Reflecting either literal poetic parallelism or the Greek phrasing 'and a young foal,' Matthew alone describes both a donkey and her colt brought for Jesus's entry into Jerusalem.",
+          "note": "Matthew presents Jesus's Passover arrival as fulfilling Zechariah 9:9, blending its opening call with Isaiah 62:11 and omitting 'just and endowed with salvation.' Reflecting either a literal reading of Hebrew poetic parallelism or the Septuagint's coordinated 'and' ('a beast of burden and a young foal'), Matthew alone describes both a donkey and her colt brought for Jesus's entry.",
           "verses": [
             "mt_21_4",
             "mt_21_5"
@@ -741,7 +795,7 @@
       "plain_english_hook": "Zechariah pictures Jerusalem's promised king arriving humbly on a donkey's colt rather than a warhorse. Entering the city for Passover, Jesus deliberately rides a colt to enact that peaceful claim.",
       "scholarly_discussion": {
         "critical_objection": "Riding a donkey into Jerusalem can be staged intentionally by anyone familiar with Zechariah 9:9. Critics add that surrounding verses promise global disarmament and protection from oppressors, yet Rome destroyed Jerusalem in AD 70. Moreover, Hebrew nôšāʿ describes a human king rescued by God, and Matthew appears to read Hebrew poetic parallelism as two animals.",
-        "scholarly_evaluation": "Scholars broadly recognize the entry as a deliberate prophetic sign-act, comparable to those in Jeremiah and Ezekiel, publicly declaring nonviolent Davidic kingship rather than an unchoreographed coincidence. Rabbinic tradition independently reads Zechariah 9:9 messianically (b. Sanhedrin 98a; Genesis Rabbah 75:6). While many scholars conclude Matthew literalized the poetic pair (contrasting with Mark, Luke, and John's single colt), Matthew 21:7's plural pronoun 'them' can grammatically refer to the cloaks rather than both animals. Christian exegesis reads verse 10's global peace as inaugurated yet awaiting future completion."
+        "scholarly_evaluation": "Scholars broadly recognize the entry as a deliberate prophetic sign-act, comparable to those in Jeremiah and Ezekiel, publicly declaring nonviolent Davidic kingship rather than an unchoreographed coincidence. Rabbinic tradition independently reads Zechariah 9:9 messianically (b. Sanhedrin 98a; Genesis Rabbah 75:6). While many scholars conclude Matthew literalized the poetic pair (contrasting with Mark, Luke, and John's single colt), Matthew 21:7's second plural pronoun ('on them') can grammatically refer to the cloaks rather than both animals. Christian exegesis reads verse 10's global peace as inaugurated yet awaiting future completion."
       },
       "short_title": "Humble King Entering on a Donkey",
       "textual_note": "Hebrew uses the passive/reflexive Niphal participle nôšāʿ ('saved' or 'vindicated,' rendered 'endowed with salvation' in NASB), marked by its consonantal prefix rather than vocalization alone, whereas the Septuagint (sōzōn, 'saving'), Targum Jonathan (pārîq), Peshitta, and Vulgate render it actively ('saving' or 'savior'). Also, Hebrew explanatory parallelism ('a donkey, even a colt') becomes coordinated in Greek ('a beast of burden and a young foal'), paralleling Matthew's two-animal scene. Both Gospels omit the 'righteous and saved' clause.",
@@ -751,8 +805,14 @@
     },
     {
       "ancient_jewish_witness": [
-        "11Q13 (11QMelchizedek) — Column II (Melchizedek Proclaiming Isaiah 61 Liberty and Atonement)",
-        "Midrash Tehillim (Midrash on Psalms) — Midrash Tehillim 2:9 (Psalm 2:7, Isaiah 52:13, Psalm 110:1 & Daniel 7:13)"
+        {
+          "quote_id": "dss-11q13-col2",
+          "label": "11Q13 (11QMelchizedek): Column II"
+        },
+        {
+          "quote_id": "midrash-tehillim-2-9",
+          "label": "Midrash Tehillim (Midrash on Psalms): Midrash Tehillim 2:9"
+        }
       ],
       "canon": "Hebrew Bible",
       "category": "Resurrection & Ascension",
@@ -831,7 +891,7 @@
       "name": "The Messenger Preparing the Way Before the Lord Enters His Temple",
       "nt_fulfillments": [
         {
-          "note": "All three Synoptic Gospels apply Malachi 3:1a explicitly to John the Baptist as the promised forerunner, each adapting 'before Me' to 'before you' and 'your way' to address Jesus. Matthew 11:10 and Luke 7:27 place the citation on Jesus's lips about John, while Mark 1:2 pairs it with Isaiah 40:3 to open his Gospel.",
+          "note": "All three Synoptic Gospels apply Malachi 3:1a explicitly to John the Baptist as the promised forerunner, each shifting 'before Me' to second-person 'ahead of you' and 'your way' to address Jesus (with Matthew and Luke adding 'before you'). Matthew 11:10 and Luke 7:27 place the quote on Jesus's lips; Mark 1:2 pairs it with Isaiah 40:3.",
           "verses": [
             "mt_11_10",
             "mk_1_2",
@@ -839,9 +899,8 @@
           ]
         },
         {
-          "note": "Without quoting Malachi directly, Jesus's clearing of merchants from the Jerusalem sanctuary in Matthew 21:12 echoes Malachi 3:1–3's portrait of the Lord suddenly arriving to purify temple worship while the Second Temple still stood.",
+          "note": "Without quoting Malachi directly, Matthew 21:12 depicts Jesus clearing merchants from the Jerusalem sanctuary, echoing Malachi 3:1–3's portrait of the Lord suddenly arriving to purify temple worship while the Second Temple still stood.",
           "verses": [
-            "lk_2_27",
             "mt_21_12"
           ]
         }
@@ -851,8 +910,8 @@
       ],
       "plain_english_hook": "Malachi foretold a special messenger sent to prepare the way before the Lord suddenly arrives at his temple. The Gospels identify that forerunner as John the Baptist ahead of Jesus.",
       "scholarly_discussion": {
-        "critical_objection": "In context (Mal 2:17–3:5), 'the Lord' (hāʾādôn) is YHWH arriving in fiery judgment to purify Levitical sacrifices; neither occurred under Jesus, and the temple fell in 70 AD. Critics also note the Synoptics alter 'before Me' to 'your way,' Mark 1:2 credits the combined quote to Isaiah, and John 1:21 has the Baptist deny being Elijah (Mal 4:5).",
-        "scholarly_evaluation": "Malachi pictures an arrival at 'his temple' (standing until AD 70), and Second Temple Judaism already expected an Elijah-like forerunner before the Day of the Lord (Mal 4:5–6; Sirach 48:10). While critical scholars often view Mark 1:2's Isaiah heading as an editorial slip, ancient Jewish writers sometimes credited composite quotes (here blending Exodus 23:20) to the major prophet cited. Shifting 'before Me' to 'before you' links Jesus Christologically with the coming Lord and 'messenger of the covenant.' Luke 1:17 resolves John 1:21 via Elijah's prophetic spirit, reserving final judgment for Christ's return."
+        "critical_objection": "In context (Mal 2:17–3:5), 'the Lord' (hāʾādôn) is YHWH arriving in fiery judgment to purify Levitical sacrifices; neither occurred under Jesus, and the temple fell in AD 70. Critics also note the Synoptics alter 'before Me' to 'ahead of you,' Mark 1:2 credits the combined quote to Isaiah, and John 1:21 has the Baptist deny being Elijah (Mal 4:5).",
+        "scholarly_evaluation": "Malachi pictures an arrival at 'his temple' (standing until AD 70), and Second Temple Judaism already expected an Elijah-like forerunner before the Day of the Lord (Mal 4:5–6; Sirach 48:10). While critical scholars often view Mark 1:2's Isaiah heading as an editorial slip, ancient writers sometimes credited composite quotes (here blending Exodus 23:20) to the major prophet cited. Shifting 'before Me' to 'ahead of you' aligns Jesus with the coming Lord. Christian interpreters read John's denial alongside Luke 1:17 ('spirit and power of Elijah') and defer fiery judgment to Christ's return."
       },
       "short_title": "The Messenger Before the Lord's Coming",
       "textual_note": "In Malachi 3:1a, the Masoretic Text vocalizes pnh as Piel ('will clear the way'), whereas the Septuagint reads epiblepsetai ('will survey'), reflecting a Qal reading. The Synoptics match the Hebrew sense via kataskeuasei ('will prepare'), but shift 'before Me' (lǝpānāy) to 'ahead of you... your way,' blending Exodus 23:20. Earliest Mark 1:2 manuscripts (Sinaiticus, Vaticanus) read 'in Isaiah the prophet,' later harmonized to 'in the prophets.'",
@@ -862,7 +921,10 @@
     },
     {
       "ancient_jewish_witness": [
-        "Targum Jonathan on Isaiah — Isaiah 9:5 [English 9:6] (The Child Named Messiah)"
+        {
+          "quote_id": "tg-jon-isa-9-5",
+          "label": "Targum Jonathan on Isaiah: Isaiah 9:5 [English 9:6]"
+        }
       ],
       "canon": "Hebrew Bible",
       "category": "Birth & Origins",
@@ -904,10 +966,10 @@
         "is_9_6",
         "is_9_7"
       ],
-      "plain_english_hook": "Isaiah announces a royal son given to rule on King David's throne forever with justice and peace. Luke echoes that exact promise when the angel announces Jesus's birth to Mary.",
+      "plain_english_hook": "Isaiah announces a royal son given to rule on King David's throne forever with justice and peace. Luke echoes that promise when the angel announces Jesus's birth to Mary.",
       "scholarly_discussion": {
         "critical_objection": "Hebrew perfect verbs ('has been born') lead many critics and rabbis (b. Sanhedrin 94a; Rashi) to read this as an eighth-century birth or coronation, especially Hezekiah. Additionally, Jewish translations often treat the exalted titles as describing God naming the child 'Prince of Peace,' or as symbolic royal names; the Old Greek lacks 'Mighty God,' and universal political peace remains unrealized.",
-        "scholarly_evaluation": "Even if rooted in an eighth-century royal accession, a kingdom with 'no end' exceeds Hezekiah's mortal rule, a tension b. Sanhedrin 94a itself explores, and Targum Jonathan explicitly names this child 'the Messiah' (while attributing the preceding titles to God). Prophetic Hebrew can use perfect verbs for assured future acts, though scholars debate whether 'Mighty God' originally functioned as a symbolic throne name. Notably, the New Testament omits verse 6's titles; Luke 1:32–33 builds on verse 7's eternal Davidic promise, with global peace awaiting future completion."
+        "scholarly_evaluation": "Even if rooted in an eighth-century royal accession, a kingdom with 'no end' exceeds Hezekiah's mortal rule; b. Sanhedrin 94a itself reports God withheld making Hezekiah Messiah (citing his failure to sing praise), while Targum Jonathan names this child 'the Messiah' (attributing preceding titles to God). Prophetic Hebrew can use perfect verbs for assured future acts, though scholars debate whether 'Mighty God' originally functioned as a symbolic throne name. Notably, the New Testament omits verse 6's titles; Luke 1:32–33 echoes verse 7's eternal Davidic throne, with global peace awaiting future completion."
       },
       "short_title": "Royal Child on David's Eternal Throne",
       "textual_note": "Numbered 9:5–6 in Hebrew, the Masoretic Text diverges sharply from the Old Greek (Codex Vaticanus, printed in Brenton), which renders the throne name as 'Messenger of great counsel' followed by a clause promising peace upon the princes (later Greek manuscripts add expanded titles); Brenton also prints 'seal' for Greek zēlos ('zeal'). Hebrew uses perfect verbs ('has been born') rather than NASB's future, and 1QIsaᵃ uses a normal medial mem where MT writes a closed mem in ləmarbēh.",
@@ -917,7 +979,10 @@
     },
     {
       "ancient_jewish_witness": [
-        "The Book of Parables (1 Enoch 37–71) — 1 Enoch 48:2–6 (Named Before Creation & Light of the Gentiles)"
+        {
+          "quote_id": "enoch-48-2-6",
+          "label": "The Book of Parables (1 Enoch 37–71): 1 Enoch 48:2–6"
+        }
       ],
       "canon": "Hebrew Bible",
       "category": "Ministry & Kingdom",
@@ -964,17 +1029,20 @@
       "plain_english_hook": "Isaiah portrays a Spirit-led servant who spares the fragile without force and brings God's justice and light to non-Jewish nations. The Gospels connect this quiet ministry directly to Jesus.",
       "scholarly_discussion": {
         "critical_objection": "Surrounding chapters repeatedly call Jacob or Israel God's servant (Isa 41:8–9; 44:1–2), and the pre-Christian Septuagint inserts both names into 42:1. Jewish commentators identify the servant as Israel, while critical scholars propose Israel, Cyrus, or the prophet. Critics also note Matthew blends Hebrew and Greek text forms, and universal earthly justice (42:4) remains unrealized.",
-        "scholarly_evaluation": "Both 1QIsaᵃ and the Masoretic Text leave the servant unnamed in 42:1, where his Spirit endowment echoes Isaiah 11:2, and 42:18–25 contrasts this faithful figure with a blind, deaf national servant. Making him a covenant to the people (42:6) distinguishes mediator from recipients. Second Temple 1 Enoch 48:4 calls the Chosen One 'light of the Gentiles,' and later Targum Jonathan reads the Servant messianically (43:10; 52:13). Matthew's mixed text fits first-century bilingual usage, while Christian theology treats universal justice as inaugurated, not yet completed."
+        "scholarly_evaluation": "Both 1QIsaᵃ and the Masoretic Text leave the servant unnamed in 42:1, where his Spirit endowment echoes Isaiah 11:2, and 42:18–25 contrasts this faithful figure with a blind, deaf national servant. Making him a covenant to the people (42:6) distinguishes mediator from recipients. Second Temple 1 Enoch 48:2–6 calls the chosen Son of Man 'light of the Gentiles,' and later Targum Jonathan reads the Servant messianically (43:10; 52:13). Matthew's mixed text fits first-century bilingual usage, while Christian theology treats universal justice as inaugurated, not yet completed."
       },
       "short_title": "The Gentle Servant to the Nations",
-      "textual_note": "In 42:1, the Septuagint inserts 'Jacob' and 'Israel,' glosses absent from the Masoretic Text, 1QIsaᵃ, and Matthew 12:18. In 42:4, Hebrew and 1QIsaᵃ state that coastlands wait for his law (tôrâ), whereas the Septuagint renders 'in his name the Gentiles will hope,' which Matthew 12:21 quotes. Matthew 12:20 also adapts 42:3–4 to 'leads justice to victory.'",
+      "textual_note": "In 42:1, the Septuagint inserts 'Jacob' and 'Israel,' glosses absent from the Masoretic Text, 1QIsaᵃ, and Matthew 12:18. In 42:4, MT states that coastlands wait for his law (tôrâ), and 1QIsaᵃ likewise reads 'his teaching/laws' (with a variant verb meaning 'inherit'), whereas the Septuagint renders 'in his name the Gentiles will hope,' which Matthew 12:21 quotes. Matthew 12:20 also adapts 42:3–4 to 'leads justice to victory.'",
       "type": "Direct Prediction",
       "cuj_score": 74,
       "rank": 16
     },
     {
       "ancient_jewish_witness": [
-        "Psalms of Solomon 17 — Psalm 17:21–22 (23–25) — Raise Up Their King, the Son of David"
+        {
+          "quote_id": "ps-sol-17-21",
+          "label": "Psalms of Solomon 17: Psalm 17:21–22"
+        }
       ],
       "canon": "Hebrew Bible",
       "category": "Ministry & Kingdom",
@@ -1007,7 +1075,7 @@
       "plain_english_hook": "Four centuries after King David died, Ezekiel promised God would raise up 'one shepherd, My servant David.' In John 10, Jesus takes that title to gather his followers into one flock.",
       "scholarly_discussion": {
         "critical_objection": "Although Jewish tradition reads Ezekiel 34:23–24 messianically, verses 25–30 tie this reign to unrealized physical conditions: permanent return to the land, freedom from foreign rule, abundant harvests, and safety from wild beasts. Critics add that Ezekiel reunites Israel's divided tribes rather than Gentiles, never portrays the shepherd dying, assigns the prince a sin offering (45:22), and John 10 records a self-claim.",
-        "scholarly_evaluation": "Spoken four centuries after David's death, Ezekiel's oracle points clearly to a future Davidic ruler, a reading shared across Jewish antiquity (Psalms of Solomon 17:40; Targum Jonathan; b. Sanhedrin 98b on Ezekiel 37:25). Christian interpreters see John 10 uniting Ezekiel's shepherd with Isaiah 53's self-giving servant and Isaiah's inclusion of the nations, while deferring the physical covenant of peace to Christ's return. Because John 10 preserves an internal theological claim and Ezekiel 34:25–30 remains materially incomplete, its historical force is partial rather than conclusive."
+        "scholarly_evaluation": "Spoken four centuries after David's death, Ezekiel's oracle points clearly to a future Davidic era, echoed in Second Temple shepherd messianism (Psalms of Solomon 17:40) and rabbinic debate (b. Sanhedrin 98b weighs 'another David' in Jeremiah 30:9 against co-regency with David in Ezekiel 37:25, while Targum Jonathan literally retains 'David'). Christian interpreters see John 10 uniting Ezekiel's shepherd with Isaiah 53's self-giving servant and the nations' inclusion, deferring the physical covenant of peace to Christ's return. Because John 10 records an internal theological claim and 34:25–30 remains incomplete, its historical force is partial."
       },
       "short_title": "One Shepherd From David's Line",
       "textual_note": "MT and LXX agree closely in Ezekiel 34:23–24; no Dead Sea Scrolls manuscript preserves this passage (MasEzek begins at 35:11). In verse 23, MT includes two feeding clauses—wĕrāʿâ ʾethen ('and he will feed them,' fem.) followed by hûʾ yirʿeh ʾōtām ('he will feed them,' masc.)—whereas LXX streamlines them to a single verb (poimanei autous). Both designate David 'prince' (MT nāśîʾ; LXX archōn) rather than 'king,' highlighting delegated rule under God's direct sovereignty.",
@@ -1027,7 +1095,6 @@
       },
       "date": "c. 1400–450 BC (traditional: Mosaic; critical: compiled c. 6th–5th c. BC); earliest witnesses: LXX (c. 3rd c. BC), Sirach 44:21 (c. 180 BC), adjacent 4QGen-Exodᵃ (c. 125–100 BC)",
       "early_church_witness": [
-        "Clement of Rome, First Epistle to the Corinthians",
         "Justin Martyr, Dialogue with Trypho",
         "Irenaeus, Against Heresies"
       ],
@@ -1060,14 +1127,17 @@
         "scholarly_evaluation": "This forward-looking covenant promise narrows within the Hebrew Bible toward a royal line (Gen 17:6; 49:10), culminating in Psalm 72:17, which applies the same Hithpael verb as Genesis 22:18 to the ideal Davidic king. Pre-Christian Judaism already read the blessing passively and universally (LXX; Sirach 44:21). Paul uses sperma collectively elsewhere (Rom 4:18; Gal 3:29), showing Galatians 3:16 is not a grammatical error but representative Jewish narrowing from corporate offspring to one heir. Even a reflexive verb presupposes real divine favor enjoyed through Abraham's line."
       },
       "short_title": "All Nations Blessed Through Abraham",
-      "textual_note": "MT uses Niphal wĕnibrĕkû (12:3) and Hithpael wĕhitbārăkû (22:18), forms permitting a reflexive/middle sense ('bless themselves by you/your seed'). The Septuagint renders both with the future passive eneulogēthēsontai ('shall be blessed'), the verb followed in Acts 3:25 and Galatians 3:8 (both composite citations blending phrases from 12:3 and 18:18/22:18). In MT 22:17b, the singular suffix ʾōyĕbāyw ('his enemies') simply agrees with the grammatically singular collective noun zeraʿ ('seed').",
-      "type": "Direct Prediction",
+      "textual_note": "MT uses Niphal wĕnibrĕkû (12:3) and Hithpael wĕhitbārăkû (22:18; numbered 22:17 in Brenton LXX2012), forms permitting a reflexive/middle sense ('bless themselves by you/your seed'). The Septuagint renders both with the future passive eneulogēthēsontai ('shall be blessed'), the verb followed in Acts 3:25 and Galatians 3:8 (both composite citations blending phrases from 12:3 and 18:18/22:18). In MT 22:17b, the singular suffix ʾōyĕbāyw ('his enemies') simply agrees with the grammatically singular collective noun zeraʿ ('seed').",
+      "type": "Typological Fulfillment",
       "cuj_score": 73,
       "rank": 18
     },
     {
       "ancient_jewish_witness": [
-        "Targum Onkelos on Genesis — Genesis 49:10 (Until the Messiah Comes)"
+        {
+          "quote_id": "onkelos-gen-49-10",
+          "label": "Targum Onkelos on Genesis: Genesis 49:10"
+        }
       ],
       "canon": "Hebrew Bible",
       "category": "Ancestry & Covenant",
@@ -1089,7 +1159,7 @@
       "name": "The Scepter of Judah and the Obedience of the Peoples",
       "nt_fulfillments": [
         {
-          "note": "No New Testament book quotes Genesis 49:10 verbatim, yet both Gospel genealogies independently anchor Jesus's legal ancestry in the tribe of Judah through Perez and Hezron (with a minor name variant between Matthew's Ram and Luke's Arni/Ram). Matthew notably highlights Judah 'and his brothers,' recalling Genesis 49 where royal preeminence passes to Judah ahead of his elder brothers.",
+          "note": "No New Testament book quotes Genesis 49:10 verbatim, yet both Gospel genealogies anchor Jesus's legal ancestry in the tribe of Judah through Perez and Hezron (sharing Ruth 4:18–22's line, with a minor variant between Matthew's Ram and Luke's Arni/Ram). Matthew notably highlights Judah 'and his brothers,' recalling Genesis 49 where royal preeminence passes to Judah ahead of his elder brothers.",
           "verses": [
             "mt_1_2",
             "mt_1_3",
@@ -1110,10 +1180,10 @@
       "plain_english_hook": "Jacob's deathbed blessing promised lasting royal leadership to the tribe of Judah until a ruler arises whom the nations obey. The New Testament traces Jesus to Judah as that promised king.",
       "scholarly_discussion": {
         "critical_objection": "Claims that Judah kept unbroken rule until Rome curtailed capital jurisdiction (c. AD 6–30) fail historically: Babylon ended Davidic kingship in 586 BC, followed by Persian, Greek, Levitical Hasmonean, and Herodian rule. Critics add that šîlōh may name the town of Shiloh, that tribal status runs through fathers (Num 1:18), and that countless Jews descended from Judah.",
-        "scholarly_evaluation": "Stronger readings avoid fragile date-setting around Roman jurisdiction. Rather than treating 586 BC as falsifying the oracle, inner-biblical and Jewish tradition read Genesis 49:10 as reserving legitimate kingship for Judah despite exile (Ezek 21:27, 'until he comes whose right it is'). Because the town Shiloh lies in Ephraim and the clause promises 'to him' the peoples' obedience, 4Q252 ('Branch of David'), the Septuagint, Targum Onkelos, and b. Sanhedrin 98b read a personal ruler. The New Testament treats Jesus's Judahite lineage via Joseph's legal paternity as one qualifying marker, not standalone proof."
+        "scholarly_evaluation": "Stronger readings avoid fragile date-setting around Roman jurisdiction. Rather than treating 586 BC as falsifying the oracle, inner-biblical and Jewish tradition read Genesis 49:10 as reserving legitimate kingship for Judah despite exile (Ezek 21:27, 'until he comes whose right it is'). The town Shiloh lies in Ephraim, and the clause promises 'to him' the peoples' obedience; 4Q252 ('Branch of David'), the Septuagint, Targum Onkelos, and b. Sanhedrin 98b likewise read a personal ruler. The New Testament treats Jesus's Judahite lineage via Joseph's legal paternity as one qualifying marker, not standalone proof."
       },
       "short_title": "Judah's Enduring Royal Scepter",
-      "textual_note": "Witnesses diverge sharply on Hebrew šîlōh ('Shiloh'). The Septuagint reads 'things stored up for him' (variant: 'for whom it is stored'), parsing the consonants as šellōh ('whose it is'; cf. Ezek 21:27, Targum Onkelos), while 4Q252 paraphrases 'the Messiah of Righteousness.' Samaritan Pentateuch also reads 'banners' (dĕgālāyw) for 'feet' (raglāyw), reflected in 4Q252's commentary ('the standards,' haddĕgālîm), and the Septuagint renders 'obedience' (yiqqĕhat) as 'expectation' (prosdokia).",
+      "textual_note": "Witnesses diverge sharply on Hebrew šîlōh ('Shiloh'). The Septuagint reads 'things stored up for him' (variant: 'for whom it is stored'), parsing the defective spelling (šlh, as in Samaritan Pentateuch) as šellōh ('whose it is'; cf. Ezek 21:27, Targum Onkelos), while 4Q252 paraphrases 'the Messiah of Righteousness.' Samaritan Pentateuch also reads 'banners' (dĕgālāyw) for 'feet' (raglāyw), reflected in 4Q252's commentary ('the standards,' haddĕgālîm), and the Septuagint renders 'obedience' (yiqqĕhat) as 'expectation' (prosdokia).",
       "type": "Direct Prediction",
       "cuj_score": 72,
       "rank": 19
@@ -1164,7 +1234,10 @@
     },
     {
       "ancient_jewish_witness": [
-        "Tractate Sukkah — Sukkah 52a (Messiah ben Yosef Pierced — Zechariah 12:10)"
+        {
+          "quote_id": "talmud-sukkah-52a",
+          "label": "Tractate Sukkah: Sukkah 52a"
+        }
       ],
       "canon": "Hebrew Bible",
       "category": "Suffering & Atonement",
@@ -1204,7 +1277,7 @@
       ],
       "plain_english_hook": "Zechariah depicts Jerusalem weeping bitterly over a figure who was pierced, like mourning an only son. John connects this scene directly to the Roman spear thrust into Jesus's side.",
       "scholarly_discussion": {
-        "critical_objection": "In context (Zech 12:8–9), verse 10 follows YHWH destroying armies besieging Jerusalem and prompting national repentance; neither occurred at the crucifixion, and Rome destroyed Jerusalem in 70 AD. Commentators like Rashi and Radak read 'look to Me concerning whom the nations pierced,' separating YHWH from slain Judeans, and note John 19:37 drops first-person 'Me.'",
+        "critical_objection": "In context (Zech 12:8–9), verse 10 follows YHWH destroying armies besieging Jerusalem and prompting national repentance; neither occurred at the crucifixion, and Rome destroyed Jerusalem in 70 AD. Commentators like Rashi and Radak read 'look to Me concerning whom the nations pierced,' separating YHWH from slain Judeans; critics also note John 19:37 drops first-person 'Me.'",
         "scholarly_evaluation": "Hebrew dāqar nearly always denotes literal fatal stabbing (Num 25:8; Judg 9:54; Zech 13:3), and mourning 'as for an only son' fits a single prominent figure. Keeping Jerusalem as subject avoids an abrupt switch, while John 19:37 adopts third-person 'him,' matching v. 10b. No pre-Christian Jewish messianic commentary survives, though one view in a later rabbinic debate (b. Sukkah 52a; the other reads the evil inclination) identifies the slain figure as Messiah ben Joseph. Christian theology splits fulfillment between the cross (John 19:34–37) and Christ's return (Rev 1:7)."
       },
       "short_title": "Mourning the One They Pierced",
@@ -1259,7 +1332,7 @@
       ],
       "plain_english_hook": "An ancient temple song celebrates a discarded stone made the chief cornerstone and includes festival cries of 'Save us!' Jesus and the apostles apply this pattern to his rejection and rise.",
       "scholarly_discussion": {
-        "critical_objection": "Psalm 118 is a past-tense thanksgiving hymn sung at Passover and Tabernacles, not a standalone prediction. Verse 22 looks back on God rescuing Israel or its king from rival nations (vv. 10–14). Likewise, 'Hosanna' ('please save') and verse 26 were standard priestly greetings to ordinary festival pilgrims, confirmed by the plural 'you' in verse 26b.",
+        "critical_objection": "Psalm 118 is a past-tense thanksgiving hymn sung at Passover and Tabernacles, not a standalone prediction. Verse 22 looks back on God rescuing Israel or its king from rival nations (vv. 10–14). Likewise, 'Hosanna' ('please save,' v. 25) was a liturgical plea to God, and verse 26 a priestly greeting to festival pilgrims, confirmed by plural 'you' in verse 26b.",
         "scholarly_evaluation": "Historically, Psalm 118 is a thanksgiving liturgy, not a direct prediction. New Testament authors apply Second Temple typology—seeing a royal pattern of rejection and vindication climax in the Messiah rather than claiming a coded forecast. No undisputed pre-Christian Jewish text reads verse 22 messianically, though later rabbinic readings connect it to David: Targum Psalms replaces 'stone' (ʾeben) with Aramaic ṭalyāʾ ('boy,' young David), b. Pesachim 119a assigns vv. 21–27 to David's anointing, and 118a links the wider Hallel (Ps 113–118) to messianic pangs (citing Ps 115:1)."
       },
       "short_title": "The Rejected Cornerstone",
@@ -1270,8 +1343,14 @@
     },
     {
       "ancient_jewish_witness": [
-        "Psalms of Solomon 17 — Psalm 17:21–22 (23–25) — Raise Up Their King, the Son of David",
-        "Psalms of Solomon 17 — Psalm 17:31–32 (34–36) — Their King, the Anointed of the Lord"
+        {
+          "quote_id": "ps-sol-17-21",
+          "label": "Psalms of Solomon 17: Psalm 17:21–22"
+        },
+        {
+          "quote_id": "ps-sol-17-31",
+          "label": "Psalms of Solomon 17: Psalm 17:31–32"
+        }
       ],
       "canon": "Hebrew Bible",
       "category": "Ancestry & Covenant",
@@ -1309,8 +1388,8 @@
         "scholarly_evaluation": "Some interpreters argue verse 12 conditions each generation's tenure while verse 11 keeps the oath irrevocable (cf. 2 Samuel 7:12–16; Psalm 89:30–37), though critical scholars note the unresolved conditional tension. Post-monarchic Jewish texts read verse 17's 'sprouting horn' messianically (Hebrew Sirach 51:12 Cairo Geniza litany; Babylonian Amidah, fifteenth benediction). On lineage, Christian scholars appeal to legal paternity via Joseph (with Zerubbabel in Haggai 2:23) or maternal descent via Mary, though the Gospels do not explicitly state Mary's tribe, while Acts pairs heavenly reign (Psalm 110:1) with future restoration (Acts 3:21)."
       },
       "short_title": "God's Oath to Seat David's Royal Heir",
-      "textual_note": "Numbered Psalm 131 in the Septuagint and Psalm 132 in the Hebrew Masoretic Text, verses 8–18 survive in 11QPsᵃ (11Q5) in close agreement with the MT, apart from minor orthographic and particle variants. In verse 11, masculine singular Hebrew biṭnĕkā (addressed to David) and LXX koilias mean 'your body/belly'; Acts 2:30 substitutes osphyos ('loins'), specifying paternal descent.",
-      "type": "Direct Prediction",
+      "textual_note": "Numbered Psalm 131 in the Septuagint and Psalm 132 in the Hebrew Masoretic Text, verses 8–18 survive in 11QPsᵃ (11Q5) in close agreement with the MT, apart from minor orthographic and particle variants. In verse 11, Hebrew biṭnĕkā (with a masculine singular suffix addressed to David) and LXX koilias mean 'your body/belly'; Acts 2:30 substitutes osphyos ('loins'), specifying paternal descent.",
+      "type": "Typological Fulfillment",
       "cuj_score": 70,
       "rank": 23
     },
@@ -1365,7 +1444,10 @@
     },
     {
       "ancient_jewish_witness": [
-        "4Q521 (Messianic Apocalypse) — Fragment 2, Column II (The Messiah's Deeds: Healing and Raising the Dead)"
+        {
+          "quote_id": "dss-4q521-col2",
+          "label": "4Q521 (Messianic Apocalypse): Fragment 2, Column II"
+        }
       ],
       "canon": "Hebrew Bible",
       "category": "Ministry & Kingdom",
@@ -1411,7 +1493,10 @@
     },
     {
       "ancient_jewish_witness": [
-        "Targum Onkelos on Numbers — Numbers 24:17 (The Star and Scepter as the Messiah)"
+        {
+          "quote_id": "onkelos-num-24-17",
+          "label": "Targum Onkelos on Numbers: Numbers 24:17"
+        }
       ],
       "canon": "Hebrew Bible",
       "category": "Birth & Origins",
@@ -1426,7 +1511,7 @@
         "Justin Martyr, First Apology",
         "Justin Martyr, Dialogue with Trypho",
         "Irenaeus, Against Heresies",
-        "Origen, Against Celsum"
+        "Origen, Against Celsus"
       ],
       "id": "numbers-24-17-star-out-of-jacob",
       "mt_reference": "Numbers 24:17",
@@ -1449,14 +1534,17 @@
         "scholarly_evaluation": "Even after David subdued Moab and Edom, Balaam's horizon ('in the latter days,' 24:14) sustained widespread messianic expectation across Second Temple, rabbinic, and medieval Judaism: Qumran (4Q175; CD 7:18–21; 1QM 11:6–7), Targum Onkelos, Rabbi Akiva's application to Bar Kokhba, and Maimonides, who split it between David and the Messiah (Mishneh Torah, Kings 11:1). Christian interpreters treat David as a proximate horizon, spiritualizing or deferring the military subjugation clauses. Because Jesus fought no campaign against Moab or Edom and the New Testament offers only allusions (Revelation 22:16; Matthew 2:2), standalone historical force remains modest."
       },
       "short_title": "A Star and Scepter From Jacob",
-      "textual_note": "Where MT (with 4Q175 and 1QM 11:6) reads šēbeṭ ('scepter,' 'staff,' or 'tribe'), LXX personalizes the symbol as anthrōpos ('a man shall spring out of Israel'), signaling an early individualized (often messianic) reading. In 24:17a, MT 'I see him ... I behold him' becomes LXX 'I will point to him [lit. show him] ... I bless him.' In 24:17d, MT (with 4Q175) wĕqarqar ('tear down') differs from Samaritan Pentateuch wĕqodqōd ('skull/crown of the head,' cf. Jeremiah 48:45) and LXX 'spoil.'",
+      "textual_note": "Where MT (with 4Q175 and 1QM 11:6) reads šēbeṭ ('scepter,' 'staff,' or 'tribe'), LXX personalizes the symbol as anthrōpos ('a man shall spring out of Israel'), signaling an early individualized (often messianic) reading. In 24:17a, MT 'I see him ... I behold him' becomes LXX 'I will point to him [lit. show to him] ... I bless him' (critical LXX omits 'him' after 'bless'). In 24:17d, MT (with 4Q175) wĕqarqar ('tear down') differs from Samaritan Pentateuch wĕqodqōd ('skull/crown of the head,' cf. Jeremiah 48:45) and LXX 'spoil.'",
       "type": "Direct Prediction",
       "cuj_score": 70,
       "rank": 26
     },
     {
       "ancient_jewish_witness": [
-        "11Q13 (11QMelchizedek) — Column II (Melchizedek Proclaiming Isaiah 61 Liberty and Atonement)"
+        {
+          "quote_id": "dss-11q13-col2",
+          "label": "11Q13 (11QMelchizedek): Column II"
+        }
       ],
       "canon": "Hebrew Bible",
       "category": "Suffering & Atonement",
@@ -1511,7 +1599,10 @@
     },
     {
       "ancient_jewish_witness": [
-        "Targum Jonathan on Isaiah — Isaiah 9:5 [English 9:6] (The Child Named Messiah)"
+        {
+          "quote_id": "tg-jon-isa-9-5",
+          "label": "Targum Jonathan on Isaiah: Isaiah 9:5 [English 9:6]"
+        }
       ],
       "canon": "Hebrew Bible",
       "category": "Ministry & Kingdom",
@@ -1543,14 +1634,14 @@
         "is_9_1",
         "is_9_2"
       ],
-      "plain_english_hook": "Isaiah promised a great light would dawn in northern Galilee, a region first humbled by invasion. Matthew highlights that Jesus launched his public ministry right there by the Sea of Galilee.",
+      "plain_english_hook": "Isaiah announced a great light dawning in northern Galilee after Assyrian invasion. Matthew sees that deliverance pattern fulfilled when Jesus launches his ministry by the Sea of Galilee.",
       "scholarly_discussion": {
-        "critical_objection": "Set amid Assyria's 733–732 BC annexation of northern Israel (2 Kgs 15:29), the passage uses past-tense Hebrew verbs ('have seen,' 'has shone') to hail relief for Zebulun and Naphtali. Classical Jewish commentators (Rashi, Ibn Ezra, Radak) tie it to Hezekiah, while critics note vv. 4–5 promise military deliverance—not preaching under continued Roman rule—and Matthew omits v. 1a.",
-        "scholarly_evaluation": "Hebrew poetry often uses the prophetic perfect for assured future acts, and v. 1 contrasts earlier humiliation with later glory. Causal 'for' clauses link vv. 1–2 directly to the Davidic child's unending kingdom in vv. 6–7—never realized under Hezekiah and tied to the Messiah in post-70 Targum Jonathan (MT 9:5). Still, Matthew quotes selectively (omitting v. 1a) and reframes vv. 4–5's military deliverance non-militarily as spiritual illumination while Rome still ruled Galilee; Jesus's Galilean base itself is independently well attested alongside Judean skepticism (John 7:41, 52)."
+        "critical_objection": "Set amid Assyria's 733–732 BC annexation of northern Israel (2 Kgs 15:29), the passage uses past-tense Hebrew verbs ('have seen,' 'has shone') to hail relief for Zebulun and Naphtali. Classical Jewish commentators (Rashi, Ibn Ezra, Radak) tie it to Hezekiah, while critics note vv. 4–5 promise military deliverance—not preaching under continued Roman rule—and Matthew drops v. 1's historical clauses.",
+        "scholarly_evaluation": "Anchored in an eighth-century crisis, this passage fits typological rather than bare predictive fulfillment. Causal 'for' clauses link vv. 1–2 to the Davidic child's unending kingdom in vv. 6–7—exceeding Hezekiah's reign and applied to the Messiah in post-70 Targum Jonathan (MT 9:5)—while Hebrew poetry can use perfect verbs prospectively. Still, Matthew quotes selectively (retaining only v. 1's place names) and reframes vv. 4–5's military liberation as spiritual illumination under Roman rule; Jesus's Galilean base is independently attested alongside Judean skepticism (John 7:41, 52)."
       },
       "short_title": "A Great Light in Galilee",
-      "textual_note": "Hebrew MT and critical LXX editions (Rahlfs, Ziegler) number this 8:23–9:1; English Bibles and Brenton's LXX use 9:1–2. In MT 8:23, earlier contempt contrasts with later glory, whereas critical LXX parses the verbs as imperatives ('Do this first, do it quickly'; a variant in Brenton reads 'Drink this first'). Matthew 4:15–16 omits English v. 1a (MT 8:23a), aligns with MT's past verbs (against LXX's imperative/future) and 'way of the sea' (also in critical LXX, though omitted by the first hand of Vaticanus), echoes LXX's 'region and shadow of death' (for ṣalmāwet), and changes 'walking' to 'sitting.' 1QIsaᵃ broadly aligns with MT.",
-      "type": "Direct Prediction",
+      "textual_note": "Hebrew MT and critical LXX editions (Rahlfs, Ziegler) number this 8:23–9:1; English Bibles and Brenton's LXX use 9:1–2. In MT 8:23, earlier contempt contrasts with later glory, whereas critical LXX parses the verbs as imperatives ('Do this first, do it quickly'; a variant in Brenton reads 'Drink this first'). Matthew 4:15–16 omits v. 1's gloom, humiliation, and glory clauses (retaining only the place names), aligns with MT's past verbs (against LXX's imperative/future) and 'way of the sea' (in critical LXX, omitted by Vaticanus's first hand), echoes LXX's 'region and shadow of death' (for MT 'land of' ṣalmāwet), and changes 'walking' to 'sitting.' 1QIsaᵃ broadly aligns with MT.",
+      "type": "Typological Fulfillment",
       "cuj_score": 67,
       "rank": 28
     },
@@ -1610,7 +1701,10 @@
     },
     {
       "ancient_jewish_witness": [
-        "Psalms of Solomon 17 — Psalm 17:21–22 (23–25) — Raise Up Their King, the Son of David"
+        {
+          "quote_id": "ps-sol-17-21",
+          "label": "Psalms of Solomon 17: Psalm 17:21–22"
+        }
       ],
       "canon": "Hebrew Bible",
       "category": "Ancestry & Covenant",
@@ -1658,7 +1752,10 @@
     },
     {
       "ancient_jewish_witness": [
-        "11Q13 (11QMelchizedek) — Column II (Melchizedek Proclaiming Isaiah 61 Liberty and Atonement)"
+        {
+          "quote_id": "dss-11q13-col2",
+          "label": "11Q13 (11QMelchizedek): Column II"
+        }
       ],
       "canon": "Hebrew Bible",
       "category": "Resurrection & Ascension",
@@ -1695,10 +1792,10 @@
       "plain_english_hook": "Once a year, Israel's high priest carried sacrificial blood behind the curtain to cleanse sin. Hebrews reads that ritual as an earthly pattern fulfilled once for all by Jesus entering heaven.",
       "scholarly_discussion": {
         "critical_objection": "Leviticus 16 institutes an annual rite as a 'permanent statute' (16:29, 34), not a temporary shadow replaced by a messianic death. Critics note major disanalogies: the ceremony uses animals (including a bull for the priest's own sins) while Torah forbids human sacrifice (Deuteronomy 12:31), the live scapegoat bore sins unslain (16:20–22), and heavenly entry cannot be historically verified.",
-        "scholarly_evaluation": "Second Temple Jews already viewed the tabernacle as modeled on a heavenly or archetypal sanctuary (Philo, Life of Moses 2.74–76; Songs of the Sabbath Sacrifice), and 11QMelchizedek (11Q13 ii 7–8) envisioned a final Day of Atonement carried out by an exalted heavenly figure. Hebrews argues by contrast: repeated animal rites could not perfect the conscience (9:9; 10:1–4), and Jesus' voluntary self-offering differs from pagan human sacrifice. Because ʿôlām denotes enduring statute and heavenly entry lies beyond empirical verification, this link remains theological typology rather than a standalone historical prediction."
+        "scholarly_evaluation": "Second Temple Jews already viewed the tabernacle as modeled on a heavenly or archetypal sanctuary (Philo, Life of Moses 2.74–76; Songs of the Sabbath Sacrifice), and 11QMelchizedek (11Q13 ii 7–8) envisioned a final Day of Atonement associated with an exalted heavenly figure. Hebrews argues by contrast: repeated animal rites could not perfect the conscience (9:9; 10:1–4), and Jesus' voluntary self-offering differs from pagan human sacrifice. Because ʿôlām denotes enduring statute and heavenly entry lies beyond empirical verification, this link remains theological typology rather than a standalone historical prediction."
       },
       "short_title": "The High Priest Entering With Blood",
-      "textual_note": "MT, LXX, and fragmentary 4QLev-Numᵃ align closely in Leviticus 16:14–16 (with 4QtgLev preserving an Aramaic targum of 16:12–15). Hebrew kappōret ('atonement cover' or 'mercy seat') becomes Greek hilastērion ('place of propitiation'), while kipper ('purge/atone') becomes exilaskomai. LXX renders Hebrew par ('bull') as moschos ('calf')—the same Greek term echoed in Hebrews 9:12 ('goats and calves')—though LXX uses chimaros for the goat (16:15) where Hebrews uses tragos.",
+      "textual_note": "MT and LXX align closely in Leviticus 16:14–16, supported where extant by fragmentary 4QLev-Numᵃ (which begins at 16:15, lacking v. 14) and the Aramaic targum 4QtgLev (16:12–15). Hebrew kappōret ('atonement cover' or 'mercy seat') becomes Greek hilastērion ('place of propitiation'), while kipper ('purge/atone') becomes exilaskomai. LXX renders Hebrew par ('bull') as moschos ('calf')—the same Greek term echoed in Hebrews 9:12 ('goats and calves')—though LXX uses chimaros for the goat (16:15) where Hebrews uses tragos.",
       "type": "Typological Fulfillment",
       "cuj_score": 65,
       "rank": 31
@@ -1715,15 +1812,15 @@
       },
       "date": "c. 1000 BC (traditional) / 10th–4th c. BC (critical); LXX Psalter c. 2nd c. BC; 4QPsᶜ (vv. 7–9) c. AD 50–68",
       "early_church_witness": [
-        "John of Damascus, An Exact Exposition of the Orthodox Faith",
-        "Irenaeus of Lyons, Against Heresies"
+        "Irenaeus of Lyons, Against Heresies",
+        "John of Damascus, An Exact Exposition of the Orthodox Faith"
       ],
       "id": "psalm-16-8-11-not-abandoned-to-sheol",
       "mt_reference": "Psalm 16:8–11",
       "name": "God's Holy One Not Abandoned to Sheol or Decay",
       "nt_fulfillments": [
         {
-          "note": "At Pentecost, Peter quotes Psalm 16:8–11 via the Septuagint (Ps 15:8–11) using Davidic-covenant typology: since David's tomb still stood in Jerusalem, his own life did not exhaust this language of deliverance. Paired with God's oath regarding David's heir (Ps 132:11), Peter reads the psalm as realized definitively in the Messiah's resurrection.",
+          "note": "At Pentecost, Peter quotes Psalm 16:8–11 via the Septuagint (Ps 15:8–11), noting David died and his tomb still stood in Jerusalem. Treating David as a prophet who knew God's oath regarding his heir (Ps 132:11), Luke depicts Peter as arguing David foresaw and spoke of the Messiah's resurrection rather than his own deliverance.",
           "verses": [
             "acts_2_25",
             "acts_2_27",
@@ -1731,7 +1828,7 @@
           ]
         },
         {
-          "note": "Addressing the synagogue in Pisidian Antioch, Paul likewise cites Psalm 16:10 (LXX 15:10) beside Psalm 2:7 and Isaiah 55:3. Contrasting David, who 'fell asleep' and 'underwent decay,' with the risen Jesus, Paul treats David's royal prayer as a pattern surpassed and fulfilled in the promised Davidic heir whom God vindicated from death.",
+          "note": "Addressing the synagogue in Pisidian Antioch, Paul likewise cites Psalm 16:10 (LXX 15:10) beside Psalm 2:7 and Isaiah 55:3. Contrasting David, who 'fell asleep' and 'underwent decay,' with the risen Jesus, Paul argues the promise of escaping decay did not terminate in David himself but was realized in the raised Davidic heir.",
           "verses": [
             "acts_13_35"
           ]
@@ -1743,13 +1840,13 @@
         "ps_15_10",
         "ps_15_11"
       ],
-      "plain_english_hook": "A psalm attributed to David trusted that God would not abandon his faithful one to the grave (rendered 'decay' in Greek). Because David died and was buried, Acts applies it to Jesus's resurrection.",
+      "plain_english_hook": "A psalm attributed to David trusted God not to abandon him to the grave or let his faithful one see 'the pit' (Greek: 'decay'). Because David died and was buried, Acts applies it to Jesus's resurrection.",
       "scholarly_discussion": {
         "critical_objection": "In Hebrew context, Psalm 16 is a prayer for preservation from premature death, paralleling Sheol with 'the pit' (šaḥat; cf. Ps 30:9; 49:9), not a prediction of three-day non-decomposition. Critics emphasize that Acts hinges on rendering šaḥat as 'decay,' relies on Septuagint shifts, treats a general word for 'loyal one' (ḥāsîd) messianically, and lacks pre-Christian Jewish messianic attestation.",
         "scholarly_evaluation": "Reading Psalm 16 as a royal prayer of trust clarifies apostolic reasoning. In Second Temple covenant thought, the king embodies his dynasty (2 Sam 7:12–16; Ps 132:11), so hope for God's path of life and pleasures 'forever' (v. 11) extended beyond David's mortal tomb. Pre-Christian Septuagint translators routinely rendered šaḥat as 'decay,' and the singular Qere ḥăsîdĕkā matches the first-person context. Rather than an isolated proof, Acts frames Jesus's resurrection as fulfilling David's dynastic hope, though scholars note Luke depicts David as consciously foreseeing it (Acts 2:30–31)."
       },
       "short_title": "Not Abandoned to the Grave",
-      "textual_note": "Key Masoretic–Septuagint shifts underpin Acts 2 and 13. In verse 10, Hebrew šaḥat ('pit/grave,' from root š-w-ḥ with feminine -t) becomes Septuagint diaphthoran ('decay/corruption,' connecting its consonants to the distinct root š-ḥ-t, 'destroy/corrupt'—a standard LXX Psalter rendering; cf. Ps 30:9; 49:9; 103:4). The Masoretic Ketiv reads plural 'faithful ones' (ḥăsîdêkā), whereas the Qere, many Hebrew manuscripts, Targum, Peshitta, and Septuagint read singular 'faithful/pious one' (ḥăsîdĕkā). Elsewhere, 'I have set' becomes 'I foresaw' (v. 8), 'glory' becomes 'tongue,' and 'securely' becomes 'in hope' (v. 9).",
+      "textual_note": "Key Masoretic–Septuagint shifts underpin Acts 2 and 13. In verse 10, Hebrew šaḥat ('pit/grave,' from root š-w-ḥ with feminine -t) becomes Septuagint diaphthoran ('decay/corruption,' connecting its consonants to the distinct root š-ḥ-t, 'destroy/corrupt'—standard in the LXX Psalter with cognates; cf. Ps 30:9; 49:9; 103:4). The Masoretic Ketiv reads plural 'faithful ones' (ḥăsîdêkā), whereas the Qere, many Hebrew manuscripts, Targum, Peshitta, and Septuagint read singular 'faithful/pious one' (ḥăsîdĕkā). Elsewhere, 'I have set' becomes 'I foresaw' (v. 8), 'glory' becomes 'tongue,' and 'securely' becomes 'in hope' (v. 9).",
       "type": "Typological Fulfillment",
       "cuj_score": 64,
       "rank": 32
@@ -1810,7 +1907,10 @@
     },
     {
       "ancient_jewish_witness": [
-        "11Q13 (11QMelchizedek) — Column II (Melchizedek Proclaiming Isaiah 61 Liberty and Atonement)"
+        {
+          "quote_id": "dss-11q13-col2",
+          "label": "11Q13 (11QMelchizedek): Column II"
+        }
       ],
       "canon": "Hebrew Bible",
       "category": "Messianic Identity",
@@ -1887,7 +1987,7 @@
       "ot_verses": [
         "zec_13_7"
       ],
-      "plain_english_hook": "Zechariah's oracle pictures a future crisis in which a figure called God's shepherd and associate is struck and the sheep scatter. At his arrest, Jesus quoted this line before his disciples fled.",
+      "plain_english_hook": "Zechariah's oracle pictures a future crisis in which a figure called God's shepherd and associate is struck and the sheep scatter. On the night of his arrest, Jesus quoted it before his disciples fled.",
       "scholarly_discussion": {
         "critical_objection": "The shepherd's identity is disputed: many critics link 13:7 to the condemned 'worthless shepherd' of 11:15–17, while Targum Jonathan, Rashi, Ibn Ezra, and Radak identify a foreign king or failed ruler; Hebrew ʿāmît denotes a neighbor or peer, not a divine equal. Moreover, v. 7 follows false-prophet prose (13:2–6), v. 8 foretells two-thirds perishing, and the Gospels shift 'Strike!' to 'I will strike.'",
         "scholarly_evaluation": "Zechariah 13:7 opens a distinct future poetic oracle after false-prophet prose (13:2–6). Though Hebrew ʿāmît normally means 'fellow/neighbor' rather than ontological deity, calling him 'My Shepherd' and 'the man, My Associate' distinguishes him from the denounced shepherd of 11:17. Notably, the Damascus Document (CD-B 19:7–11, preserved in medieval copy) already reads 13:7 eschatologically, sparing the 'poor of the flock' when the Messiah of Aaron and Israel comes, without naming the struck shepherd as Messiah. Still, v. 8's mass judgment exceeds Gethsemane's brief flight; 'I will strike' paraphrases God's command."
@@ -1914,7 +2014,7 @@
       ],
       "id": "amos-9-11-12-tabernacle-of-david",
       "mt_reference": "Amos 9:11–12",
-      "name": "Rebuilding David's Fallen Booth So the Nations Seek God",
+      "name": "Rebuilding David's Fallen Booth and All the Nations",
       "nt_fulfillments": [
         {
           "note": "At the Jerusalem Council debating Gentile inclusion, James cites Amos 9:11–12 via the Septuagint to confirm Peter's report about Cornelius. He argues that God's rebuilding of David's fallen 'tabernacle' opens the way for the rest of humanity and 'all the Gentiles who are called by My name' to belong to God's people without first converting through circumcision.",
@@ -1934,7 +2034,7 @@
         "scholarly_evaluation": "Amos 9:11 is genuinely future-oriented and received explicit pre-Christian messianic interpretation: 4Q174 (1 i 12–13) links the rebuilt booth to the 'Branch of David' (though CD 7:16 reads it as the Torah), and b. Sanhedrin 96b–97a preserves the messianic view. Luke renders James's speech in Greek via the LXX for 'seek the Lord,' yet 'all the nations who are called by My name' also stands in MT, echoing covenant language (Deut 28:10; Jer 14:9), though syntactically still the object of 'possess.' Acts sees this restoration inaugurated in Jesus."
       },
       "short_title": "Restoring David's Fallen House",
-      "textual_note": "In v. 12, MT and MurXII read 'possess (yîrĕšû) the remnant of Edom (ʾĕdôm),' with Edom marked as direct object (ʾet). LXX omits the object marker and reads 'the remnant of mankind (ʾādām) may seek (yidrĕšû),' reflecting a yod/dalet shift and unvocalized ʾdm read as humanity. Critical LXX (Vaticanus/Rahlfs/Ziegler) leaves 'seek' without an explicit object; Acts 15:17 and the 5th-century Codex Alexandrinus supply 'the Lord.' Acts 15:16 also alters v. 11's opening to echo Jeremiah 12:15. Qumran texts (4Q174; CD 7:16) quote only v. 11, with CD 7:16 applying it to the Torah.",
+      "textual_note": "In v. 12, MT and MurXII read 'possess (yîrĕšû) the remnant of Edom (ʾĕdôm),' with Edom marked as direct object (ʾet). LXX omits the object marker and reads 'the remnant of mankind (ʾādām) may seek (yidrĕšû),' reflecting a yod/dalet shift and defective, unvocalized ʾdm (MT plene ʾdwm) read as humanity. Critical LXX (Vaticanus/Rahlfs/Ziegler) leaves 'seek' without an explicit object; Acts 15:17 and the 5th-century Codex Alexandrinus supply 'the Lord.' Acts 15:16 also alters v. 11's opening to echo Jeremiah 12:15. Qumran texts (4Q174; CD 7:16) quote only v. 11, with CD 7:16 applying it to the Torah.",
       "type": "Direct Prediction",
       "cuj_score": 58,
       "rank": 36
@@ -2172,7 +2272,10 @@
     },
     {
       "ancient_jewish_witness": [
-        "De Confusione Linguarum (On the Confusion of Tongues) — Sections 62–63 (On Zechariah 6:12 — 'The Branch / Rising')"
+        {
+          "quote_id": "philo-conf-62",
+          "label": "De Confusione Linguarum (On the Confusion of Tongues): Sections 62–63"
+        }
       ],
       "canon": "Hebrew Bible",
       "category": "Messianic Identity",
@@ -2235,7 +2338,7 @@
       "name": "The Obedient Servant Struck, Slapped, and Spat Upon",
       "nt_fulfillments": [
         {
-          "note": "Without a formal citation formula, Mark and Matthew allude to Isaiah 50:6's abuse motifs during the Sanhedrin hearing and Roman custody: attendants and soldiers spit in Jesus's face and strike or slap him, and Pilate has him flogged (Matt 27:26 uses phragellōsas, while the LXX scourging root mastigoō appears in the Passion predictions, Mark 10:34; Matt 20:19, and John 19:1). The allusion frames Jesus typologically as Isaiah's obedient Servant.",
+          "note": "Without a formal citation, Mark and Matthew allude to Isaiah 50:6 during Jesus's trial and Roman custody: attendants and soldiers spit on him and strike or slap him, and Pilate has him flogged (Matt 27:26 uses phragellōsas; LXX scourging root mastigoō appears in Mark 10:34, Matt 20:19, and John 19:1), framing Jesus typologically as Isaiah's obedient Servant.",
           "verses": [
             "mt_26_67",
             "mt_27_26",
@@ -2247,7 +2350,7 @@
       "ot_verses": [
         "is_50_6"
       ],
-      "plain_english_hook": "In Isaiah, God's obedient servant willingly offers his back to beating, his cheeks to blows, and his face to spitting. The Gospels echo those same abuses during Jesus's trial and flogging.",
+      "plain_english_hook": "In Isaiah, God's obedient servant offers his back to beating, his cheeks to plucking (slaps in Greek), and his face to spitting. The Gospels echo similar abuses during Jesus's trial and flogging.",
       "scholarly_discussion": {
         "critical_objection": "Written in first-person past tense without a predictive marker or messianic title, Isaiah 50:4–9 is read by classical Jewish exegetes (Rashi, Ibn Ezra, Radak) and most critics as the prophet recounting his own mistreatment; Targum Jonathan renders 50:10 'his servant the prophet' (variant: plural). Moreover, Jesus's beard is never plucked, no fulfillment formula appears, and Passion writers may have echoed LXX wording.",
         "scholarly_evaluation": "Read as typology rather than a standalone prediction, Isaiah 50:4–9 can remain the prophet's or exilic Servant's past-tense testimony while belonging to the linked Servant Songs (42:1–9; 49:1–6; 50:4–9; 52:13–53:12), which early Christians echoed broadly (Luke 9:51; Rom 8:33–34). Historians note that Gospel authors likely drew on LXX phrasing to interpret Jesus's flogging, slapping, and spitting—abuses independently typical of Roman and judicial mistreatment—so the absence of beard-plucking and a formal citation keeps this a modest typological parallel."
@@ -2314,9 +2417,7 @@
         "Irenaeus, Against Heresies",
         "Athanasius the Apostolic, Four Discourses Against the Arians",
         "Hilary of Poitiers, On the Trinity (De Trinitate)",
-        "Cyril of Alexandria, Commentary on the Gospel of John",
-        "Gregory The Dialogist, Epistles of St. Gregory the Great (Registrum Epistolarum)",
-        "John of Damascus, An Exact Exposition of the Orthodox Faith"
+        "Cyril of Alexandria, Commentary on the Gospel of John"
       ],
       "id": "psalm-45-6-7-royal-throne-anointing",
       "mt_reference": "Psalm 45:6–7",
@@ -2411,7 +2512,7 @@
       "name": "Jonah's Three Days in the Deep as a Sign of Resurrection",
       "nt_fulfillments": [
         {
-          "note": "Asked for a validating sign, Jesus offers only the sign of Jonah. Matthew 12:40 quotes the second clause of Septuagint Jonah 2:1 verbatim using a 'just as... so' typological analogy, paralleling Jonah's three days inside the sea creature with the Son of Man's burial. Luke 11:29–30 omits the burial clause, highlighting Jonah's wider role as a delivered sign summoning outsiders to repentance.",
+          "note": "Asked for a validating sign, Jesus offers only the sign of Jonah. Matthew 12:40 quotes the second clause of Septuagint Jonah 2:1 using a 'just as... so' typological analogy, paralleling Jonah's three days inside the sea creature with the Son of Man's burial. Luke 11:29–30 omits the burial clause, framing Jonah instead as a sign summoning the Ninevites to repentance (cf. 11:32).",
           "verses": [
             "mt_12_39",
             "mt_12_40",
@@ -2423,13 +2524,13 @@
       "ot_verses": [
         "jon_2_1"
       ],
-      "plain_english_hook": "Jonah spent three days and nights inside a great fish before emerging alive. Jesus pointed to that famous story as a living picture of his own burial and return from the grave.",
+      "plain_english_hook": "Jonah spent three days and nights inside a great fish before emerging alive. In Matthew's Gospel, Jesus points to that story as a living picture of his burial and return from the grave.",
       "scholarly_discussion": {
         "critical_objection": "Jonah 1:17 narrates a reluctant prophet surviving inside a fish rather than predicting a rising Messiah, with no pre-Christian messianic reading. Critics also press Matthew 12:40's arithmetic: Friday afternoon to Sunday morning spans parts of three days but only two nights, not 72 hours. Because Luke 11:30 omits the burial clause, many view Matthew's line as a post-Easter gloss.",
-        "scholarly_evaluation": "Read as retrospective typology rather than prediction, Matthew 12:40 draws an explicit analogy anchored in Jonah's prayer calling the fish 'the belly of Sheol' (Jonah 2:2; MT 2:3), from which God lifts life from the pit (2:6; MT 2:7). In Hebrew idiom, 'three days and three nights' could denote parts of three calendar days rather than 72 hours (Esther 4:16 with 5:1; 1 Samuel 30:12–13). Because Luke 11:30 omits the burial clause, scholars debate original tradition versus Matthean redaction."
+        "scholarly_evaluation": "Read as retrospective typology rather than prediction, Matthew 12:40 draws an explicit analogy anchored in Jonah's prayer calling the fish 'the belly of Sheol' (Jonah 2:2; MT 2:3), from which God lifts life from the pit (2:6; MT 2:7). Defenders argue ancient inclusive idiom could count parts of three calendar days as 'three days and three nights' (cf. Esth 4:16, 5:1; 1 Sam 30:12–13), though critics dispute whether two nights fit. Because Luke 11:30 omits the burial clause, scholars also debate original tradition versus Matthean redaction."
       },
       "short_title": "The Sign of Jonah: Three Days in the Deep",
-      "textual_note": "Hebrew and Septuagint texts number this verse Jonah 2:1 rather than English 1:17. Hebrew dāg gādôl ('great fish') becomes kētos mega ('great sea creature' or 'whale') in the Septuagint; Matthew 12:40 quotes the verse's second clause ('Jonah was in the belly of the sea creature [kētos] three days and three nights') verbatim, without mega. Portions survive in 4QXIIᵃ (c. 150–125 BC) and 4th-century AD Greek codices such as Vaticanus and Sinaiticus.",
+      "textual_note": "Hebrew and Septuagint texts number this verse Jonah 2:1 rather than English 1:17. Hebrew dāg gādôl ('great fish') becomes kētos mega ('great sea creature') in the first clause of Septuagint 2:1, while the second uses kētos alone; Matthew 12:40 quotes that second clause ('Jonah was in the belly of the sea creature three days and three nights') verbatim, replacing the opening 'and.' Portions survive in 4QXIIᵃ (c. 150–125 BC) and 4th-century AD codices Vaticanus and Sinaiticus.",
       "type": "Typological Fulfillment",
       "cuj_score": 47,
       "rank": 47
@@ -2454,7 +2555,7 @@
       "name": "Out of Egypt I Called My Son (New Exodus Typology)",
       "nt_fulfillments": [
         {
-          "note": "Matthew reports Joseph taking Mary and Jesus to Egypt by night to escape Herod's decree and returning after Herod's death, echoing God's call to Moses in Exodus 4:19 (Matt 2:20). By citing Hosea 11:1 with a fulfillment formula, Matthew frames Jesus's departure from Egypt not as a decoded prediction, but as a covenantal reenactment of Israel's founding Exodus.",
+          "note": "Matthew reports Joseph taking Mary and Jesus to Egypt by night to escape Herod's threat (before the decree in 2:16) and returning after Herod's death, echoing God's call to Moses in Exodus 4:19 (Matt 2:20). By citing Hosea 11:1 with a fulfillment formula, Matthew frames Jesus's return from Egypt as a typological reenactment of Israel's founding Exodus.",
           "verses": [
             "mt_2_14",
             "mt_2_15"
@@ -2467,10 +2568,10 @@
       "plain_english_hook": "Hosea originally looked back at God rescuing ancient Israel from Egypt like a beloved son. Matthew reuses that line to portray Jesus returning from Egypt as the faithful representative of Israel.",
       "scholarly_discussion": {
         "critical_objection": "In context, Hosea 11:1 is strictly past-tense history about national Israel leaving Egypt, and verse 2 describes that same son sacrificing to the Baals, which cannot apply to Jesus. Critics add that Matthew drops the opening naming Israel, diverges from the LXX plural, lacks any pre-Christian Jewish messianic precedent, and narrates an Egyptian flight absent from Luke 2:22–39.",
-        "scholarly_evaluation": "Hosea 11:1 is unmistakably retrospective, not a standalone prediction. Matthew uses recapitulation typology, portraying Jesus as faithful representative Israel reliving the Exodus without its idolatry (Hos 11:2), drawing on royal sonship (Exod 4:22–23; 2 Sam 7:14; Ps 2:7), Hosea 11:11's return from Egypt, and Matthew's wider New Exodus arc. Given the absence of pre-Christian messianic precedent and Luke 2:22–39's silence, historians still debate the flight's historicity and whether this goes beyond retrospective theological framing."
+        "scholarly_evaluation": "Hosea 11:1 is unmistakably retrospective, not a standalone prediction. Matthew uses recapitulation typology, portraying Jesus as faithful representative Israel reliving the Exodus without its idolatry (Hos 11:2), drawing on Israel's corporate and royal sonship (Exod 4:22–23; 2 Sam 7:14; Ps 2:7), Hosea 11:11's return from Egypt, and Matthew's wider New Exodus arc. Given the absence of pre-Christian messianic precedent and Luke 2:22–39's silence, historians still debate the flight's historicity and whether this goes beyond retrospective theological framing."
       },
       "short_title": "Out of Egypt I Called My Son",
-      "textual_note": "The Hebrew MT reads singular 'My son' (libnî), matching Matthew 2:15 (ton huion mou), the Peshitta, Vulgate, and later Greek revisions (Aquila, Symmachus, Theodotion). The Old Greek LXX instead reads plural 'his children' (ta tekna autou), reflecting either a variant (lĕbānāyw) or collective interpretation (cf. Targum Jonathan), and attaches MT Hosea 10:15b to the start of 11:1. Verse 1 itself is not extant at Qumran (4QXIIᵍ begins ch. 11 at v. 2).",
+      "textual_note": "The Hebrew MT reads singular 'My son' (libnî), matching Matthew 2:15 (ton huion mou), the Peshitta, Vulgate, and later Greek revisions (Aquila, Symmachus, Theodotion). The Old Greek LXX instead reads plural 'his children' (ta tekna autou), reflecting either a variant (lĕbānāyw) or collective interpretation (cf. Targum Jonathan). Traditional LXX versification (e.g., Brenton) attaches MT Hosea 10:15b to 11:1, whereas critical editions (Rahlfs, Göttingen) keep it in 10:15. Verse 1 is not extant at Qumran (4QXIIᵍ begins ch. 11 at v. 2).",
       "type": "Typological Fulfillment",
       "cuj_score": 44,
       "rank": 48
@@ -2494,7 +2595,7 @@
       "name": "The Rejected Shepherd Valued at Thirty Pieces of Silver",
       "nt_fulfillments": [
         {
-          "note": "In Matthew 26:15, the chief priests weigh out thirty silver coins to Judas, echoing Zechariah 11:12. After Judas returns the money to the temple, Matthew 27:9–10 presents the purchase of the potter's field as a composite typological fulfillment joining Zechariah 11:13 with Jeremiah's potter, innocent blood, and field-purchase motifs (Jer 18–19; 32:6–15), attributed to Jeremiah.",
+          "note": "In Matthew 26:15, the chief priests weigh out thirty silver coins to Judas, echoing Zechariah 11:12. After Judas throws the money into the temple, Matthew 27:9–10 cites the potter's field purchase as fulfilling a prophecy attributed to Jeremiah, combining language mainly from Zechariah 11:13 with Jeremiah's potter, innocent blood, and field-purchase motifs (Jer 18–19; 32:6–15).",
           "verses": [
             "mt_26_15",
             "mt_27_9",
@@ -2506,13 +2607,13 @@
         "zec_11_12",
         "zec_11_13"
       ],
-      "plain_english_hook": "In a symbolic act, Israel dismissed God's shepherd for thirty silver coins, later thrown back into the temple. Matthew echoes that scene in Judas's betrayal price and the potter's field.",
+      "plain_english_hook": "In a symbolic act, Israel dismissed God's shepherd for thirty silver coins, which he threw into the temple. Matthew echoes that scene in Judas's betrayal price and the potter's field.",
       "scholarly_discussion": {
         "critical_objection": "As a literal prediction, the narrative roles mismatch: thirty shekels are severance wages paid directly to the shepherd, not a bribe to a betrayer; the shepherd throws them in the temple at God's command, and no field is bought. Matthew attributes the altered quote to Jeremiah, 'potter' is contested against 'treasury' and 'furnace,' and only Matthew specifies thirty coins (cf. Acts 1:18–19).",
-        "scholarly_evaluation": "Zechariah 11:4–14 is a past-tense prophetic sign-act, not a literal prediction of Judas: Israel values God's shepherd at the slave compensation of thirty shekels (Exod 21:32), ending in severed brotherhood (v. 14). Despite inverted roles and single-Gospel attestation, Matthew recasts the scene typologically as covenantal rejection by merging Zechariah 11:12–13 with Jeremiah's potter, innocent blood, and field-purchase motifs (Jer 18–19; 32:6–15). Scholars remain divided on naming Jeremiah (composite citation, scroll order in b. Bava Batra 14b, or an authorial slip) and reconciling Acts 1:18–19."
+        "scholarly_evaluation": "Zechariah 11:4–14 is a past-tense prophetic sign-act, not a literal prediction of Judas: Israel values God's shepherd at the slave compensation of thirty shekels (Exod 21:32), ending in severed brotherhood (v. 14). Despite inverted roles and single-Gospel attestation, Matthew recasts the scene typologically as covenantal rejection by merging Zechariah 11:12–13 with Jeremiah's potter, innocent blood, and field-purchase motifs (Jer 18–19; 32:6–15). Scholars remain divided on naming Jeremiah (composite citation, book order in b. Bava Batra 14b, or an authorial slip) and reconciling Acts 1:18–19."
       },
       "short_title": "Thirty Pieces of Silver for the Shepherd",
-      "textual_note": "No Dead Sea Scrolls fragment preserves Zechariah 11:12–13. In v. 13, MT reads 'to the potter' (hayyôṣēr) with ironic 'magnificent price,' whereas LXX reads 'into the furnace' (chōneutērion) and asks 'if it is good/tested' (omitting 'magnificent price'), and the Syriac Peshitta reflects a one-letter shift to 'treasury' (hāʾôṣār; cf. Targum Jonathan's 'treasurer'). Matthew 27:9–10 aligns with MT's 'potter,' adds 'field' via Jeremiah, uses ambiguous elabon ('I took'/'they took') resolved as plural by 'they gave' (edōkan, for MT 'I threw') yet keeps 'directed me,' and names Jeremiah.",
+      "textual_note": "No Dead Sea Scrolls fragment preserves Zechariah 11:12–13. In v. 13, MT reads 'to the potter' (hayyôṣēr) with ironic 'magnificent price,' whereas LXX omits 'magnificent price,' reads 'into the furnace' (chōneutērion), and has 'see whether it is tested' (Vaticanus/Rahlfs skepsai; Alexandrinus 'I will see'). The Syriac Peshitta reflects a one-letter shift to 'treasury' (hāʾôṣār; cf. Targum Jonathan's 'treasurer'). Matthew 27:9–10 aligns with MT's 'potter,' adds 'field' via Jeremiah, uses ambiguous elabon ('I took'/'they took') resolved by plural edōkan ('they gave,' for MT 'I threw') yet keeps 'directed me,' and names Jeremiah.",
       "type": "Typological Fulfillment",
       "cuj_score": 43,
       "rank": 49
@@ -2522,40 +2623,52 @@
     "1. Dead Sea Scrolls & Apocalyptic Literature (c. 150 BC – Early 1st Century AD)": {
       "Dead Sea Scrolls (Qumran Manuscripts)": {
         "author_date": "c. 150–1 BC",
-        "note": "Physical Hebrew and Aramaic manuscripts copied at Qumran prior to the birth of Jesus. They demonstrate that pre-Christian Palestinian Jews actively interpreted Isaiah 61, Daniel 7, and Psalm 82 messianically and expected an anointed deliverer who would heal the blind, raise the dead, and proclaim good news to the poor.",
+        "note": "Physical Hebrew and Aramaic manuscripts copied at Qumran prior to the birth of Jesus. Because full modern English translations of these fragments remain under copyright, the entries below provide concise editorial summaries alongside links to the Israel Antiquities Authority Leon Levy Digital Library manuscript plates.",
         "works": {
           "4Q521 (Messianic Apocalypse)": {
             "date": "c. 100–80 BC",
             "note": "Pre-Christian Hebrew scroll combining Psalm 146 and Isaiah 61:1 / 35:5–6 to describe the signs of the Messianic era.",
             "quotes": [
               {
+                "quote_id": "dss-4q521-col2",
                 "chapter": "Fragment 2, Column II (The Messiah's Deeds: Healing and Raising the Dead)",
-                "quote": "For the heavens and the earth will listen to His Messiah, and all that is in them will not turn away from the commandments of the holy ones. Strengthen yourselves, all you who seek the Lord in His service! Will you not in this find the Lord, all you who wait for Him with hope in your hearts? For the Lord will visit the pious ones, and the righteous He will call by name. Over the poor His spirit will hover, and the faithful He will renew with His power. For He will honor the pious upon the throne of an eternal Kingdom, freeing prisoners, giving sight to the blind, straightening out the twisted. And forever shall I cling to those who hope, and in His mercy He will judge, and the fruit of a good work will not be delayed for anyone. And the glorious things that have not taken place the Lord will do as He spoke, for He will heal the badly wounded, and will make the dead live; He will proclaim good news to the poor, and He will make the impoverished full, and He will lead the uprooted, and the hungry He will enrich.",
-                "note": "Echoes Isaiah 35:5–6 and 61:1 directly: when John the Baptist's disciples ask Jesus if He is 'the Coming One' (Luke 7:22; Matt 11:5), Jesus answers with this exact checklist culminating in raising the dead and preaching good news to the poor.",
+                "quote_type": "scholarly_paraphrase",
+                "quote": "Scholarly summary of 4Q521 Frag. 2, Col. II: Heaven and earth obey God's Messiah (mashiach). The text promises that God will visit the pious, renew the faithful, hover His Spirit over the poor, set captives free, open blind eyes, raise up the bowed down, heal the mortally wounded, raise the dead, and proclaim good news to the poor.",
+                "translation": "Editorial summary after Wise–Abegg–Cook & García Martínez–Tigchelaar",
+                "license": "Editorial summary; manuscript plates via IAA Leon Levy Digital Library",
+                "note": "Echoes Isaiah 35:5–6 and 61:1 alongside Psalm 146:7–8: when John the Baptist's disciples ask Jesus if He is 'the Coming One' (Luke 7:22; Matt 11:5), Jesus replies with this exact sequence culminating in raising the dead and preaching good news to the poor.",
                 "url": "https://www.deadseascrolls.org.il/explore-the-archive/manuscript/4Q521-1"
               }
             ]
           },
           "11Q13 (11QMelchizedek)": {
             "date": "c. 100–50 BC",
-            "note": "Pre-Christian Hebrew scroll from Qumran Cave 11 expounding Isaiah 61:1–2 and Daniel 9's Jubilee chronology.",
+            "note": "Pre-Christian Hebrew scroll from Qumran Cave 11 expounding Isaiah 61:1–2 and the ten-jubilee timeline.",
             "quotes": [
               {
+                "quote_id": "dss-11q13-col2",
                 "chapter": "Column II (Melchizedek Proclaiming Isaiah 61 Liberty and Atonement)",
-                "quote": "the interpretation is that it applies to the Last Days and concerns the captives, just as Isaiah said: 'To proclaim the Jubilee to the captives' (Isaiah 61:1) and to make them return. They are the inheritance of Melchizedek, who will make them return. And liberty shall be proclaimed to them, to free them from the debt of all their iniquities. And this thing will occur in the first week of the jubilee which follows the nine jubilees. And the Day of Atonement is the end of the tenth jubilee, when atonement shall be made for all the Sons of Light and for the men of the lot of Melchizedek, over them according to all their doings, for it is the time for the Year of Grace of Melchizedek, and of his armies, the nation of the holy ones of God, of the rule of judgment, as is written about him in the Songs of David, who said: 'Elohim has taken his place in the divine council; in the midst of the gods he holds judgment' (Psalm 82:1).",
-                "note": "Synthesizes Isaiah 61:1–2 ('year of the Lord's favor'), Leviticus 25 (Jubilee), and the ten-jubilee timeline (cf. Daniel 9:24) around a heavenly Melchizedek figure who makes atonement for iniquity—providing pre-Christian Jewish context for Luke 4:18–21 and Hebrews 7.",
+                "quote_type": "scholarly_paraphrase",
+                "quote": "Scholarly summary of 11Q13 Col. II: Interpreting Leviticus 25:13, Deuteronomy 15:2, and Isaiah 61:1–2 ('to proclaim liberty to the captives'), the scroll expects a heavenly Melchizedek at the end of the tenth jubilee (Day of Atonement) to free the 'children of light' from Belial, make atonement for their iniquities, and execute God's judgment as the 'Elohim' of Psalm 82:1 and Isaiah 52:7.",
+                "translation": "Editorial summary after García Martínez–Tigchelaar & Vermes",
+                "license": "Editorial summary; manuscript plates via IAA Leon Levy Digital Library",
+                "note": "Synthesizes Isaiah 61:1–2 ('year of the Lord's favor'), Leviticus 25 (Jubilee), and the ten-jubilee chronology around a heavenly Melchizedek figure who makes atonement for iniquity—providing pre-Christian Jewish background for Luke 4:18–21 and Hebrews 7.",
                 "url": "https://www.deadseascrolls.org.il/explore-the-archive/manuscript/11Q13-1"
               }
             ]
           },
           "4Q246 (Aramaic Apocalypse)": {
             "date": "Late 1st Century BC",
-            "note": "Pre-Christian Aramaic manuscript from Qumran Cave 4 expanding Daniel 7:13–14.",
+            "note": "Pre-Christian Aramaic manuscript from Qumran Cave 4 echoing Daniel 7:13–14.",
             "quotes": [
               {
+                "quote_id": "dss-4q246-col2",
                 "chapter": "Column II, Lines 1–9 ('Son of God' and 'Son of the Most High')",
-                "quote": "He will be called the Son of God, and they will call him the Son of the Most High. Like the shooting stars that you saw, so will be their kingdom; they will reign for some years over the earth and crush everything; a people will crush another people, and a province another province, until the people of God arises and makes everyone rest from the sword. His kingdom will be an eternal kingdom, and all his paths will be in truth. He will judge the earth in truth, and all will make peace. The sword will cease from the earth, and all the provinces will pay him homage. The great God will be his strength, and He Himself will wage war for him; He will place the peoples in his hand and cast them all away before him. His dominion will be an everlasting dominion, and all the depths of the earth are His.",
-                "note": "Applies the exact titles 'Son of God' and 'Son of the Most High' alongside Daniel 7:14's 'everlasting dominion' (compare Luke 1:32–35). Note: scholars debate whether the figure in Col. I is initially a boastful foreign ruler or the deliverer himself, though Col. II unmistakably echoes Daniel 7's eternal kingdom.",
+                "quote_type": "scholarly_paraphrase",
+                "quote": "Scholarly summary of 4Q246 Col. II: Following a period of warfare and distress among the nations, a figure is acclaimed 'Son of God' and 'Son of the Most High.' When the people of God arise, his kingdom becomes an everlasting kingdom, all paths are in truth and peace, the sword ceases from the earth, and the great God grants him everlasting dominion.",
+                "translation": "Editorial summary after Fitzmyer & García Martínez–Tigchelaar",
+                "license": "Editorial summary; manuscript plates via IAA Leon Levy Digital Library",
+                "note": "Uses the exact Aramaic titles 'Son of God' and 'Son of the Most High' alongside Daniel 7:14's 'everlasting dominion' (compare Luke 1:32–35). Scholars still debate whether Col. I introduces a boastful foreign ruler or the deliverer himself, though Col. II clearly echoes Daniel 7's eternal kingdom.",
                 "url": "https://www.deadseascrolls.org.il/explore-the-archive/manuscript/4Q246-1"
               }
             ]
@@ -2571,14 +2684,22 @@
             "note": "Prayer for the promised Davidic king rooted in 2 Samuel 7, Isaiah 11:2–4, and Psalm 2:9.",
             "quotes": [
               {
+                "quote_id": "ps-sol-17-21",
                 "chapter": "Psalm 17:21–22 (23–25) — Raise Up Their King, the Son of David",
-                "quote": "Behold, O Lord, and raise up unto them their king, the son of David, At the time in the which Thou seest, O God, that he may reign over Israel Thy servant 24 (22) And gird him with strength, that he may shatter unrighteous rulers, 25 And that he may purge Jerusalem from nations that trample (her) down to destruction.",
+                "quote_type": "verbatim",
+                "quote": "Behold, O Lord, and raise up unto them their king, the son of David, At the time in the which Thou seest, O God, that he may reign over Israel Thy servant And gird him with strength, that he may shatter unrighteous rulers, And that he may purge Jerusalem from nations that trample (her) down to destruction.",
+                "translation": "G. Buchanan Gray (R. H. Charles edition, via Wesley Center for Applied Theology)",
+                "license": "Non-commercial scholarly use (Wesley Center)",
                 "note": "Demonstrates mainstream pre-Christian Jewish expectation of a righteous 'son of David' uniting 2 Samuel 7 and Psalm 2:9. It also explains why first-century crowds expected a conquering royal deliverer rather than a crucified Messiah.",
                 "url": "https://wesley.nnu.edu/sermons-essays-books/noncanonical-literature/noncanonical-literature-ot-pseudepigrapha/the-psalms-of-solomon/"
               },
               {
+                "quote_id": "ps-sol-17-31",
                 "chapter": "Psalm 17:31–32 (34–36) — Their King, the Anointed of the Lord",
-                "quote": "34 (31) So that nations shall come from the ends of the earth to see his glory, Bringing as gifts her sons who had fainted, 35 And to see the glory of the Lord, wherewith God hath glorified her. (32) And he (shall be) a righteous king, taught of God, over them, 36 And there shall be no unrighteousness in his days in their midst, For all shall be holy and their king the anointed of the Lord.",
+                "quote_type": "verbatim",
+                "quote": "So that nations shall come from the ends of the earth to see his glory, Bringing as gifts her sons who had fainted, And to see the glory of the Lord, wherewith God hath glorified her. And he (shall be) a righteous king, taught of God, over them, And there shall be no unrighteousness in his days in their midst, For all shall be holy and their king the anointed of the Lord.",
+                "translation": "G. Buchanan Gray (R. H. Charles edition, via Wesley Center for Applied Theology)",
+                "license": "Non-commercial scholarly use (Wesley Center)",
                 "note": "Explicitly calls the Davidic ruler 'the anointed of the Lord' (Christos Kyriou, cf. Luke 2:11) and echoes Isaiah 60's pilgrimage of the nations.",
                 "url": "https://wesley.nnu.edu/sermons-essays-books/noncanonical-literature/noncanonical-literature-ot-pseudepigrapha/the-psalms-of-solomon/"
               }
@@ -2595,20 +2716,32 @@
             "note": "Translated by R. H. Charles (1912) from Ethiopic manuscripts preserving Second Temple Jewish traditions.",
             "quotes": [
               {
+                "quote_id": "enoch-48-2-6",
                 "chapter": "1 Enoch 48:2–6 (Named Before Creation & Light of the Gentiles)",
+                "quote_type": "verbatim",
                 "quote": "2. And at that hour that Son of Man was named In the presence of the Lord of Spirits, And his name before the Head of Days. 3. Yea, before the sun and the signs were created, Before the stars of the heaven were made, His name was named before the Lord of Spirits. 4. He shall be a staff to the righteous whereon to stay themselves and not fall, And he shall be the light of the Gentiles, And the hope of those who are troubled of heart. 5. All who dwell on earth shall fall down and worship before him, And will praise and bless and celebrate with song the Lord of Spirits. 6. And for this reason hath he been chosen and hidden before Him, Before the creation of the world and for evermore.",
+                "translation": "R. H. Charles (1912)",
+                "license": "Public Domain",
                 "note": "Fuses Daniel 7:13 ('Son of Man'), Isaiah 49:6 ('light of the Gentiles'), and Psalm 72:11 (universal worship), showing pre-Christian Jewish synthesis of prophetic texts around a pre-existent Messiah.",
                 "url": "https://www.pseudepigrapha.com/pseudepigrapha/enoch.htm"
               },
               {
+                "quote_id": "enoch-49-1-4",
                 "chapter": "1 Enoch 49:1–4 (The Spirit of Isaiah 11 Resting on the Elect One)",
+                "quote_type": "verbatim",
                 "quote": "For wisdom is poured out like water, And glory faileth not before him for evermore. 2. For he is mighty in all the secrets of righteousness, And unrighteousness shall disappear as a shadow, And have no continuance; Because the Elect One standeth before the Lord of Spirits, And his glory is for ever and ever, And his might unto all generations. 3. And in him dwells the spirit of wisdom, And the spirit which gives insight, And the spirit of understanding and of might, And the spirit of those who have fallen asleep in righteousness. 4. And he shall judge the secret things, And none shall be able to utter a lying word before him; For he is the Elect One before the Lord of Spirits according to His good pleasure.",
+                "translation": "R. H. Charles (1912)",
+                "license": "Public Domain",
                 "note": "Directly echoes Isaiah 11:2 ('the spirit of wisdom... insight... understanding and of might') and applies it to the Messianic 'Elect One' (compare Luke 9:35; 23:35).",
                 "url": "https://www.pseudepigrapha.com/pseudepigrapha/enoch.htm"
               },
               {
+                "quote_id": "enoch-62-5-7",
                 "chapter": "1 Enoch 62:5–7 (The Son of Man on the Throne of Glory)",
+                "quote_type": "verbatim",
                 "quote": "5. And one portion of them shall look on the other, And they shall be terrified, And they shall be downcast of countenance, And pain shall seize them, When they see that Son of Man Sitting on the throne of his glory. 6. And the kings and the mighty and all who possess the earth shall bless and glorify and extol him who rules over all, who was hidden. 7. For from the beginning the Son of Man was hidden, And the Most High preserved him in the presence of His might, And revealed him to the elect.",
+                "translation": "R. H. Charles (1912)",
+                "license": "Public Domain",
                 "note": "Parallels Matthew 25:31 ('When the Son of Man comes in His glory... then He will sit on His glorious throne'), reflecting shared Second Temple Danielic expectations.",
                 "url": "https://www.pseudepigrapha.com/pseudepigrapha/enoch.htm"
               }
@@ -2625,8 +2758,12 @@
             "note": "Explains Zechariah 6:12 in LXX Greek ('Anatole' = Rising/Branch) as a pre-existent spiritual title.",
             "quotes": [
               {
+                "quote_id": "philo-conf-62",
                 "chapter": "Sections 62–63 (On Zechariah 6:12 — 'The Branch / Rising')",
+                "quote_type": "verbatim",
                 "quote": "(62) I have also heard of one of the companions of Moses having uttered such a speech as this: \"Behold, a man whose name is the East!\"{18}{#zec 6:12.} A very novel appellation indeed, if you consider it as spoken of a man who is compounded of body and soul; but if you look upon it as applied to that incorporeal being who in no respect differs from the divine image, you will then agree that the name of the east has been given to him with great felicity. (63) For the Father of the universe has caused him to spring up as the eldest son, whom, in another passage, he calls the firstborn; and he who is thus born, imitating the ways of his father, has formed such and such species, looking to his archetypal patterns.",
+                "translation": "C. D. Yonge (1854, via Early Jewish Writings)",
+                "license": "Public Domain",
                 "note": "Shows that even before the New Testament was written, a Jewish philosopher could read Zechariah 6:12 ('Branch/East') messianically and cosmically (compare Luke 1:78, 'the Rising/Sunrise [Anatole] from on high').",
                 "url": "https://www.earlyjewishwritings.com/text/philo/book15.html"
               }
@@ -2642,11 +2779,15 @@
         "works": {
           "Targum Onkelos on Genesis": {
             "date": "c. 1st–3rd Century AD",
-            "note": "Official Babylonian synagogue Targum on the Torah (Sefaria English rendering with Aramaic glosses in brackets).",
+            "note": "Official Babylonian synagogue Targum on the Torah (Metsudah English rendering with Aramaic glosses in brackets).",
             "quotes": [
               {
+                "quote_id": "onkelos-gen-49-10",
                 "chapter": "Genesis 49:10 (Until the Messiah Comes)",
+                "quote_type": "verbatim",
                 "quote": "The rod [of the ruler] will not depart from [the house of] Yehudah, nor a law-enforcer from between his feet [nor a scribe from his children's children forever], until Shiloh Comes [the Moshiach will come, for his is the kingship], and to him shall be an assembly of nations [nations will listen].",
+                "translation": "Metsudah Chumash, Metsudah Publications (2009, via Sefaria)",
+                "license": "CC-BY-NC",
                 "note": "Explicitly glosses the enigmatic Hebrew 'until Shiloh comes' (or 'to whom it belongs') as 'until the Messiah comes, whose is the kingdom,' confirming that early Judaism read Jacob's blessing on Judah as a messianic prophecy.",
                 "url": "https://www.sefaria.org/Onkelos_Genesis.49.10"
               }
@@ -2657,8 +2798,12 @@
             "note": "Balaam's oracle rendered directly as a messianic prophecy.",
             "quotes": [
               {
+                "quote_id": "onkelos-num-24-17",
                 "chapter": "Numbers 24:17 (The Star and Scepter as the Messiah)",
+                "quote_type": "verbatim",
                 "quote": "I see it but not now, I perceive it but not in the near future; a star [king] has gone forth from Yaakov, and a staff has arisen [the Moshiach will be magnified by] from Yisroel, which will smash the corners [kill the leaders] of Moav, and impale all of the sons of Sheis [will rule over mankind].",
+                "translation": "Metsudah Chumash, Metsudah Publications (2009, via Sefaria)",
+                "license": "CC-BY-NC",
                 "note": "Explains why first-century Jews (including Akiva during the Bar Kokhba revolt, 'Son of the Star') and Matthew 2:2 connected Balaam's 'star' and 'scepter' with the coming Messiah.",
                 "url": "https://www.sefaria.org/Onkelos_Numbers.24.17"
               }
@@ -2669,8 +2814,12 @@
             "note": "Palestinian Aramaic paraphrase expanding Genesis 3:15 eschatologically.",
             "quotes": [
               {
+                "quote_id": "tg-psjon-gen-3-15",
                 "chapter": "Genesis 3:15 (Healing in the Days of the King Messiah)",
+                "quote_type": "verbatim",
                 "quote": "And I will put enmity between thee and the woman, and between the seed of thy son, and the seed of her sons; and it shall be when the sons of the woman keep the commandments of the law, they will be prepared to smite thee upon thy head; but when they forsake the commandments of the law, thou wilt be ready to wound them in their heel. Nevertheless for them there shall be a medicine, but for thee there will be no medicine; and they shall make a remedy for the heel in the days of the King Meshiha.",
+                "translation": "J. W. Etheridge (1862, via Sefaria)",
+                "license": "Public Domain",
                 "note": "Shows that while Genesis 3:15's original Hebrew refers to ongoing conflict between humanity and serpents, ancient Jewish interpretation already read it eschatologically as culminating 'in the days of King Messiah.'",
                 "url": "https://www.sefaria.org/Targum_Jonathan_on_Genesis.3.15"
               }
@@ -2681,20 +2830,32 @@
             "note": "Official Babylonian synagogue Targum on the Prophets (MT versification: Isa 9:5 = English 9:6).",
             "quotes": [
               {
+                "quote_id": "tg-jon-isa-9-5",
                 "chapter": "Isaiah 9:5 [English 9:6] (The Child Named Messiah)",
+                "quote_type": "verbatim",
                 "quote": "The prophet said to the house of David, For unto us a child is born, unto us a son is given, and he has taken the law upon himself to keep it. His name is called from before Him who is wonderful in counsel, the mighty God who liveth to eternity — the Messiah whose peace shall be great upon us in his days.",
+                "translation": "C. W. H. Pauli, The Chaldee Paraphrase on the Prophet Isaiah (1871, revised via Sefaria)",
+                "license": "Public Domain",
                 "note": "Crucial nuance: Targum Jonathan explicitly identifies the royal child of Isaiah 9:6 as 'the Messiah,' but its Aramaic syntax makes God ('Him who is wonderful in counsel, the mighty God') the speaker who names the child 'the Messiah'—illustrating both early Jewish messianic consensus and how Christian and Rabbinic readings diverged on the divine titles.",
                 "url": "https://www.sefaria.org/Targum_Jonathan_on_Isaiah.9.5"
               },
               {
+                "quote_id": "tg-jon-isa-11-1",
                 "chapter": "Isaiah 11:1 (The Messiah From the Sons of Jesse)",
+                "quote_type": "verbatim",
                 "quote": "And a king shall come forth from the sons of Jesse, and from his children's children the Messiah shall be anointed.",
+                "translation": "London \"Chaldee Paraphrase\" (1871, via Sefaria)",
+                "license": "Public Domain",
                 "note": "Unambiguously identifies the 'shoot from the stump of Jesse' with the anointed King Messiah.",
                 "url": "https://www.sefaria.org/Targum_Jonathan_on_Isaiah.11.1"
               },
               {
+                "quote_id": "tg-jon-isa-52-13",
                 "chapter": "Isaiah 52:13 (My Servant the Messiah — With Ch. 53 Context)",
+                "quote_type": "verbatim",
                 "quote": "Behold, my servant the messiah shall prosper, he shall be exalted and extolled, and he shall be very strong.",
+                "translation": "London \"Chaldee Paraphrase\" (1871, via Sefaria)",
+                "license": "Public Domain",
                 "note": "Important caveat: Targum Jonathan explicitly identifies Isaiah's Servant in 52:13 as 'the Messiah' (refuting claims that Jewish tradition never saw an individual Messiah here). However, throughout Isaiah 53:3–12, the Targum systematically rewrites the suffering and humiliation so they fall upon Israel or the wicked nations while the Messiah triumphs militarily and prays for Israel's sins.",
                 "url": "https://www.sefaria.org/Targum_Jonathan_on_Isaiah.52.13"
               }
@@ -2713,14 +2874,22 @@
             "note": "Extended Rabbinic debate on the timing, character, and scriptural signs of the Messiah.",
             "quotes": [
               {
+                "quote_id": "talmud-sanhedrin-98a",
                 "chapter": "Sanhedrin 98a (Reconciling Daniel 7:13 'Clouds' and Zechariah 9:9 'Donkey')",
-                "quote": "Rabbi Alexandri says: Rabbi Yehoshua ben Levi raises a contradiction between two depictions of the coming of the Messiah. It is written: “There came with the clouds of heaven, one like unto a son of man…and there was given him dominion and glory and a kingdom…his dominion is an everlasting dominion” (Daniel 7:13–14). And it is written: “Behold, your king will come to you; he is just and victorious; lowly and riding upon a donkey and upon a colt, the foal of a donkey” (Zechariah 9:9). Rabbi Alexandri explains: If the Jewish people merit redemption, the Messiah will come in a miraculous manner with the clouds of heaven. If they do not merit redemption, the Messiah will come lowly and riding upon a donkey.",
+                "quote_type": "verbatim",
+                "quote": "Rabbi Alexandri says: Rabbi Yehoshua ben Levi raises a contradiction between two depictions of the coming of the Messiah. It is written: “There came with the clouds of heaven, one like unto a son of man… and there was given him dominion and glory and a kingdom…his dominion is an everlasting dominion” (Daniel 7:13–14). And it is written: “Behold, your king will come to you; he is just and victorious; lowly and riding upon a donkey and upon a colt, the foal of a donkey” (Zechariah 9:9). Rabbi Alexandri explains: If the Jewish people merit redemption, the Messiah will come in a miraculous manner with the clouds of heaven. If they do not merit redemption, the Messiah will come lowly and riding upon a donkey.",
+                "translation": "William Davidson Edition (via Sefaria)",
+                "license": "CC-BY-NC",
                 "note": "Proves two crucial points: (1) classical Rabbis applied both Daniel 7:13–14 and Zechariah 9:9 directly to the Messiah, and (2) they felt the tension between a glorious heavenly Son of Man and a humble king on a donkey—a tension Christian theology resolves across two comings.",
                 "url": "https://www.sefaria.org/Sanhedrin.98a"
               },
               {
+                "quote_id": "talmud-sanhedrin-98b",
                 "chapter": "Sanhedrin 98b (The 'Leper Scholar' and Isaiah 53:4)",
+                "quote_type": "verbatim",
                 "quote": "And the Rabbis say: The leper of the house of Rabbi Yehuda HaNasi is his name, as it is stated: “Indeed our illnesses he did bear and our pains he endured; yet we did esteem him injured, stricken by God, and afflicted” (Isaiah 53:4).",
+                "translation": "William Davidson Edition (via Sefaria)",
+                "license": "CC-BY-NC",
                 "note": "Shows that well before Rashi's 11th-century national-Israel interpretation, Talmudic rabbis cited Isaiah 53:4 directly as a description of the individual suffering Messiah.",
                 "url": "https://www.sefaria.org/Sanhedrin.98b"
               }
@@ -2731,8 +2900,12 @@
             "note": "Tannaitic discussion of Zechariah 12:10–12.",
             "quotes": [
               {
+                "quote_id": "talmud-sukkah-52a",
                 "chapter": "Sukkah 52a (Messiah ben Yosef Pierced — Zechariah 12:10)",
+                "quote_type": "verbatim",
                 "quote": "The Gemara answers: Rabbi Dosa and the Rabbis disagree concerning this matter. One said that this eulogy is for Messiah ben Yosef who was killed in the war of Gog from the land of Magog prior to the ultimate redemption with the coming of Messiah ben David. And one said that this eulogy is for the evil inclination that was killed. The Gemara asks: Granted, according to the one who said that the lament is for Messiah ben Yosef who was killed, this would be the meaning of that which is written in that context: “And they shall look unto Me because they have thrust him through; and they shall mourn for him, as one mourns for his only son” (Zechariah 12:10).",
+                "translation": "William Davidson Edition (via Sefaria)",
+                "license": "CC-BY-NC",
                 "note": "Demonstrates early Rabbinic recognition that Zechariah 12:10 speaks of a pierced, slain Messianic figure ('Messiah ben Yosef') mourned like an only son.",
                 "url": "https://www.sefaria.org/Sukkah.52a"
               }
@@ -2749,8 +2922,12 @@
             "note": "Homiletical commentary on the Book of Ruth applying Isaiah 53:5 to the Messiah's afflictions.",
             "quotes": [
               {
+                "quote_id": "ruth-rabbah-5-6",
                 "chapter": "Ruth Rabbah 5:6 (Vinegar, Afflictions, and Isaiah 53:5)",
+                "quote_type": "verbatim",
                 "quote": "Alternatively, it is referring to the messianic king. “Come here” – draw near to kingship. “Eat of the bread” – this is the bread of kingship. “Dip your loaf in the vinegar” – these are the afflictions, as it is stated: “He was pained by our transgressions” (Isaiah 53:5). “She sat beside [mitzad] the reapers” – his kingship is destined to be temporarily captured [litzod] from him, as it says: “I will gather all the nations to Jerusalem for the war and the city will be captured” (Zechariah 14:2).",
+                "translation": "The Sefaria Midrash Rabbah (2022, via Sefaria)",
+                "license": "CC-BY",
                 "note": "Explicitly applies Isaiah 53:5 ('pained/wounded by our transgressions') to the temporary afflictions of the Messianic King prior to his triumph.",
                 "url": "https://www.sefaria.org/Ruth_Rabbah.5.6"
               }
@@ -2761,8 +2938,12 @@
             "note": "Traditional aggadic narrative connecting the birth of the Messiah ('Menahem' / Comforter) with Bethlehem of Judah.",
             "quotes": [
               {
+                "quote_id": "lam-rabbah-1-51",
                 "chapter": "Lamentations Rabbah 1:51 (The Messiah Born in Bethlehem of Judah)",
-                "quote": "the redeemer of the Jews was born.’ He said to him: ‘What is his name?’ He said to him: ‘His name is Menaḥem.’ ‘What is his father’s name?’ He said to him: ‘Hezekiah.’ He said to him: ‘Where do they live?’ He said to him: ‘In Birat Arva, that is in Bethlehem of Judah.’",
+                "quote_type": "verbatim",
+                "quote": "He said to him: 'Harness your ox, tie your plow, as the redeemer of the Jews was born.' He said to him: 'What is his name?' He said to him: 'His name is Menaḥem.' 'What is his father's name?' He said to him: 'Hezekiah.' He said to him: 'Where do they live?' He said to him: 'In Birat Arva, that is in Bethlehem of Judah.'",
+                "translation": "The Sefaria Midrash Rabbah (2022, via Sefaria)",
+                "license": "CC-BY",
                 "note": "While an aggadic story linking the Messiah's birth to the day of the Temple's destruction, it preserves the established Jewish expectation (rooted in Micah 5:2) that the Messiah originates from Bethlehem of Judah.",
                 "url": "https://www.sefaria.org/Lamentations_Rabbah.1.51"
               }
@@ -2773,8 +2954,12 @@
             "note": "Synthesizes Exodus 4:22, Isaiah 52:13, Isaiah 42:1, Psalm 110:1, Psalm 2:7, and Daniel 7:13.",
             "quotes": [
               {
+                "quote_id": "midrash-tehillim-2-9",
                 "chapter": "Midrash Tehillim 2:9 (Psalm 2:7, Isaiah 52:13, Psalm 110:1 & Daniel 7:13)",
+                "quote_type": "verbatim",
                 "quote": "9. “I will tell of the decree” (Psalms 2:7). They have been declared, in the decree of the Torah, and the decrees of the Prophets and the Writings. In the decree of the Torah, “Israel is my firstborn son” (Exodus 4:22). In the decree of the Prophets, “Behold my servant will prosper; he will be exalted and elevated” (Isaiah 52:13). What is written next? “This is my servant whom I support; [my chosen one; the delight of my soul]” (Isaiah 42:1). In the Writings: “God said to my lord, [Sit at my right hand while I make your enemies into your footstools]” (Psalms 110:1). “God said to me, “You are My son”” (Psalms 2:7). And another [prooftext from the] Writings says, “behold, [one like a son of man came] with the clouds of heaven” (Daniel 7:13)",
+                "translation": "Sefaria Community Translation",
+                "license": "Sefaria Community Translation",
                 "note": "Remarkable cross-canonical synthesis uniting five core passages used in the New Testament—Isaiah 52:13, Isaiah 42:1, Psalm 110:1, Psalm 2:7, and Daniel 7:13—into a single Rabbinic messianic chain.",
                 "url": "https://www.sefaria.org/Midrash_Tehillim.2.9"
               }

@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { Chevron } from './Chevron.jsx';
 import { getSourceCount } from '../../utils/evidenceCounters.js';
 
@@ -14,9 +14,22 @@ const HighlightedQuote = ({ text = '', phrase }) => {
   ));
 };
 
-const SourceBlock = ({ sourceName, sData }) => {
+const SourceBlock = ({ sourceName, sData, autoExpandQuoteId = null }) => {
   const [isOpen, setIsOpen] = useState(false);
   const sourceCount = useMemo(() => getSourceCount(sData), [sData]);
+
+  const containsTargetQuote = useMemo(() => {
+    if (!autoExpandQuoteId) return false;
+    return Object.values(sData?.works || {}).some((work) =>
+      (work?.quotes || []).some((q) => q?.quote_id === autoExpandQuoteId)
+    );
+  }, [sData, autoExpandQuoteId]);
+
+  useEffect(() => {
+    if (containsTargetQuote) {
+      setIsOpen(true);
+    }
+  }, [containsTargetQuote]);
 
   return (
     <div className={`father-block ${isOpen ? 'is-expanded' : ''}`}>
@@ -64,10 +77,13 @@ const SourceBlock = ({ sourceName, sData }) => {
                       if (q?.url) window.open(q.url, '_blank', 'noopener,noreferrer');
                     };
                     const hasChapter = q?.chapter && q.chapter !== 'N/A';
+                    const isParaphrase = q?.quote_type === 'scholarly_paraphrase';
+                    const isTargeted = !!autoExpandQuoteId && q?.quote_id === autoExpandQuoteId;
                     return (
                       <div
                         key={q?.quote_id ?? idx}
-                        className="clean-verse-card"
+                        id={q?.quote_id ? `aj-${q.quote_id}` : undefined}
+                        className={`clean-verse-card${isTargeted ? ' is-targeted' : ''}`}
                         onClick={handleQuoteClick}
                         role={q?.url ? "button" : undefined}
                         tabIndex={q?.url ? 0 : undefined}
@@ -78,19 +94,33 @@ const SourceBlock = ({ sourceName, sData }) => {
                           }
                         } : undefined}
                       >
-                        {(hasChapter || q?.url) && (
+                        {(hasChapter || q?.url || isParaphrase) && (
                           <div className="verse-card-header">
                             <span className="verse-ref-pill">
                               {hasChapter ? q.chapter : 'Source'} {q?.url && <span className="ref-arrow">&gt;</span>}
                             </span>
+                            {isParaphrase && (
+                              <span className="quote-type-pill">Scholarly Summary</span>
+                            )}
                           </div>
                         )}
                         <p className="verse-card-text">
-                          "<HighlightedQuote text={q?.quote} phrase={q?.highlight_phrase} />"
+                          {isParaphrase ? (
+                            <HighlightedQuote text={q?.quote} phrase={q?.highlight_phrase} />
+                          ) : (
+                            <>
+                              "<HighlightedQuote text={q?.quote} phrase={q?.highlight_phrase} />"
+                            </>
+                          )}
                         </p>
                         {q?.note && (
                           <div className="verse-note-tooltip">
                             {q.note}
+                          </div>
+                        )}
+                        {(q?.translation || q?.license) && (
+                          <div className="quote-attribution-meta">
+                            {[q.translation, q.license].filter(Boolean).join(' · ')}
                           </div>
                         )}
                       </div>
