@@ -7,7 +7,7 @@ import { SourceBlock } from '../SourceBlock.jsx';
 import { ProphecyCard } from '../ProphecyCard.jsx';
 import { replaceUrl } from '../../../utils/url_history.js';
 
-export const PropheciesDedicatedView = ({ prophecies = [], ancientJudaism = null, verseTexts = {}, evidenceId = 'prophecies' }) => {
+export const PropheciesDedicatedView = ({ prophecies = [], ancientJudaism = null, verseTexts = {}, evidenceId = 'prophecies', typeDefinitions = null }) => {
   // Initialize deterministically for SSR; sync window.location.hash after hydration.
   const [activeTab, setActiveTab] = useState('Ranked');
   const [activeFilter, setActiveFilter] = useState('All');
@@ -323,11 +323,11 @@ export const PropheciesDedicatedView = ({ prophecies = [], ancientJudaism = null
           </ScrollableTrack>
         </div>
         {activeTab !== 'Ancient Judaism' &&
-          evidenceObj?.directionToLlm?.type_definitions?.['Direct Prediction'] &&
-          evidenceObj?.directionToLlm?.type_definitions?.['Typological Fulfillment'] && (
+          typeDefinitions?.['Direct Prediction'] &&
+          typeDefinitions?.['Typological Fulfillment'] && (
             <p className="prophecies-type-legend">
-              <strong>Direct Prediction:</strong> {evidenceObj.directionToLlm.type_definitions['Direct Prediction']}{' '}
-              <strong>Typological Fulfillment:</strong> {evidenceObj.directionToLlm.type_definitions['Typological Fulfillment']}
+              <strong>Direct Prediction:</strong> {typeDefinitions['Direct Prediction']}{' '}
+              <strong>Typological Fulfillment:</strong> {typeDefinitions['Typological Fulfillment']}
             </p>
           )}
         <div className={`feed-content-area ${activeTab !== 'Ancient Judaism' ? 'prophecies-feed' : ''}`}>

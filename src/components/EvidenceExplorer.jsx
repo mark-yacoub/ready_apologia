@@ -165,6 +165,7 @@ export default function EvidenceExplorer({ evidence = [], initialEvidenceId = nu
                     ancientJudaism={tData['Ancient Judaism']}
                     verseTexts={t.verseTexts}
                     evidenceId={tId}
+                    typeDefinitions={tData.directionToLlm?.type_definitions}
                   />
                 ) : tData.authorship_data ? (
                   <AuthorshipDedicatedView tData={tData} />
