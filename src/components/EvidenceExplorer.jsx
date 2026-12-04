@@ -94,7 +94,7 @@ export default function EvidenceExplorer({ evidence = [], initialEvidenceId = nu
   }, [evidenceOptions, evidenceSearch]);
 
   return (
-    <div className="evidence-explorer select-none">
+    <div className="evidence-explorer">
       {!isDedicatedPage && (
         <header className="explorer-header">
           <h1 className="explorer-title">Apologetics Evidence</h1>

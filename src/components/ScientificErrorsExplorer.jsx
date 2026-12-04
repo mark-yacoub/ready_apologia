@@ -158,7 +158,7 @@ export default function ScientificErrorsExplorer({ evidenceDropdownData = [], sc
   });
 
   return (
-    <div className="evidence-explorer select-none relative">
+    <div className="evidence-explorer relative">
       <nav className="breadcrumb-nav-bar" aria-label="Breadcrumb">
         <ol className="breadcrumb-list">
           <li className="breadcrumb-item">

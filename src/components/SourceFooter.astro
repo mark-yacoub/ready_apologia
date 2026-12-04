@@ -18,7 +18,7 @@ const { item } = Astro.props;
 ---
 
 {(item.father_id || item.meta_name || item.src) && (
-  <div class="card-footer-source-box select-none">
+  <div class="card-footer-source-box">
     {item.father_id ? (
       <div class="patristics-meta-box">
         <img src={item.father_icon} alt={item.father_name} class="father-icon" loading="lazy" decoding="async" />
