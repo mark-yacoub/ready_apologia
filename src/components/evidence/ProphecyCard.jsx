@@ -11,6 +11,8 @@ const ProphecyCard = ({ prophecy, verseTexts, isTargeted = false, onOpenAncientJ
   const ajWitnesses = prophecy.ancient_jewish_witness || [];
   const patWitnesses = prophecy.early_church_witness || [];
   const hasWitnesses = ajWitnesses.length > 0 || patWitnesses.length > 0;
+  const ecReading = prophecy.early_church_reading;
+  const hasEcReading = !!(ecReading?.summary);
 
   return (
     <div id={prophecy.id || undefined} className={`prophecy-card${isTargeted ? ' prophecy-card-targeted' : ''}`}>
@@ -86,7 +88,7 @@ const ProphecyCard = ({ prophecy, verseTexts, isTargeted = false, onOpenAncientJ
           </div>
         </div>
 
-        {(prophecy.textual_note || hasDiscussion || hasWitnesses) && (
+        {(prophecy.textual_note || hasDiscussion || hasEcReading || hasWitnesses) && (
           <div className="prophecy-disclosures">
             {prophecy.textual_note && (
               <details className="prophecy-disclosure">
@@ -117,6 +119,28 @@ const ProphecyCard = ({ prophecy, verseTexts, isTargeted = false, onOpenAncientJ
                       <p>{prophecy.scholarly_discussion.scholarly_evaluation}</p>
                     </div>
                   )}
+                </div>
+              </details>
+            )}
+
+            {hasEcReading && (
+              <details className="prophecy-disclosure">
+                <summary className="prophecy-disclosure-summary">
+                  <span>How the Early Church Read It</span>
+                </summary>
+                <div className="prophecy-disclosure-body">
+                  <p>{ecReading.summary}</p>
+                  {(ecReading.quotes || []).map((q, i) => (
+                    <figure className="prophecy-ec-quote" key={i}>
+                      <blockquote>{q.quote}</blockquote>
+                      <figcaption>
+                        {'— '}
+                        {q.father}
+                        {q.year ? ` (c. AD ${q.year})` : ''},{' '}
+                        <a href={q.url} target="_blank" rel="noopener noreferrer">{q.work}</a>
+                      </figcaption>
+                    </figure>
+                  ))}
                 </div>
               </details>
             )}

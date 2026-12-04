@@ -64,6 +64,20 @@ test('prophecies.json v2 schema, ranking, referential integrity, and attribution
       assert.ok(ajQuoteIds.has(w.quote_id), `dangling quote_id '${w.quote_id}' in ${p.id}`);
       assert.ok(typeof w.label === 'string' && w.label.trim().length > 0);
     });
+
+    if (p.early_church_reading) {
+      assert.ok(
+        typeof p.early_church_reading.summary === 'string' && p.early_church_reading.summary.trim().length > 0,
+        `missing early_church_reading.summary in ${p.id}`
+      );
+      assert.ok(Array.isArray(p.early_church_reading.quotes), `expected quotes array in ${p.id}`);
+      p.early_church_reading.quotes.forEach((q, qIdx) => {
+        assert.ok(typeof q.father === 'string' && q.father.trim().length > 0, `missing father on ${p.id}[${qIdx}]`);
+        assert.ok(typeof q.work === 'string' && q.work.trim().length > 0, `missing work on ${p.id}[${qIdx}]`);
+        assert.ok(typeof q.quote === 'string' && q.quote.trim().length > 0, `missing quote on ${p.id}[${qIdx}]`);
+        assert.ok(typeof q.url === 'string' && q.url.startsWith('https://'), `invalid url on ${p.id}[${qIdx}]`);
+      });
+    }
   });
 
   assert.equal(

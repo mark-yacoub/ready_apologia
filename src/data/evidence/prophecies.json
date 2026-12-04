@@ -40,9 +40,9 @@
   },
   "metadata": {
     "schema_version": "2.0",
-    "total_prophecies": 42,
+    "total_prophecies": 48,
     "direct_predictions": 10,
-    "typological_fulfillments": 32,
+    "typological_fulfillments": 38,
     "ancient_judaism_quotes": 18,
     "v1_original_count": 183,
     "v1_entries_pre_dropped": 92,
@@ -54,9 +54,9 @@
     "candidates_dropped_stage5": 0,
     "persona_redteam_rounds": 6,
     "persona_redteam_revisions": 90,
-    "candidates_dropped_stage6": 7,
-    "rebalance_rounds": 3,
-    "rebalance_revisions": 92
+    "candidates_dropped_stage6": 1,
+    "rebalance_rounds": 6,
+    "rebalance_revisions": 98
   },
   "name": "Fulfilled Old Testament Prophecies",
   "prophecies": [
@@ -85,8 +85,9 @@
       },
       "date": "Traditional: about 740–680 BC. Critical consensus: about 550–539 BC. Earliest manuscript: the Great Isaiah Scroll (1QIsaᵃ, about 125 BC).",
       "early_church_witness": [
-        "Clement of Rome, 1 Clement",
         "Justin Martyr, First Apology",
+        "Lactantius, The Divine Institutes",
+        "Clement of Rome, 1 Clement",
         "Justin Martyr, Dialogue with Trypho",
         "Origen of Alexandria, Against Celsus (Contra Celsum)",
         "Augustine of Hippo, Tractates on the Gospel of John"
@@ -162,7 +163,28 @@
       "textual_note": "Hebrew differs from Brenton's Septuagint. In 53:4, 'sicknesses' becomes 'sins' in Greek. In 53:8, 'stroke to them' (lāmô) becomes 'led to death' in Greek. In 53:9, Hebrew gives plural 'deaths,' Greek plural 'rich' for his death. The Great Isaiah Scroll (1QIsaᵃ, about 125 BC) reads singular 'his death' or 'burial mound' (bwmtw). In 53:10, 'crush him' becomes 'purge him,' and 'if his soul makes a guilt offering' becomes plural 'if you give an offering for sin' in Greek. Both keep 'see seed' ('your soul shall see a long-lived seed'). In 53:11, Greek adds 'light' against the Masoretic Text. The Great Isaiah Scroll agrees. Two Qumran copies (1QIsaᵇ and 4QIsaᵈ) agree.",
       "type": "Typological Fulfillment",
       "cuj_score": 80,
-      "rank": 1
+      "rank": 1,
+      "early_church_reading": {
+        "summary": "Second- to fifth-century writers, including Justin Martyr, Irenaeus, Origen, Lactantius, John Chrysostom, and Augustine, applied Isaiah 52:13–53:12 to Jesus's suffering, silence, atoning death, and exaltation. Justin and Lactantius cited it in Greco-Roman defenses and debates with Jewish critics to distinguish a humble first coming from a glorious return. Origen noted that Jewish scholars interpreted the servant as the whole nation of Israel. Following the Septuagint wording, Justin and Chrysostom explained the passage's past-tense verbs as prophetic declarations of future events.",
+        "quotes": [
+          {
+            "father": "Justin Martyr",
+            "work": "First Apology",
+            "quote": "But that, having become man for our sakes, He endured to suffer and to be dishonoured, and that He shall come again with glory, hear the prophecies which relate to this; they are these: Because they delivered His soul unto death, and He was numbered with the transgressors, He has borne the sin of many, and shall make intercession for the transgressors. For, behold, My Servant shall deal prudently, and shall be exalted, and shall be greatly extolled.",
+            "url": "https://www.newadvent.org/fathers/0126.htm",
+            "chunk_id": "0126_p03",
+            "year": 165
+          },
+          {
+            "father": "Lactantius",
+            "work": "The Divine Institutes",
+            "quote": "Likewise respecting His silence, which He perseveringly maintained even to His death, Isaiah thus spoke again: Isaiah 53:7 He was led as a sheep to the slaughter; and as a lamb before the shearer is dumb, so He opened not His mouth.",
+            "url": "https://www.newadvent.org/fathers/07014.htm",
+            "chunk_id": "07014_p03",
+            "year": 320
+          }
+        ]
+      }
     },
     {
       "ancient_jewish_witness": [],
@@ -177,6 +199,7 @@
       "date": "Traditional setting about 627–586 BC; critical scholars date it to the 6th–5th century BC. The Old Greek translation dates to about the second century BC. Fragmentary Qumran scrolls (4QJerᵃ and 4QJerᶜ) do not preserve verses 31–34.",
       "early_church_witness": [
         "Justin Martyr, Dialogue with Trypho",
+        "Tertullian of Carthage, Against Marcion",
         "Augustine of Hippo, On the Spirit and the Letter"
       ],
       "id": "jeremiah-31-31-34-new-covenant",
@@ -214,7 +237,28 @@
       "textual_note": "The Greek Septuagint places this passage at Jeremiah 38:31–34, not Hebrew 31:31–34. In verse 32, Masoretic Hebrew reads 'though I was a husband to them' (bāʿaltî), while the Septuagint reads 'I disregarded them' (ēmelēsa). In verse 33, Hebrew reads singular 'My Torah' (tôrātî), while the Septuagint reads plural 'My laws' (nomous). Hebrews 8:9–10 follows both Greek readings. Damage leaves verses 31–34 missing from two Qumran scrolls (4QJerᵃ and 4QJerᶜ). The word 'new' is absent from early copies of Mark 14:24 and Matthew 26:28. Codex Bezae and some Old Latin copies omit Luke 22:19b–20. However, 1 Corinthians 11:25 keeps 'new covenant' independently.",
       "type": "Direct Prediction",
       "cuj_score": 79,
-      "rank": 2
+      "rank": 2,
+      "early_church_reading": {
+        "summary": "Second- to fifth-century writers read Jeremiah 31:31–34 as predicting a new covenant established through Christ. In dialogue with a Jewish critic, Justin Martyr identified Christ himself as that new covenant drawing nations to God, while Cyprian compiled it as testimony of a new dispensation. Against Marcion and later Manichaeans, Tertullian, John Chrysostom, and Augustine argued that one God foretold both covenants. Augustine also linked the inward law to grace. Cyprian, Chrysostom, and Augustine echoed the Septuagint reading in Hebrews 8 that God disregarded or rejected covenant-breakers.",
+        "quotes": [
+          {
+            "father": "Justin Martyr",
+            "work": "Dialogue with Trypho",
+            "quote": "If, therefore, God proclaimed a new covenant which was to be instituted, and this for a light of the nations, we see and are persuaded that men approach God, leaving their idols and other unrighteousness, through the name of Him who was crucified, Jesus Christ, and abide by their confession even unto death, and maintain piety.",
+            "url": "https://www.newadvent.org/fathers/01282.htm",
+            "chunk_id": "01282_p01",
+            "year": 165
+          },
+          {
+            "father": "Tertullian of Carthage",
+            "work": "Against Marcion",
+            "quote": "Behold, the days come, says the Lord, that I will make a new covenant with the house of Jacob, and with the house of Judah; not according to the covenant that I made with their fathers in the day when I arrested their dispensation, in order to bring them out of the land of Egypt. He thus shows that the ancient covenant is temporary only, when He indicates its change; also when He promises that it shall be followed by an eternal one.",
+            "url": "https://www.newadvent.org/fathers/03124.htm",
+            "chunk_id": "03124_p01",
+            "year": 220
+          }
+        ]
+      }
     },
     {
       "ancient_jewish_witness": [
@@ -237,6 +281,8 @@
       },
       "date": "Traditional: about 740–700 BC. Many critical scholars date verse 10, and often verses 1–9, to the sixth or fifth century BC. Earliest manuscript: the Great Isaiah Scroll (1QIsaᵃ, about 125 BC).",
       "early_church_witness": [
+        "Tertullian of Carthage, Against Marcion",
+        "Lactantius, The Divine Institutes",
         "Justin Martyr, Dialogue with Trypho",
         "Irenaeus of Lyons, Against Heresies"
       ],
@@ -272,7 +318,28 @@
       "textual_note": "In verse 10, the Masoretic Text and the Great Isaiah Scroll (1QIsaᵃ, about 125 BC) read a 'banner' (nēs) for the peoples. There, nations come to 'inquire' of him. The Septuagint translation shown above instead reads 'arise to rule over the Gentiles; in him shall the Gentiles trust' (rendered 'hope' in Romans 15:12). In verse 1, Hebrew 'stump' (gēzaʿ) becomes Greek 'root' (rhiza). There, Hebrew 'branch' and 'bear fruit' become 'blossom' and 'come up' in Greek. In verse 2, Hebrew 'fear of the LORD' becomes 'godliness' in the Greek text. Combined with verse 3, that Greek wording yields seven gifts of the Spirit.",
       "type": "Direct Prediction",
       "cuj_score": 75,
-      "rank": 3
+      "rank": 3,
+      "early_church_reading": {
+        "summary": "Second- to fifth-century writers applied Isaiah 11:1–2 and 10 to Christ's Davidic descent, baptismal anointing, and rule over the nations. Justin Martyr answered Jewish questions about why Christ received the Spirit. Irenaeus tied that anointing to Jesus's humanity against Gnostic critics, while Tertullian read the rod as Mary and the flower as Christ against Marcion. Most used the Septuagint's sevenfold Spirit list, adding piety, and Lactantius cited verse 10 on rising to rule the nations. Theodoret rejected applying the text to Zerubbabel.",
+        "quotes": [
+          {
+            "father": "Tertullian of Carthage",
+            "work": "Against Marcion",
+            "quote": "In Him dwelt the fullness of the Spirit; therefore I acknowledge Him to be the rod of the stem of Jesse. His blooming flower shall be my Christ, upon whom has rested, according to Isaiah, the spirit of wisdom and understanding, the spirit of counsel and might, the spirit of knowledge and of piety, and of the fear of the Lord. Isaiah 11:1-2 Now to no man, except Christ, would the diversity of spiritual proofs suitably apply.",
+            "url": "https://www.newadvent.org/fathers/03123.htm",
+            "chunk_id": "03123_p02",
+            "year": 220
+          },
+          {
+            "father": "Lactantius",
+            "work": "The Divine Institutes",
+            "quote": "Both David himself and other prophets announced that of the house of this very David, Christ should be born according to the flesh. Thus it is written in Isaiah: Isaiah 11:10 And in that day there shall be a root of Jesse, and He who shall arise to rule over the nations, in Him shall the Gentiles trust; and His rest shall be glorious.",
+            "url": "https://www.newadvent.org/fathers/07014.htm",
+            "chunk_id": "07014_p02",
+            "year": 320
+          }
+        ]
+      }
     },
     {
       "ancient_jewish_witness": [
@@ -300,6 +367,7 @@
       "date": "Traditional: sixth century BC; critical consensus: about 167–164 BC (Maccabean crisis). Earliest copy: a Qumran Daniel scroll (4QDanᶜ, about 125–100 BC). Another scroll (4QDanᵃ, about 50 BC) preserves parts of chapter 7, though verses 13–14 are missing.",
       "early_church_witness": [
         "Justin Martyr, Dialogue with Trypho",
+        "Tertullian of Carthage, Against Marcion",
         "Irenaeus, Against Heresies",
         "Tertullian, Against Marcion"
       ],
@@ -335,7 +403,28 @@
       "textual_note": "The Aramaic phrase 'one like a human being' (kəbar ʾĕnāš) is indefinite, as is the matching Greek. Brenton's Septuagint capitalizes 'the Son of man', adding a definite title absent from both originals. The Masoretic Text and Theodotion (a later Greek revision) say the figure came 'up to' (ʿad; Greek heōs) the Ancient of Days, keeping two figures distinct. The surviving Old Greek manuscripts (Papyrus 967 and Codex 88) read 'as' (hōs) the Ancient of Days. The Syrohexapla, a Syriac version of the Old Greek, shares that wording, debated as a copyist slip or blending. Aramaic 'with' the clouds (Mark 14:62) becomes 'upon' in Old Greek (Matthew 24:30; 26:64).",
       "type": "Direct Prediction",
       "cuj_score": 73,
-      "rank": 4
+      "rank": 4,
+      "early_church_reading": {
+        "summary": "From the second through fourth centuries, Christian writers read Daniel 7:13–14 as prophecy of Christ's eternal reign. In debates with Jewish and Marcionite critics, Justin Martyr and Tertullian distinguished two comings, pairing a suffering Messiah with this glorious return. Hippolytus shared that future focus in prophetic treatises, while Lactantius also linked coming with clouds to the ascension. Later writers including Eusebius and Cyril of Jerusalem used these verses to defend Christ's unending kingdom.",
+        "quotes": [
+          {
+            "father": "Justin Martyr",
+            "work": "Dialogue with Trypho",
+            "quote": "But if so great a power is shown to have followed and to be still following the dispensation of His suffering, how great shall that be which shall follow His glorious advent! For He shall come on the clouds as the Son of man, so Daniel foretold, and His angels shall come with Him.",
+            "url": "https://www.newadvent.org/fathers/01283.htm",
+            "chunk_id": "01283_p01",
+            "year": 165
+          },
+          {
+            "father": "Tertullian of Carthage",
+            "work": "Against Marcion",
+            "quote": "Of this advent the same prophet says: Behold, one like the Son of man came with the clouds of heaven, and came to the Ancient of days; and they brought Him before Him, and there was given Him dominion and glory, and a kingdom, that all people, nations, and languages should serve Him. His dominion is an everlasting dominion, which shall not pass away; and His kingdom that which shall not be destroyed.",
+            "url": "https://www.newadvent.org/fathers/03123.htm",
+            "chunk_id": "03123_p01",
+            "year": 220
+          }
+        ]
+      }
     },
     {
       "ancient_jewish_witness": [
@@ -354,6 +443,8 @@
       },
       "date": "Traditional Davidic era (about 1000 BC); critical scholars date it as a pre-exilic royal psalm placed at the post-exilic Psalter's opening. Earliest witness is the Florilegium scroll (4Q174, late first century BC, verses 1–2). Two Dead Sea Psalms scrolls (11QPsᶜ and 3QPs, late first century BC to first century AD) preserve parts of verses 1–8.",
       "early_church_witness": [
+        "Justin Martyr, First Apology",
+        "Tertullian of Carthage, Against Marcion",
         "Justin Martyr, Dialogue with Trypho",
         "Augustine of Hippo, Expositions on the Book of Psalms"
       ],
@@ -394,7 +485,28 @@
       "textual_note": "Psalm 2 has no superscription naming David in either the Masoretic Hebrew text or the Greek Septuagint. In verse 2, Hebrew 'His anointed' (məšîḥô) is standard royal wording, rendered 'his Christ' in the Greek Septuagint. Also in verse 2, Hebrew 'take counsel together' (nôsədû) becomes 'gathered themselves together' in the Septuagint. In verse 9, Masoretic pointing reads 'break them' (tərōʿēm), while Brenton's Septuagint reads 'rule them' (reflecting tirʿēm, 'shepherd them'). Revelation 19:15 echoes that Greek reading. Two Qumran Psalms scrolls (11QPsᶜ and 3QPs) preserve parts of verses 1–8. Both closely match the traditional Hebrew text, but neither preserves verse 9.",
       "type": "Typological Fulfillment",
       "cuj_score": 73,
-      "rank": 5
+      "rank": 5,
+      "early_church_reading": {
+        "summary": "From the second century onward, writers read Psalm 2 as prophecy of Christ's trial and worldwide rule. Addressing Roman rulers, Justin Martyr joined Psalms 1 and 2, matching the conspirators to Herod and Pilate and following the Septuagint wording \"herd\" in verse 9. Tertullian used that same reading against Marcion. Later writers, including Origen, Methodius, Ambrose, and Augustine, differed on \"this day have I begotten you,\" tying it to Christ's eternal origin, birth, or baptism.",
+        "quotes": [
+          {
+            "father": "Justin Martyr",
+            "work": "First Apology",
+            "quote": "He foretold the conspiracy which was formed against Christ by Herod the king of the Jews, and the Jews themselves, and Pilate, who was your governor among them, with his soldiers; and how He should be believed on by men of every race; and how God calls Him His Son, and has declared that He will subdue all His enemies under Him",
+            "url": "https://www.newadvent.org/fathers/0126.htm",
+            "chunk_id": "0126_p02",
+            "year": 165
+          },
+          {
+            "father": "Tertullian of Carthage",
+            "work": "Against Marcion",
+            "quote": "And then He fulfilled all that had been written of His passion. At that time the heathen raged, and the people imagined vain things; the kings of the earth set themselves, and the rulers gathered themselves together against the Lord and against His Christ. The heathen were Pilate and the Romans; the people were the tribes of Israel; the kings were represented in Herod, and the rulers in the chief priests.",
+            "url": "https://www.newadvent.org/fathers/03124.htm",
+            "chunk_id": "03124_p11",
+            "year": 220
+          }
+        ]
+      }
     },
     {
       "ancient_jewish_witness": [
@@ -418,6 +530,7 @@
       "date": "Traditional: about 740–700 BC; critical consensus: about 538–515 BC (post-exilic). Earliest copy: the Great Isaiah Scroll (1QIsaᵃ, about 125 BC).",
       "early_church_witness": [
         "Irenaeus of Lyons, Against Heresies",
+        "Tertullian of Carthage, Against Marcion",
         "Athanasius the Apostolic, Four Discourses Against the Arians",
         "Augustine of Hippo, On the Trinity",
         "Cyril of Alexandria, Commentary on the Gospel of Luke"
@@ -454,7 +567,28 @@
       "textual_note": "In verse 1, the Masoretic Text and the Great Isaiah Scroll (1QIsaᵃ, about 125 BC) read 'opening or release to the prisoners' (pəqaḥ-qôaḥ). Brenton's Septuagint instead reads 'recovery of sight to the blind'. In verse 2, it softens Hebrew 'day of vengeance' (yôm nāqām) to 'day of recompence'. Luke 4:18–19 follows the Greek on blind sight and stops before verse 2b. Codex Sinaiticus and Codex Vaticanus omit 'heal the brokenhearted'. Codex Bezae also omits it, while Papyrus 75 has a gap here. Luke joins Isaiah 58:6 through the shared Greek word 'release' (aphesis), where Hebrew uses distinct nouns.",
       "type": "Typological Fulfillment",
       "cuj_score": 72,
-      "rank": 6
+      "rank": 6,
+      "early_church_reading": {
+        "summary": "From the second century onward, Christian writers cited Isaiah 61:1–2 with the Septuagint phrase about sight for the blind, echoing Luke 4:18. The Epistle of Barnabas linked it to Christ's new covenant. Against Gnostic and Marcionite critics, Irenaeus saw Father, Son, and Spirit in the anointing, while Tertullian tied these verses to the Beatitudes. Irenaeus also rejected a literal one-year ministry, reading \"the acceptable year\" as the gospel era. Fourth- and fifth-century writers tied this anointing to Christ's humanity.",
+        "quotes": [
+          {
+            "father": "Irenaeus of Lyons",
+            "work": "Against Heresies",
+            "quote": "For in the name of Christ is implied, He that anoints, He that is anointed, and the unction itself with which He is anointed. And it is the Father who anoints, but the Son who is anointed by the Spirit, who is the unction, as the Word declares by Isaiah, The Spirit of the Lord is upon me, because He has anointed me, Isaiah 61:1 — pointing out both the anointing Father, the anointed Son, and the unction, which is the Spirit.",
+            "url": "https://www.newadvent.org/fathers/0103318.htm",
+            "chunk_id": "0103_g022",
+            "year": 202
+          },
+          {
+            "father": "Tertullian of Carthage",
+            "work": "Against Marcion",
+            "quote": "Accordingly, He who began (His course) with consolation for the poor, and the humble, and the hungry, and the weeping, was at once eager to represent Himself as Him whom He had pointed out by the mouth of Isaiah: The Spirit of the Lord is upon me, because He has anointed me to preach good tidings unto the poor.",
+            "url": "https://www.newadvent.org/fathers/03124.htm",
+            "chunk_id": "03124_p03",
+            "year": 220
+          }
+        ]
+      }
     },
     {
       "ancient_jewish_witness": [
@@ -473,8 +607,9 @@
       },
       "date": "Traditional: about 520–480 BC (Zechariah). Critical consensus for chapters 9–14: 5th to 3rd century BC. The Greek Septuagint Minor Prophets dates to about the 2nd century BC, while the Nahal Hever Greek Minor Prophets scroll (8ḤevXIIgr) preserves 9:1–5.",
       "early_church_witness": [
-        "Justin Martyr, First Apology",
-        "Justin Martyr, Dialogue with Trypho"
+        "Justin Martyr, Dialogue with Trypho",
+        "Clement of Alexandria, The Instructor (Paedagogus)",
+        "Justin Martyr, First Apology"
       ],
       "id": "zechariah-9-9-humble-king-donkey",
       "mt_reference": "Zechariah 9:9",
@@ -507,7 +642,28 @@
       "textual_note": "Hebrew describes the king as 'saved' or 'vindicated' (nôšāʿ, a passive or reflexive form; NASB 'endowed with salvation'). By contrast, the Septuagint translation shown above uses an active form meaning 'saving' (sōzōn, rendered 'a Saviour'). Targum Jonathan (pārîq) and the Peshitta likewise render it actively. Hebrew 'afflicted' or 'poor' (ʿānî) becomes 'meek' in Greek. Also, Hebrew poetic parallelism ('a donkey, even a colt') appears as two joined nouns in Greek ('an ass, and a young foal'), paralleling Matthew's two-animal scene (21:2, 7). Mark 11 and Luke 19 do not quote this verse. Matthew and John both shorten it, omitting the 'righteous and saved' clause.",
       "type": "Direct Prediction",
       "cuj_score": 71,
-      "rank": 7
+      "rank": 7,
+      "early_church_reading": {
+        "summary": "From the second century onward, Christian writers cited Zechariah 9:9 as prophetic proof of Jesus' humble entry into Jerusalem. Justin Martyr used it in Roman and Jewish debates, accidentally naming Zephaniah in First Apology before correctly crediting Zechariah in Dialogue with Trypho. Irenaeus linked it to Christ's lowly first coming, while Justin and Clement of Alexandria read the donkey and colt symbolically. Origen noted wording differences among Matthew, John, and the Septuagint, acknowledged Jewish questions about verse 10, and preferred a spiritual reading.",
+        "quotes": [
+          {
+            "father": "Justin Martyr",
+            "work": "Dialogue with Trypho",
+            "quote": "Nay, it was prophesied by Zechariah, one of the twelve [prophets], that such would take place, in the following words: 'Rejoice greatly, daughter of Zion; shout, and declare, daughter of Jerusalem; behold, your King shall come to you, righteous, bringing salvation, meek, and lowly, riding on an ass, and the foal of an ass.'",
+            "url": "https://www.newadvent.org/fathers/01284.htm",
+            "chunk_id": "01284",
+            "year": 165
+          },
+          {
+            "father": "Clement of Alexandria",
+            "work": "The Instructor (Paedagogus)",
+            "quote": "Rejoice greatly, O daughter of Sion; tell aloud, O daughter of Jerusalem: behold, your King comes, just, meek, and bringing salvation; meek truly is He, and riding on a beast of burden, and a young colt. Zechariah 9:9; Genesis 49:11 It was not enough to have said colt alone, but He added to it also young, to show the youth of humanity in Christ, and the eternity of simplicity, which shall know no old age.",
+            "url": "https://www.newadvent.org/fathers/02091.htm",
+            "chunk_id": "02091_p01",
+            "year": 215
+          }
+        ]
+      }
     },
     {
       "ancient_jewish_witness": [
@@ -527,6 +683,7 @@
       "date": "Setting about 1000–970 BC (traditional); 7th–6th century BC redaction (critical consensus). Earliest partial witness to verses 12–14 is the Florilegium scroll (4Q174, about 50 BC–AD 25). The earliest Samuel scroll (4QSamᵇ, about 250 BC) does not preserve verses 12–16.",
       "early_church_witness": [
         "Justin Martyr, Dialogue with Trypho",
+        "Lactantius, The Divine Institutes",
         "Augustine of Hippo, City of God"
       ],
       "id": "2-samuel-7-12-16-davidic-covenant",
@@ -563,7 +720,28 @@
       "textual_note": "In verse 12, the Hebrew phrase 'from your body' (mimmēʿeyḵā) parallels Genesis 15:4's idiom for biological descent, matched by 'your own issue' in the Septuagint translation shown above. In verse 16, Masoretic Hebrew addresses David directly ('your house… your kingdom… your throne'). By contrast, the Septuagint uses third-person pronouns ('his house… his kingdom… his throne'), focusing on his descendant. Also in verse 16, Codex Leningradensis reads 'before you,' while Brenton's Septuagint reads 'before me' instead. Separately, 1 Chronicles 17:11–14 drops verse 14's sin-correction clause. The Florilegium scroll (4Q174, about 50 BC–AD 25) likewise abridges 2 Samuel 7:11c–14a, skipping parts of verse 12, the Temple line, and the sin clause.",
       "type": "Typological Fulfillment",
       "cuj_score": 70,
-      "rank": 8
+      "rank": 8,
+      "early_church_reading": {
+        "summary": "From the second to fourth centuries, writers cited Nathan's promise, located in Second Kings in Greek and Old Latin Bibles, in apologetic works and treatises addressed to Jewish readers. Justin Martyr, Cyprian, and Lactantius applied its eternal throne and sonship language to Christ, omitting verse 14's clause about iniquity. Justin echoed 1 Chronicles 17's parallel wording, while Lactantius argued Solomon's temporary reign and fallen temple fell short of the promise. Later, Augustine viewed Solomon as a foreshadowing figure and applied the discipline clause to sinful believers.",
+        "quotes": [
+          {
+            "father": "Justin Martyr",
+            "work": "Dialogue with Trypho",
+            "quote": "And Nathan likewise, speaking to David about Him, thus continued: 'I will be His Father, and He shall be my Son; and my mercy shall I not take away from Him, as I did from them that went before Him; and I will establish Him in my house, and in His kingdom forever.'",
+            "url": "https://www.newadvent.org/fathers/01288.htm",
+            "chunk_id": "01288_p01",
+            "year": 165
+          },
+          {
+            "father": "Lactantius",
+            "work": "The Divine Institutes",
+            "quote": "Besides, the reign of Solomon was not everlasting; for he reigned forty years. In the next place, Solomon was never called the son of God, but the son of David; and the house which he built was not firmly established, as the Church, which is the true temple of God, which does not consist of walls, but of the heart and faith of the men who believe in Him, and are called faithful.",
+            "url": "https://www.newadvent.org/fathers/07014.htm",
+            "chunk_id": "07014_p02",
+            "year": 320
+          }
+        ]
+      }
     },
     {
       "ancient_jewish_witness": [],
@@ -578,6 +756,7 @@
       "date": "Traditional and critical consensus: post-exilic Persian period, about 475–430 BC. Earliest surviving copy of Malachi 3:1: the Dead Sea Minor Prophets scroll (4QXIIᵃ, about 150–125 BC).",
       "early_church_witness": [
         "Irenaeus of Lyons, Against Heresies",
+        "Origen of Alexandria, Commentary on the Gospel of John",
         "Tertullian, Against Marcion",
         "Origen, Commentary on the Gospel of John",
         "Cyril of Alexandria, Commentary on the Gospel of John"
@@ -613,7 +792,28 @@
       "textual_note": "In Malachi 3:1, Hebrew reads 'will clear' (ûpinnâ), while the Septuagint translation shown above reads 'shall survey' instead. Both Hebrew 'before me' (ləpānāy) and the Greek use first person. The Gospels match Hebrew with 'will prepare,' yet shift 'before me' to 'ahead of you' and 'your way' via Exodus 23:20. Brenton's Septuagint translates 'angel of the covenant,' though Hebrew repeats the word 'messenger' (malʾāk). The Dead Sea Minor Prophets scroll (4QXIIᵃ, about 150–125 BC) opens verse 1 with 'therefore' (lākēn). Earliest Mark 1:2 copies (Codex Sinaiticus and Codex Vaticanus) read 'in Isaiah the prophet,' later changed to 'in the prophets' by scribes.",
       "type": "Direct Prediction",
       "cuj_score": 69,
-      "rank": 9
+      "rank": 9,
+      "early_church_reading": {
+        "summary": "Early Christian usage split between both halves of Malachi 3:1. In the late first century, 1 Clement quoted the sudden temple visit about God's swift fulfillment without explicitly naming Christ. Later, Irenaeus and Tertullian cited the messenger clause against Gnostic and Marcionite critics, arguing Israel's Creator sent John the Baptist ahead of Jesus. Origen asked whether this messenger was an incarnate angel, a view Cyril of Alexandria later rejected. Cyril of Jerusalem and Augustine divided verses 1 and 2 between Christ's two comings.",
+        "quotes": [
+          {
+            "father": "Irenaeus of Lyons",
+            "work": "Against Heresies",
+            "quote": "By what God, then, was John, the forerunner, who testifies of the Light, sent [into the world]? Truly it was by Him, of whom Gabriel is the angel, who also announced the glad tidings of his birth: [that God] who also had promised by the prophets that He would send His messenger before the face of His Son, Malachi 3:1 who should prepare His way, that is, that he should bear witness of that Light in the spirit and power of Elias.",
+            "url": "https://www.newadvent.org/fathers/0103311.htm",
+            "chunk_id": "0103_g018",
+            "year": 202
+          },
+          {
+            "father": "Origen of Alexandria",
+            "work": "Commentary on the Gospel of John",
+            "quote": "As we are now engaged with what is said of John, and are asking about his mission, I may take the opportunity to state the view which I entertain about him. We have read this prophecy about him, Behold, I send My messenger (angel) before Your face, who shall prepare Your way before You; and at this we ask if it can be one of the holy angels who is sent down on this ministry as forerunner of our Saviour.",
+            "url": "https://www.newadvent.org/fathers/101502.htm",
+            "chunk_id": "101502_p03",
+            "year": 254
+          }
+        ]
+      }
     },
     {
       "ancient_jewish_witness": [],
@@ -627,6 +827,8 @@
       },
       "date": "Traditional: about 1406 BC. Critical: late 7th to 5th century BC. Early witnesses include the Greek Septuagint (about 3rd century BC) and the Qumran Testimonia scroll (4Q175, about 100–75 BC).",
       "early_church_witness": [
+        "Clement of Alexandria, The Instructor (Paedagogus)",
+        "Cyprian of Carthage, Three Books of Testimonies Against the Jews",
         "Augustine of Hippo, Reply to Faustus the Manichaean (Contra Faustum)",
         "Augustine of Hippo, Tractates on the Gospel of John",
         "Irenaeus of Lyons, Against Heresies"
@@ -665,7 +867,28 @@
       "textual_note": "The Hebrew Masoretic Text and the Septuagint translation shown above largely agree. The Qumran Testimonia scroll (4Q175, about 100–75 BC) quotes verses 18–19, not verse 15, pairing them with Deuteronomy 5:28–29 in a harmonized pre-Samaritan sequence. In verse 15, Hebrew reads 'from your midst, from your brothers' (miqqirbĕkā mēʾaḥêkā). Verse 18 adds 'from the midst of their brothers' (miqqereb ʾăḥêhem), matching Deuteronomy 17:15's idiom for native Israelites. In verse 19, Hebrew reads 'I will require it,' while Greek reads 'I will take vengeance' instead. Acts 3:22–23 combines Septuagint verses 15 and 18 and substitutes Leviticus 23:29's harsher penalty ('utterly destroyed from among the people').",
       "type": "Typological Fulfillment",
       "cuj_score": 69,
-      "rank": 10
+      "rank": 10,
+      "early_church_reading": {
+        "summary": "From around AD 200 through the 5th century, Christian writers applied Moses's promise to Jesus in typology, proof-text collections for Jewish readers, and Gospel preaching. Reading the Septuagint, where Joshua shares the Greek name Jesus, Clement of Alexandria viewed Joshua as a shadow of Christ. Cyprian and Lactantius cited the verses to show Christ brought a new covenant requiring obedience. Later, Augustine answered Manichaean critics by noting Christ resembled Moses in his humanity, while Chrysostom and Cyril of Alexandria linked the passage to John's Gospel.",
+        "quotes": [
+          {
+            "father": "Clement of Alexandria",
+            "work": "The Instructor (Paedagogus)",
+            "quote": "A prophet, says he, like Me shall God raise up to you of your brethren, pointing out Jesus the Son of God, by an allusion to Jesus the son of Nun; for the name of Jesus predicted in the law was a shadow of Christ. He adds, therefore, consulting the advantage of the people, Him shall you hear; Deuteronomy 18:15 and, The man who will not hear that Prophet, Deuteronomy 18:19 him He threatens.",
+            "url": "https://www.newadvent.org/fathers/02091.htm",
+            "chunk_id": "02091_p03",
+            "year": 215
+          },
+          {
+            "father": "Cyprian of Carthage",
+            "work": "Three Books of Testimonies Against the Jews",
+            "quote": "And whosoever shall not hear whatsoever things that Prophet shall speak in my name, I will avenge it. Deuteronomy 18:18-19 Concerning whom also Christ says in the Gospel according to John: Search the Scriptures, in which you think you have eternal life. These are they which set forth testimony concerning me; and you will not come to me, that you might have life.",
+            "url": "https://www.newadvent.org/fathers/050712a.htm",
+            "chunk_id": "050712a",
+            "year": 258
+          }
+        ]
+      }
     },
     {
       "ancient_jewish_witness": [
@@ -685,8 +908,8 @@
       "date": "Traditional: about 740–700 BC. Critical scholars: eighth to sixth century BC. Earliest manuscripts: the Nahal Hever Greek scroll (8ḤevXIIgr, late first century BC to early first century AD) and the Wadi Murabba'at Hebrew scroll (MurXII, early second century AD).",
       "early_church_witness": [
         "Justin Martyr, First Apology",
-        "Justin Martyr, Dialogue with Trypho",
         "Origen of Alexandria, Against Celsus (Contra Celsum)",
+        "Justin Martyr, Dialogue with Trypho",
         "John Chrysostom, Homilies on the Gospel of Matthew"
       ],
       "id": "micah-5-2-bethlehem-ruler",
@@ -719,7 +942,28 @@
       "textual_note": "Hebrew Bibles and critical Septuagint editions number this verse Micah 5:1 rather than 5:2. The Qumran Minor Prophets scroll (4Q82) lacks this verse. The Nahal Hever Greek scroll (8ḤevXIIgr, late first century BC to early first century AD) preserves it. So does the Wadi Murabba'at Hebrew scroll (MurXII, early second century AD). Brenton's Septuagint renders 'from eternity,' whereas the Hebrew 'from ancient days' (mîmê ʿôlām) refers to historical antiquity (Micah 7:14, 20). Matthew 2:6 paraphrases freely, inverting 'too little' to 'by no means least' and shifting 'clans' (ʾalpê) to 'leaders' (ʾallûpê). It also omits 'from ancient days' and adds 2 Samuel 5:2.",
       "type": "Direct Prediction",
       "cuj_score": 67,
-      "rank": 11
+      "rank": 11,
+      "early_church_reading": {
+        "summary": "From the 2nd century onward, Christian apologists cited Micah 5:2 in debates with pagan and Jewish critics as proof of Jesus's birthplace. Justin Martyr used Matthew's wording (\"not the least\") and pointed to Roman census records. Origen blended Matthew with the Septuagint and noted a Bethlehem cave. Later, Jerome highlighted how Matthew differed from both the Hebrew and Septuagint (\"little\"). Fourth-century preachers cited the closing line for Christ's eternal origin, and John Chrysostom rejected applying it to Zerubbabel.",
+        "quotes": [
+          {
+            "father": "Justin Martyr",
+            "work": "First Apology",
+            "quote": "He spoke thus: And you, Bethlehem, the land of Judah, are not the least among the princes of Judah; for out of you shall come forth a Governor, who shall feed My people. Micah 5:2 Now there is a village in the land of the Jews, thirty-five stadia from Jerusalem, in which Jesus Christ was born, as you can ascertain also from the registers of the taxing made under Cyrenius, your first procurator in Judæa.",
+            "url": "https://www.newadvent.org/fathers/0126.htm",
+            "chunk_id": "0126_p02",
+            "year": 165
+          },
+          {
+            "father": "Origen of Alexandria",
+            "work": "Against Celsus (Contra Celsum)",
+            "quote": "Now the Scripture speaks, respecting the place of the Saviour's birth — that the Ruler was to come forth from Bethlehem — in the following manner: And you Bethlehem, house of Ephrata, are not the least among the thousands of Judah: for out of you shall He come forth unto Me who is to be Ruler in Israel; and His goings forth have been of old, from everlasting.",
+            "url": "https://www.newadvent.org/fathers/04161.htm",
+            "chunk_id": "04161_p04",
+            "year": 254
+          }
+        ]
+      }
     },
     {
       "ancient_jewish_witness": [
@@ -738,6 +982,7 @@
       },
       "date": "Traditional and critical consensus: about 585–571 BC (Babylonian exile). Earliest Ezekiel manuscripts include a Qumran copy (4QEzekᵃ, about 50 BC) and the Masada Ezekiel scroll (MasEzek, about 50–1 BC, starting at 35:11).",
       "early_church_witness": [
+        "Origen of Alexandria, Commentary on the Gospel of John",
         "Cyril of Alexandria, Commentary on the Gospel of John"
       ],
       "id": "ezekiel-34-23-24-one-shepherd-david",
@@ -758,13 +1003,26 @@
       "plain_english_hook": "Four centuries after King David died, Ezekiel promised God would raise up 'one shepherd,' his servant David. In John 10, Jesus claims the 'one shepherd' role, uniting his followers into one flock.",
       "scholarly_discussion": {
         "critical_objection": "Jewish and critical scholars note that Ezekiel 34:25–30 links this promise to unrealized physical peace, safety from wild beasts, and abundant harvests for reunited Israel. Later chapters depict a mortal prince (nāśîʾ) who offers a sin offering for himself (45:22) and has inheriting sons (46:16–18). Ezekiel never describes a dying shepherd gathering Gentiles, unlike John 10.",
-        "scholarly_evaluation": "While Ezekiel ties this mortal prince to earthly peace and later temple passages (45:22; 46:16–18), he wrote four centuries after David died promising a future Davidic shepherd. Using future Hebrew verbs, Ezekiel promises 'one shepherd' alongside God's own care (34:11–16). Mid-1st-century BC Psalms of Solomon 17:21–22 prays for a mortal conquering Davidic king to purge Jerusalem of Gentiles, adding shepherd imagery in 17:40. Post-New Testament debate in Babylonian Talmud Sanhedrin 98b reads this 'David' messianically, and Targum Jonathan keeps the title literally. John 10 pairs that role with a self-giving shepherd (10:11) and Gentile inclusion (10:16), while Christians reserve 34:25–30's earthly peace for the future. This shows a genuine future Davidic promise claimed in John; it does not by itself show fulfillment of Ezekiel's earthly reign."
+        "scholarly_evaluation": "Ezekiel ties this mortal prince to earthly peace and later passages (45:22, 46:16–18). Yet, four centuries after David died, Ezekiel uses future Hebrew verbs to promise 'one shepherd' alongside God's care (34:11–16). Mid-1st-century BC Psalms of Solomon 17:21–22 prays for a mortal conquering Davidic king to purge Jerusalem of Gentiles, adding shepherd imagery in 17:40. Later, Babylonian Talmud Sanhedrin 98b debates Jeremiah 30:9 and parallel Ezekiel 37:25, not 34:23–24. Rav reads Jeremiah's 'David' as 'another David' (the Messiah), while Abaye casts Ezekiel's 'My servant David' as King David serving as viceroy. Targum Jonathan retains 'My servant David' literally. John 10 applies 'one shepherd' to a dying shepherd (10:11) gathering Gentiles (10:16), while Christians defer 34:25–30's earthly peace. This shows a future Davidic promise claimed in John; it does not by itself show fulfillment of Ezekiel's earthly reign."
       },
       "short_title": "One Shepherd From David's Line",
       "textual_note": "No Dead Sea Scrolls manuscript preserves Ezekiel 34:23–24. A Dead Sea Scrolls Ezekiel copy (4QEzekᵃ, about 50 BC) covers other chapters, and the Masada Ezekiel scroll (MasEzek) begins at 35:11. In verse 23, the Masoretic Text and the Septuagint agree closely, though the Hebrew repeats the feeding verb twice. In verse 24, the Masoretic Text reads 'My servant David' (wĕʿabdî Dāwid), while Brenton's Septuagint omits 'My servant'. In verse 25, the Hebrew covenant 'with them' becomes 'with David' in the Septuagint. Both traditions call David 'prince' (Hebrew nāśîʾ; Greek archōn) rather than 'king'.",
       "type": "Direct Prediction",
       "cuj_score": 67,
-      "rank": 12
+      "rank": 12,
+      "early_church_reading": {
+        "summary": "Early writers often cited earlier verses of Ezekiel 34 on negligent shepherds, while direct references to verses 23–24 appear from the 3rd century onward. Commenting on John, Origen read \"David\" figuratively of Christ rather than as the deceased king returning. Later 4th- and 5th-century writers, including Ambrose, Augustine, and Cyril of Alexandria, expanded this in doctrinal debate and Gospel commentary. They explained that calling Christ \"servant\" reflects his human nature, with Cyril linking the shepherd to John 10.",
+        "quotes": [
+          {
+            "father": "Origen of Alexandria",
+            "work": "Commentary on the Gospel of John",
+            "quote": "David also is called Christ, as where Ezekiel in his prophecy to the shepherds adds as from the mouth of God: Ezekiel 34:23 I will raise up David my servant, who shall be their shepherd. For it is not the patriarch David who is to rise and be the shepherd of the saints, but Christ.",
+            "url": "https://www.newadvent.org/fathers/101501.htm",
+            "chunk_id": "101501_p02",
+            "year": 254
+          }
+        ]
+      }
     },
     {
       "ancient_jewish_witness": [],
@@ -778,8 +1036,9 @@
       },
       "date": "Traditional: about 1000–970 BC (Davidic). Critical: pre-exilic to post-exilic (English verses 27–31 often post-exilic). Earliest manuscripts: a Qumran Psalms scroll (4QPsᶠ, about 50 BC) and the Nahal Hever Psalms scroll (5/6ḤevPs, about AD 50–68).",
       "early_church_witness": [
-        "Justin Martyr, First Apology",
         "Justin Martyr, Dialogue with Trypho",
+        "Tertullian of Carthage, Against Marcion",
+        "Justin Martyr, First Apology",
         "Tertullian, Against Marcion",
         "Augustine of Hippo, Expositions on the Book of Psalms",
         "Augustine of Hippo, Tractates on the Gospel of John",
@@ -838,7 +1097,28 @@
       "textual_note": "Hebrew and standard Septuagint (Rahlfs) numbering count the title as verse 1. English 22:1, 7–8, 15–16, 18, and 22 equal Hebrew 22:2, 8–9, 16–17, 19, and 23 (verse 17 omitted). In verse 1, Hebrew reads 'words of my groaning' (šaʾăgātî), while the Greek Septuagint reads 'account of my transgressions' (paraptōmatōn). At verse 16, a Qumran Psalms scroll (4QPsᶠ, about 50 BC) breaks off. Most Hebrew manuscripts and the Targum read 'like a lion' (kaʾărî). The Nahal Hever Psalms scroll (5/6ḤevPs, about AD 50–68) has a debated form (kʾrw) with uncertain letters and grammar. Greek reads 'they dug' (ōryxan, not nail-piercing), rendered 'pierced' in Brenton's Septuagint.",
       "type": "Typological Fulfillment",
       "cuj_score": 66,
-      "rank": 13
+      "rank": 13,
+      "early_church_reading": {
+        "summary": "From the second century onward, Christian writers read Psalm 22 as a forecast of Jesus's crucifixion and vindication. In debate with Trypho, Justin Martyr expounded nearly the whole psalm, citing it as Psalm 21 in the Septuagint. He also used it in his First Apology. Tertullian appealed to its divided garments and pierced hands against Marcion. Both followed the Septuagint reading \"pierced\" in verse 16. Fourth- and fifth-century writers later explained the opening cry through Christ's humanity.",
+        "quotes": [
+          {
+            "father": "Justin Martyr",
+            "work": "Dialogue with Trypho",
+            "quote": "Now I will demonstrate to you that the whole Psalm refers thus to Christ, by the words which I shall again explain. What is said at first — 'O God, my God, attend to me: why have You forsaken me?' — announced from the beginning that which was to be said in the time of Christ. For when crucified, He spoke: 'O God, my God, why have You forsaken me?'",
+            "url": "https://www.newadvent.org/fathers/01287.htm",
+            "chunk_id": "01287_p01",
+            "year": 165
+          },
+          {
+            "father": "Tertullian of Carthage",
+            "work": "Against Marcion",
+            "quote": "Although His raiment was, without doubt, parted among the soldiers, and partly distributed by lot, yet Marcion has erased it all (from his Gospel), for he had his eye upon the Psalm: They parted my garments among them, and cast lots upon my vesture. You may as well take away the cross itself! But even then the Psalm is not silent concerning it: They pierced my hands and my feet.",
+            "url": "https://www.newadvent.org/fathers/03124.htm",
+            "chunk_id": "03124_p11",
+            "year": 220
+          }
+        ]
+      }
     },
     {
       "ancient_jewish_witness": [],
@@ -852,8 +1132,9 @@
       },
       "date": "Traditional: about 740–680 BC; critical consensus: about 545–539 BC (late exilic). Earliest copy: the Great Isaiah Scroll (1QIsaᵃ, about 125 BC).",
       "early_church_witness": [
-        "Epistle of Barnabas",
-        "Justin Martyr, Dialogue with Trypho"
+        "Justin Martyr, Dialogue with Trypho",
+        "Tertullian of Carthage, Against Praxeas",
+        "Epistle of Barnabas"
       ],
       "id": "isaiah-49-6-light-to-gentiles",
       "mt_reference": "Isaiah 49:6",
@@ -884,7 +1165,28 @@
       "textual_note": "The Masoretic Text and the Great Isaiah Scroll (1QIsaᵃ, about 125 BC) call restoring Israel 'too small a thing' (nāqēl). Brenton's Septuagint instead renders 'a great thing' and translates 'preserved ones' as 'dispersion'. It also adds 'for the covenant of a race', which is absent from the Hebrew text. Where Hebrew says 'that My salvation may be' (yĕšûʿātî), the Greek personalizes it as 'that you should be for salvation'. Acts 13:47 omits the first half of verse 6 and 'for the covenant of a race'. It keeps the personalized salvation line and reads 'placed' where Brenton's translation reads 'given'.",
       "type": "Typological Fulfillment",
       "cuj_score": 66,
-      "rank": 14
+      "rank": 14,
+      "early_church_reading": {
+        "summary": "Second- and third-century writers applied Isaiah 49:6 to Christ in different debates. Against Trypho, Justin Martyr argued that it refers to Gentile believers rather than converts to the Mosaic law. Against Praxeas, Tertullian used the Father's address to distinguish Father and Son, reading \"my Son\" instead of \"my servant.\" Origen connected it to John's true light and Christ's voluntary humility. All three followed the Septuagint wording \"a great thing\" rather than the Hebrew sense of too small a thing.",
+        "quotes": [
+          {
+            "father": "Justin Martyr",
+            "work": "Dialogue with Trypho",
+            "quote": "To us, therefore, it has been granted to hear, and to understand, and to be saved by this Christ, and to recognise all the [truths revealed] by the Father. Wherefore He said to Him: 'It is a great thing for You to be called my servant, to raise up the tribes of Jacob, and turn again the dispersed of Israel. I have appointed You for a light to the Gentiles, that You may be their salvation unto the end of the earth.'",
+            "url": "https://www.newadvent.org/fathers/01288.htm",
+            "chunk_id": "01288_p02",
+            "year": 165
+          },
+          {
+            "father": "Tertullian of Carthage",
+            "work": "Against Praxeas",
+            "quote": "Hear also what He says to the Son: Is it a great thing for You, that You should be called my Son to raise up the tribes of Jacob, and to restore the dispersed of Israel? I have given You for a light to the Gentiles, that You may be their salvation to the end of the earth.",
+            "url": "https://www.newadvent.org/fathers/0317.htm",
+            "chunk_id": "0317_p02",
+            "year": 220
+          }
+        ]
+      }
     },
     {
       "ancient_jewish_witness": [
@@ -903,6 +1205,8 @@
       },
       "date": "Traditional: about 1000 BC (David). Critical view: 10th–7th century BC pre-exilic royal psalm, with a minority proposing 5th–2nd century BC. Absent from surviving Dead Sea Scrolls (earliest Psalms scroll, 4QPsᵃ, is about 150 BC), though translated in Greek Septuagint Psalm 109 (about 2nd century BC).",
       "early_church_witness": [
+        "Justin Martyr, Dialogue with Trypho",
+        "Lactantius, The Divine Institutes",
         "1 Clement 36 (late 1st c., pre-Nicene)",
         "Justin Martyr, Dialogue with Trypho (2nd c., pre-Nicene)",
         "Tertullian, Against Marcion (early 3rd c., pre-Nicene)",
@@ -948,7 +1252,28 @@
       "textual_note": "In verse 1, Hebrew distinguishes God's name (YHWH) from 'to my lord' (laʾdōnî), a normal human-superior address unlike divine 'Lord' (ʾădōnāy). The Greek Septuagint (Psalm 109:1) uses one word, kyrios ('Lord'), for both. The Septuagint translation shown above capitalizes 'my Lord,' blurring that Hebrew contrast. In verse 4, archaic Hebrew permits 'a rightful king by my decree' alongside 'after the order of Melchizedek' (followed by the Greek). Verse 3 also differs sharply between Hebrew and Greek. Psalm 110 does not survive in the Dead Sea Scrolls, though the earliest Psalms scroll (4QPsᵃ, about 150 BC) predates Christianity.",
       "type": "Typological Fulfillment",
       "cuj_score": 65,
-      "rank": 15
+      "rank": 15,
+      "early_church_reading": {
+        "summary": "Early Christian writers cited Psalm 110 (numbered 109 in the Septuagint) for Christ's ascension, authority, and priesthood. In the second century, Justin Martyr argued against Trypho that its distinction between the speaking Lord and David's \"my Lord\" points to a second Lord besides the Creator. He also rejected applying it to Hezekiah, who was never an eternal priest like Melchizedek. Early in the fourth century, Lactantius cited both verses as proof of Christ's ascension and priesthood. Later writers drew on verse 1 in Trinitarian debates.",
+        "quotes": [
+          {
+            "father": "Justin Martyr",
+            "work": "Dialogue with Trypho",
+            "quote": "'The Lord has sworn, and will not repent,' it is said; and, 'You are a priest forever, after the order of Melchizedek,' with what follows and precedes. Not even you will venture to object that Hezekiah was either a priest, or is the everlasting priest of God; but that this is spoken of our Jesus, these expressions show.",
+            "url": "https://www.newadvent.org/fathers/01283.htm",
+            "chunk_id": "01283_p01",
+            "year": 165
+          },
+          {
+            "father": "Lactantius",
+            "work": "The Divine Institutes",
+            "quote": "But that Christ, after His passion and resurrection, was about to ascend to God the Father, David bore witness in these words in the cixth Psalm: The Lord said to my Lord, Sit at my right hand, until I make Your enemies Your footstool. Whom could this prophet, being himself a king, call his Lord, who sat at the right hand of God, but Christ the Son of God, who is King of kings and Lord of lords?",
+            "url": "https://www.newadvent.org/fathers/07014.htm",
+            "chunk_id": "07014_p02",
+            "year": 320
+          }
+        ]
+      }
     },
     {
       "ancient_jewish_witness": [],
@@ -962,8 +1287,9 @@
       },
       "date": "Traditional: late eighth century BC (Isaiah of Jerusalem); critical consensus: about 550–539 BC during the late Babylonian exile. Earliest manuscript: the Great Isaiah Scroll (1QIsaᵃ, about 125 BC).",
       "early_church_witness": [
-        "Justin Martyr, Dialogue with Trypho",
         "Irenaeus of Lyons, Against Heresies",
+        "Clement of Alexandria, Exhortation to the Heathen (Protrepticus)",
+        "Justin Martyr, Dialogue with Trypho",
         "Tertullian, Against Marcion",
         "Origen, Commentary on the Gospel of John"
       ],
@@ -1002,7 +1328,28 @@
       "textual_note": "In verse 3, Hebrew parallelism pairs 'in the wilderness' (bammidbār) with 'clear the way,' matching 'in the desert' (bāʿărābāh). The Masoretic Text and the Great Isaiah Scroll (1QIsaᵃ, about 125 BC) preserve this phrasing. The Greek Septuagint omits 'in the desert,' leaving the clause open to two readings. The Septuagint translation shown above and all four Gospels attach 'in the wilderness' to the crying voice. Mark 1:2–3 prefixes lines from Exodus 23:20 and Malachi 3:1 under Isaiah's name. The first three Gospels change 'our God' to 'his' in verse 3. In verse 5, the Septuagint replaces Hebrew 'together' with 'the salvation of God,' which Luke 3:6 quotes.",
       "type": "Typological Fulfillment",
       "cuj_score": 63,
-      "rank": 16
+      "rank": 16,
+      "early_church_reading": {
+        "summary": "Second- and third-century writers applied Isaiah 40:3–5 to John the Baptist preparing the way for Christ, using the Septuagint text. Justin Martyr cited it in debate with Jewish critics, while Irenaeus used it against Gnostics to show the Creator revealed his Word to all flesh. Clement of Alexandria drew on it when addressing Greek readers, and Cyprian listed it as testimony to Christ's divinity. Origen noted that the Gospels shorten Isaiah's wording, replacing 'of our God' with 'His.'",
+        "quotes": [
+          {
+            "father": "Irenaeus of Lyons",
+            "work": "Against Heresies",
+            "quote": "He preached to them, therefore, the repentance from wickedness, but he did not declare to them another God, besides Him who made the promise to Abraham; he, the forerunner of Christ, of whom Matthew again says, and Luke likewise, For this is he that was spoken of from the Lord by the prophet, The voice of one crying in the wilderness, Prepare the way of the Lord, make straight the paths of our God.",
+            "url": "https://www.newadvent.org/fathers/0103309.htm",
+            "chunk_id": "0103_g017",
+            "year": 202
+          },
+          {
+            "father": "Clement of Alexandria",
+            "work": "Exhortation to the Heathen (Protrepticus)",
+            "quote": "Who, then, is John? John 1:23 In a word, we may say, The beseeching voice of the Word crying in the wilderness. What do you cry, O voice? Tell us also. Make straight the paths of the Lord. Isaiah 40:3 John is the forerunner, and that voice the precursor of the Word; an inviting voice, preparing for salvation — a voice urging men on to the inheritance of the heavens, and through which the barren and the desolate is childless no more.",
+            "url": "https://www.newadvent.org/fathers/020801.htm",
+            "chunk_id": "020801",
+            "year": 215
+          }
+        ]
+      }
     },
     {
       "ancient_jewish_witness": [],
@@ -1017,6 +1364,7 @@
       "date": "Traditional: c. 450–430 BC; critical consensus: 5th c. BC, with MT 3:22–24 (Eng. 4:4–6) possibly added 4th c. BC (earliest MS: 4QXIIᵃ, c. 150–125 BC)",
       "early_church_witness": [
         "Justin Martyr, Dialogue with Trypho",
+        "Origen of Alexandria, Commentary on the Gospel of Matthew",
         "John Chrysostom, Homilies on the Gospel of Matthew"
       ],
       "id": "malachi-4-5-6-elijah-forerunner",
@@ -1046,7 +1394,28 @@
       "textual_note": "The Hebrew Masoretic Text has three chapters and numbers these verses Malachi 3:23–24 (English 4:5–6). The Dead Sea Minor Prophets scroll (4QXIIᵃ, about 150–125 BC) keeps that verse order, ending on Elijah. By contrast, Brenton's Septuagint follows the Greek order by placing the Moses verse last, likely avoiding an ending on judgment. In Greek, 'the prophet' becomes 'the Tishbite' (spelled 'Thesbite' by Brenton), and 'terrible' becomes 'glorious' (epiphanē). Hebrew 'children to their fathers' becomes 'a man to his neighbor' in the Septuagint. Hebrew 'curse of destruction' (ḥērem) becomes 'utterly' (ardēn, rendered 'grievously' by Brenton). Luke 1:17 paraphrases the second clause and omits the closing curse.",
       "type": "Typological Fulfillment",
       "cuj_score": 63,
-      "rank": 17
+      "rank": 17,
+      "early_church_reading": {
+        "summary": "Early Christian writers from the second through fourth centuries read Malachi 4:5–6 through a two-coming framework. In debate with Jewish critics, Justin Martyr (incidentally citing Zechariah) linked Elijah himself to Christ's second coming and Elijah's spirit to John the Baptist at the first. Against reincarnation claims, Tertullian and Origen likewise argued John came in Elijah's spirit and power, not his soul. Origen followed the Septuagint and expected Elijah's spirit before Christ's return, while Justin, Tertullian, and Chrysostom expected Elijah personally.",
+        "quotes": [
+          {
+            "father": "Justin Martyr",
+            "work": "Dialogue with Trypho",
+            "quote": "If therefore Scripture compels you to admit that two advents of Christ were predicted to take place — one in which He would appear suffering, and dishonoured, and without comeliness; but the other in which He would come glorious and Judge of all, as has been made manifest in many of the fore-cited passages — shall we not suppose that the word of God has proclaimed that Elijah shall be the precursor of the great and terrible day, that is, of His second advent?",
+            "url": "https://www.newadvent.org/fathers/01284.htm",
+            "chunk_id": "01284",
+            "year": 165
+          },
+          {
+            "father": "Origen of Alexandria",
+            "work": "Commentary on the Gospel of Matthew",
+            "quote": "And it seems to be indicated by these words, that Elijah was to prepare for the glorious coming of Christ by certain holy words and dispositions in their souls, those who had been made fittest for this, which those upon earth could not have endured, because of the excellency of the glory, unless they had been prepared before hand by Elijah.",
+            "url": "https://www.newadvent.org/fathers/101613.htm",
+            "chunk_id": "101613_p01",
+            "year": 254
+          }
+        ]
+      }
     },
     {
       "ancient_jewish_witness": [],
@@ -1060,6 +1429,8 @@
       },
       "date": "Anonymous psalm; traditional views span Davidic to post-exilic (c. 1000–400 BC); critical consensus: late pre-exilic or post-exilic (c. 6th–4th c. BC); earliest witnesses: LXX Psalter (2nd c. BC), 4QPsᵇ (late 1st c. BC–1st c. AD; v. 22 missing), 11QPsᵃ (c. 30–50 AD)",
       "early_church_witness": [
+        "Tertullian of Carthage, Against Marcion",
+        "Origen of Alexandria, Commentary on the Gospel of John",
         "Epistle of Barnabas",
         "Irenaeus, Against Heresies",
         "Tertullian, Against Marcion"
@@ -1101,7 +1472,28 @@
       "textual_note": "Numbered Psalm 117 in the Septuagint translation shown above and Psalm 118 in Hebrew Bibles, both texts agree closely across verses 22–26. The Cave 4 Psalms scroll (4QPsᵇ, late 1st century BC to 1st century AD) preserves verses 23–26, with verse 22 missing in a gap. The Great Psalms Scroll (11QPsᵃ, about AD 30–50) preserves verses 25–29 in a rearranged liturgical order. Mark 12:10–11 and Matthew 21:42 follow the Greek 'head of the corner' (kephalē gōnias). In Hebrew, 'Hosanna' means 'please save' (hōšîʿâ nāʾ, verse 25) and petitions God, while verse 26b adds the plural 'we bless you all' (bēraknûkem).",
       "type": "Typological Fulfillment",
       "cuj_score": 62,
-      "rank": 18
+      "rank": 18,
+      "early_church_reading": {
+        "summary": "Second- and third-century writers cited Psalm 118:22–26 (Psalm 117 in the Septuagint) to identify Christ as the rejected cornerstone. Against Gnostic and Marcionite opponents, Irenaeus and Tertullian used verse 22 to anchor Jesus's parable and Ephesians in Israel's Creator and Scriptures. In his commentary on John, Origen paired verses 22–23 with Matthew 21 and Acts 4 among Christ's scriptural titles. Cyprian likewise gathered verses 22–26 in proof-text collections for Jewish readers alongside Isaiah 28:16 as witness to Christ.",
+        "quotes": [
+          {
+            "father": "Tertullian of Carthage",
+            "work": "Against Marcion",
+            "quote": "He feared, no doubt, that our building was to stand in Christ upon the foundation of the ancient prophets, since the apostle himself never fails to build us up everywhere with (the words of) the prophets. For whence did he learn to call Christ the chief corner-stone, Ephesians 2:20 but from the figure given him in the Psalm: The stone which the builders rejected has become the head (stone) of the corner?",
+            "url": "https://www.newadvent.org/fathers/03125.htm",
+            "chunk_id": "03125_p06",
+            "year": 220
+          },
+          {
+            "father": "Origen of Alexandria",
+            "work": "Commentary on the Gospel of John",
+            "quote": "And in the Psalms our Lord is called the stone, as follows: The stone which the builders rejected is made the head of the corner. It is from the Lord, and it is wonderful in our eyes.",
+            "url": "https://www.newadvent.org/fathers/101501.htm",
+            "chunk_id": "101501_p02",
+            "year": 254
+          }
+        ]
+      }
     },
     {
       "ancient_jewish_witness": [
@@ -1120,6 +1512,8 @@
       },
       "date": "c. 740–681 BC (traditional) / 6th–5th c. BC (critical); earliest manuscript: the Great Isaiah Scroll (1QIsaᵃ, about 125 BC)",
       "early_church_witness": [
+        "Justin Martyr, First Apology",
+        "Tertullian of Carthage, On the Resurrection of the Flesh",
         "Justin Martyr, First Apology 48 (conflates Matt 11:5's lepers and dead into Isa 35:6; cites non-extant Acts of Pontius Pilate)",
         "Justin Martyr, Dialogue with Trypho 69"
       ],
@@ -1150,7 +1544,28 @@
       "textual_note": "The Great Isaiah Scroll (1QIsaᵃ, about 125 BC) and the Masoretic Text agree closely on these healing promises. Verse 4 differs noticeably in Greek. In second-person plural, the Masoretic Text reads 'vengeance will come' (nāqām yābōʾ) and 'the recompense of God,' promising he will save you. By contrast, Brenton's Septuagint translation shown above shifts to first-person plural, rendering 'our God renders judgment' (krisin) and 'save us' instead of vengeance. That wording softens Hebrew vengeance and recompense to judgment. In verse 6, Hebrew 'tongue of the mute will shout for joy' becomes 'stammerers shall speak plainly' in Greek.",
       "type": "Typological Fulfillment",
       "cuj_score": 62,
-      "rank": 19
+      "rank": 19,
+      "early_church_reading": {
+        "summary": "Second- and third-century Christian writers cited Isaiah 35:4–6 in imperial defense and Jewish dialogue to argue that Jesus's healings marked God's saving arrival. Justin Martyr blended lepers and the dead from Matthew 11:5 into Isaiah 35:6 and appealed to the non-extant Acts of Pontius Pilate. Justin, Irenaeus, and Origen reflected Septuagint wording about clear speech. Tertullian and Origen affirmed literal bodily cures alongside spiritual readings. Later fourth-century writers such as Athanasius pressed verse 4 as a sign of God coming in the flesh.",
+        "quotes": [
+          {
+            "father": "Justin Martyr",
+            "work": "First Apology",
+            "quote": "And that it was predicted that our Christ should heal all diseases and raise the dead, hear what was said. There are these words: At His coming the lame shall leap as an hart, and the tongue of the stammerer shall be clear speaking: the blind shall see, and the lepers shall be cleansed; and the dead shall rise, and walk about. Isaiah 35:6 And that He did those things, you can learn from the Acts of Pontius Pilate.",
+            "url": "https://www.newadvent.org/fathers/0126.htm",
+            "chunk_id": "0126_p03",
+            "year": 165
+          },
+          {
+            "father": "Tertullian of Carthage",
+            "work": "On the Resurrection of the Flesh",
+            "quote": "Not even of His mighty works have they used parabolic language. Or else, were not the eyes of the blind opened? Did not the tongue of the dumb recover speech? Isaiah 35:5 did not the relaxed hands and palsied knees become strong, and the lame leap as an hart? No doubt we are accustomed also to give a spiritual significance to these statements of prophecy, according to the analogy of the physical diseases which were healed by the Lord; but still they were all fulfilled literally",
+            "url": "https://www.newadvent.org/fathers/0316.htm",
+            "chunk_id": "0316_p02",
+            "year": 220
+          }
+        ]
+      }
     },
     {
       "ancient_jewish_witness": [],
@@ -1164,6 +1579,8 @@
       },
       "date": "Traditional: Mosaic; critical consensus: compiled c. 6th–5th c. BC; earliest witnesses: Septuagint (c. 3rd c. BC), Sirach 44:21 (c. 180 BC), and 4QGen-Exodᵃ (c. 125–100 BC, Gen 22:14 only)",
       "early_church_witness": [
+        "Irenaeus of Lyons, Against Heresies",
+        "Tertullian of Carthage, On the Flesh of Christ",
         "Justin Martyr, Dialogue with Trypho",
         "Irenaeus, Against Heresies"
       ],
@@ -1199,7 +1616,28 @@
       "textual_note": "Brenton's Septuagint merges Hebrew Genesis 22:15–16 into verse 15, shifting later verse numbers by one. As a result, the promise from Hebrew Genesis 22:18 appears at Genesis 22:17 in Brenton's Septuagint. A Dead Sea Scrolls copy (4QGen-Exodᵃ, about 125–100 BC) preserves only Genesis 22:14 from chapter 22. In the Masoretic Text, the Hebrew verbs in 12:3 (wĕnibrĕkû) and 22:18 (wĕhitbārăkû) allow a reflexive sense, 'bless themselves by'. The Septuagint translates both with a future passive verb (eneulogēthēsontai), 'shall be blessed'. Acts 3:25 and Galatians 3:8 echo that passive wording in composite quotations.",
       "type": "Typological Fulfillment",
       "cuj_score": 62,
-      "rank": 20
+      "rank": 20,
+      "early_church_reading": {
+        "summary": "From the second through fifth centuries, Christian writers read the Abrahamic blessing as passive, meaning all nations would be blessed. They often paired Genesis 12:3 with Genesis 22:18 through Acts 3:25 and Galatians 3, reflecting Septuagint wording. Irenaeus cited Peter's speech against Marcionite teaching to show one God fulfilled the promise in Jesus. Tertullian used Paul's singular offspring reading to defend Christ's real human flesh from Abraham. Justin Martyr, Cyprian, Eusebius, Chrysostom, and Augustine likewise applied these patriarchal promises to Gentile faith in Christ.",
+        "quotes": [
+          {
+            "father": "Irenaeus of Lyons",
+            "work": "Against Heresies",
+            "quote": "You are the children of the prophets, and of the covenant which God made with our fathers, saying unto Abraham, And in your seed shall all the kindreds of the earth be blessed. Unto you first, God, having raised up His Son, sent Him blessing you, that each may turn himself from his iniquities. Acts 3:12, etc. Peter, together with John, preached to them this plain message of glad tidings, that the promise which God made to the fathers had been fulfilled by Jesus",
+            "url": "https://www.newadvent.org/fathers/0103312.htm",
+            "chunk_id": "0103312",
+            "year": 202
+          },
+          {
+            "father": "Tertullian of Carthage",
+            "work": "On the Flesh of Christ",
+            "quote": "For, unfolding the promised blessing upon all nations in the person of Abraham, And in your seed shall all nations of the earth be blessed, he adds, He says not, And to seeds, as of many; but as of one, And to your seed, which is Christ. Galatians 3:8, 16 When we read and believe these things, what sort of flesh ought we, and can we, acknowledge in Christ? Surely none other than Abraham's, since Christ is the seed of Abraham",
+            "url": "https://www.newadvent.org/fathers/0315.htm",
+            "chunk_id": "0315_p03",
+            "year": 220
+          }
+        ]
+      }
     },
     {
       "ancient_jewish_witness": [
@@ -1218,10 +1656,12 @@
       },
       "date": "Hebrew numbering: Isaiah 9:5–6 (English and Greek: 9:6–7). Traditional and widely held critical view: about 735–701 BC, with some proposing late seventh-century or post-exilic dates. Earliest surviving copy: the Great Isaiah Scroll (1QIsaᵃ, column VIII, about 125 BC).",
       "early_church_witness": [
+        "Justin Martyr, First Apology",
+        "Origen of Alexandria, Commentary on the Gospel of John",
         "Justin Martyr, Dialogue with Trypho (2nd c., Old Greek 'Messenger of great counsel')",
         "Tertullian of Carthage, On the Flesh of Christ (early 3rd c., Old Greek/Latin 'Angel of great counsel')",
         "Athanasius the Apostolic, On Luke 10:22 and Matthew 11:27 (In Illud Omnia) (4th c., expanded LXX citing 'Mighty God')",
-        "Gregory of Nyssa, Against Eunomius (4th c., Nicene reception citing 'Mighty God')",
+        "Gregory of Nyssa, Against Eunomius (4th c., Nicene reception citing LXX 'Angel of mighty counsel' and 'Father of the age to come')",
         "Augustine of Hippo, Sermons on Selected Lessons of the New Testament (4th–5th c., post-Nicene reception)",
         "John Cassian, On the Incarnation of the Lord, Against Nestorius (5th c., post-Nicene reception)"
       ],
@@ -1254,10 +1694,31 @@
         "scholarly_evaluation": "Isaiah 9:6 may reflect an eighth-century birth with debated naming grammar, and no New Testament author quotes verse 6 directly. Yet verse 7 (Hebrew 9:6) uses a future verb ('will perform') for endless peace on David's throne, outstripping Hezekiah's mortal reign (reflected in Talmud Sanhedrin 94a). The Great Isaiah Scroll (1QIsaᵃ, about 125 BC) preserves the full Hebrew titles ('Mighty God' and 'Prince of Peace') before Christianity. Post-Christian Targum Jonathan (about 3rd–5th century AD) calls the child 'the Messiah,' though attributing the divine titles to God. Luke 1:32–33 echoes verse 7's endless throne rather than verse 6's titles, deferring global peace. This shows a pre-Christian promise of an endless Davidic reign echoed in Luke; it does not by itself show verse 6 requires a divine Messiah."
       },
       "short_title": "Royal Child on David's Endless Throne",
-      "textual_note": "Hebrew Bibles number English Isaiah 9:6–7 as 9:5–6. Hebrew uses completed-action verbs ('has been born') and active 'he called' (wayyiqrāʾ), allowing God to name the child instead of passive wording. The Great Isaiah Scroll (1QIsaᵃ, about 125 BC) preserves the full Hebrew titles, including 'Mighty God' (ʾēl gibbôr). By contrast, the Septuagint translation shown above (Codex Vaticanus) reads 'Messenger of great counsel,' omitting 'Mighty God,' which later Greek copies add. Earlier writers like Justin and Tertullian used the shorter Greek, while fourth-century writers cited the longer Hebrew-aligned text. In verse 7, Brenton's Septuagint prints 'seal' for Greek 'zeal' (zēlos).",
+      "textual_note": "Hebrew Bibles number English Isaiah 9:6–7 as 9:5–6. Hebrew uses completed-action verbs ('has been born') and active 'he called' (wayyiqrāʾ), allowing God to name the child instead of passive wording. The Great Isaiah Scroll (1QIsaᵃ, about 125 BC) preserves the full Hebrew titles, including 'Mighty God' (ʾēl gibbôr). By contrast, the Septuagint translation shown above (Codex Vaticanus) reads 'Messenger of great counsel,' omitting 'Mighty God,' which later Greek copies add. Earlier writers like Justin and Tertullian used the shorter Greek, while some fourth-century writers (such as Athanasius) cited the expanded Greek text with 'Mighty God.' In verse 7, Brenton's Septuagint prints 'seal' for Greek 'zeal' (zēlos).",
       "type": "Direct Prediction",
       "cuj_score": 61,
-      "rank": 21
+      "rank": 21,
+      "early_church_reading": {
+        "summary": "From the second century onward, Christian writers applied Isaiah 9:6–7 to Christ in apologetic, anti-Marcionite, and Trinitarian debates. Justin Martyr, Tertullian, and Origen read government on his shoulder as Christ bearing the cross. Textual traditions also differed. Those three cited the shorter Septuagint title, Messenger or Angel of great counsel. Tertullian explained this named an office, not an angelic nature. In the fourth century, Aphrahat and Athanasius joined Irenaeus in citing expanded titles, including Mighty God, to defend Christ's divinity.",
+        "quotes": [
+          {
+            "father": "Justin Martyr",
+            "work": "First Apology",
+            "quote": "And how Christ after He was born was to escape the notice of other men until He grew to man's estate, which also came to pass, hear what was foretold regarding this. There are the following predictions: — Unto us a child is born, and unto us a young man is given, and the government shall be upon His shoulders; Isaiah 9:6 which is significant of the power of the cross, for to it, when He was crucified, He applied His shoulders",
+            "url": "https://www.newadvent.org/fathers/0126.htm",
+            "chunk_id": "0126_p02",
+            "year": 165
+          },
+          {
+            "father": "Origen of Alexandria",
+            "work": "Commentary on the Gospel of John",
+            "quote": "For no one knows the Father save the Son, Matthew 11:27 and he to whomsoever the Son reveals Him, and inasmuch as He is the Word He is the Messenger of Great Counsel, Isaiah 9:5-6 who has the government upon His shoulders; for He entered on His kingdom by enduring the cross.",
+            "url": "https://www.newadvent.org/fathers/101501.htm",
+            "chunk_id": "101501_p04",
+            "year": 254
+          }
+        ]
+      }
     },
     {
       "ancient_jewish_witness": [],
@@ -1272,6 +1733,7 @@
       "date": "Traditional: ninth century BC. Critical consensus: fifth to fourth century BC. Earliest witnesses: the Greek Septuagint (second century BC) and the Wadi Murabba'at Minor Prophets scroll (MurXII, late first to early second century AD). Earlier Qumran scrolls (4QXIIᶜ, about 75 BC; 4QXIIᵍ, about 25 BC) lack this passage.",
       "early_church_witness": [
         "Justin Martyr, Dialogue with Trypho",
+        "Irenaeus of Lyons, Against Heresies",
         "Tertullian, Against Marcion"
       ],
       "id": "joel-2-28-32-outpouring-of-spirit",
@@ -1312,7 +1774,28 @@
       "textual_note": "The Masoretic Text and critical Septuagint number this oracle Joel 3:1–5 (English 2:28–32), ending chapter 2 at verse 27. The Wadi Murabba'at Minor Prophets scroll (MurXII, about AD 100) matches the Masoretic Text. The critical Septuagint adds 'of' ('of my Spirit'), renders 'awesome' (hannôrāʾ) as 'glorious', and reads 'those told good news' for 'survivors' (English 2:32b). It omits 'my' before 'servants' (English 2:29), though Brenton's Septuagint includes 'my' from later copies. Acts 2:17–21 shifts 'afterward' (ʾaḥărê-kēn) to 'in the last days', adds 'my', 'and they shall prophesy', and 'above/signs/below', swaps young and old, and stops before verse 32b. Justin (Dialogue 87) and Tertullian (Against Marcion 5.4) follow Acts.",
       "type": "Direct Prediction",
       "cuj_score": 61,
-      "rank": 22
+      "rank": 22,
+      "early_church_reading": {
+        "summary": "From the 2nd through 5th centuries, Christian writers tied Joel's promise to Pentecost and Christ. In debate with Jewish critics, Justin Martyr linked this outpouring to gifts given after Christ's ascension. Against Gnostic and Marcionite rivals, Irenaeus and Tertullian argued the Creator kept his own promise. Later writers like Cyril of Jerusalem, Chrysostom, and Augustine cited it in preaching and doctrine. Wording varied between the Septuagint's \"after this\" or \"after these things\" and Acts 2's \"in the last days.\"",
+        "quotes": [
+          {
+            "father": "Justin Martyr",
+            "work": "Dialogue with Trypho",
+            "quote": "I have already said, and do again say, that it had been prophesied that this would be done by Him after His ascension to heaven. It is accordingly said, 'He ascended on high, He led captivity captive, He gave gifts unto the sons of men.' And again, in another prophecy it is said: 'And it shall come to pass after this, I will pour out My Spirit on all flesh, and on My servants, and on My handmaids, and they shall prophesy.'",
+            "url": "https://www.newadvent.org/fathers/01286.htm",
+            "chunk_id": "01286_p02",
+            "year": 165
+          },
+          {
+            "father": "Irenaeus of Lyons",
+            "work": "Against Heresies",
+            "quote": "It shall come to pass in the last days, says God, I will pour out of my Spirit upon all flesh, and they shall prophesy. Joel 2:28 The God, therefore, who did promise by the prophet, that He would send His Spirit upon the whole human race, was He who did send; and God Himself is announced by Peter as having fulfilled His own promise.",
+            "url": "https://www.newadvent.org/fathers/0103312.htm",
+            "chunk_id": "0103312",
+            "year": 202
+          }
+        ]
+      }
     },
     {
       "ancient_jewish_witness": [
@@ -1331,6 +1814,8 @@
       },
       "date": "c. 1446–1406 BC (traditional) / archaic poetry c. 10th–8th c. BC, compiled c. 6th–5th c. BC (critical); earliest scrolls: Leviticus–Numbers (4QLev-Numᵃ, about 150 BC) and Testimonia (4Q175, about 100–75 BC)",
       "early_church_witness": [
+        "Justin Martyr, Dialogue with Trypho",
+        "Irenaeus of Lyons, Against Heresies",
         "Justin Martyr, Dialogue with Trypho 106",
         "Irenaeus, Against Heresies 3.9.2",
         "Origen, Against Celsus 1.59–60"
@@ -1359,7 +1844,28 @@
       "textual_note": "A Qumran Leviticus–Numbers scroll (4QLev-Numᵃ, about 150 BC) preserves Numbers, and the Testimonia scroll (4Q175, about 100–75 BC) quotes verses 15–17. In verse 17a, Hebrew reads 'I see him' and 'I behold him' as present vision. The Septuagint translation shown above shifts that to 'I will point to him' and 'I bless him' (critical Greek omits the second pronoun). In verse 17c, Hebrew pairs 'star' (kôkāb) with 'scepter' or 'tribe' (šēbeṭ), matching 4Q175. The Septuagint translates 'scepter' as 'a man' (anthrōpos). In verse 17d, Hebrew reads 'tear down,' whereas the Samaritan Pentateuch reads skull. Brenton's Septuagint translates that verb as 'spoil' instead.",
       "type": "Typological Fulfillment",
       "cuj_score": 59,
-      "rank": 23
+      "rank": 23,
+      "early_church_reading": {
+        "summary": "From the 2nd century onward, Christian writers read Balaam's oracle as pointing to Jesus' birth and Matthew's star. Justin Martyr cited it in debate with Jewish critics, though his First Apology blends it with Isaiah 11:1 under Isaiah's name. Irenaeus used it against Gnostic critics, while Origen answered pagan skepticism by proposing the Magi knew Balaam's prophecies. Instead of Hebrew \"scepter,\" early citations read \"leader\" (Justin, Irenaeus) or the Septuagint's \"man\" (Origen, Athanasius).",
+        "quotes": [
+          {
+            "father": "Justin Martyr",
+            "work": "Dialogue with Trypho",
+            "quote": "And that He should arise like a star from the seed of Abraham, Moses showed before hand when he thus said, 'A star shall arise from Jacob, and a leader from Israel;' Numbers 24:17 and another Scripture says, 'Behold a man; the East is His name.' Accordingly, when a star rose in heaven at the time of His birth, as is recorded in the memoirs of His apostles, the Magi from Arabia, recognising the sign by this, came and worshipped Him.",
+            "url": "https://www.newadvent.org/fathers/01287.htm",
+            "chunk_id": "01287_p02",
+            "year": 165
+          },
+          {
+            "father": "Irenaeus of Lyons",
+            "work": "Against Heresies",
+            "quote": "Therefore there is one and the same God, who was proclaimed by the prophets and announced by the Gospel; and His Son, who was of the fruit of David's body, that is, of the virgin of [the house of] David, and Emmanuel; whose star also Balaam thus prophesied: There shall come a star out of Jacob, and a leader shall rise in Israel. Numbers 24:17",
+            "url": "https://www.newadvent.org/fathers/0103309.htm",
+            "chunk_id": "0103_g017",
+            "year": 202
+          }
+        ]
+      }
     },
     {
       "ancient_jewish_witness": [],
@@ -1374,6 +1880,7 @@
       "date": "Traditional: c. 1446 or 1260s BC (Moses); modern critical consensus: compiled 6th–5th century BC from earlier and Priestly traditions; earliest MSS of vv. 5, 46: 4QpaleoGen-Exodˡ (c. 100–25 BC, Exod 12:5, 46) and 4QExodᶜ (c. 50–25 BC, v. 46; earliest Exodus MS overall is 4QExod-Levᶠ, c. 250 BC, preserving chs. 38–40); LXX c. 3rd century BC",
       "early_church_witness": [
         "Justin Martyr, Dialogue with Trypho",
+        "Origen of Alexandria, Commentary on the Gospel of John",
         "Melito of Sardis, On Pascha",
         "Irenaeus, Against Heresies"
       ],
@@ -1408,7 +1915,28 @@
       "textual_note": "The Masoretic Text and the Septuagint translation shown above agree closely on Exodus 12:5 and 46. A Paleo-Hebrew Genesis-Exodus scroll (4QpaleoGen-Exodˡ, about 100–25 BC) preserves both verses, and a Cave 4 Exodus scroll (4QExodᶜ, about 50–25 BC) preserves verse 46. In verse 5, Hebrew names a sheep or goat (śeh), and Greek reads 'complete' (probaton teleion). First Peter 1:19's 'spotless' (aspilos) is absent from the Greek Pentateuch. In verse 46, both Hebrew and Greek give an active plural eating command ('you shall not break'). John 19:36 switches to a passive singular future ('shall not be broken,' syntribēsetai), matching Greek Psalm 33:21 (English 34:20).",
       "type": "Typological Fulfillment",
       "cuj_score": 58,
-      "rank": 24
+      "rank": 24,
+      "early_church_reading": {
+        "summary": "From the 2nd century onward, Christian writers treated the Passover lamb as a type of Christ's sacrifice. Justin Martyr used its blood and roasting in debate with Jewish critics. Irenaeus and Tertullian applied the rite to Christ against Gnostic and Marcionite rivals. Writers also differed in which details they emphasized. Origen linked the unbroken bones to John's Gospel and read the meal spiritually. Cyprian applied the \"one house\" command to church unity, while Augustine read sheep and goats as righteous and wicked ancestors.",
+        "quotes": [
+          {
+            "father": "Justin Martyr",
+            "work": "Dialogue with Trypho",
+            "quote": "The mystery, then, of the lamb which God enjoined to be sacrificed as the passover, was a type of Christ; with whose blood, in proportion to their faith in Him, they anoint their houses, i.e., themselves, who believe in Him.",
+            "url": "https://www.newadvent.org/fathers/01283.htm",
+            "chunk_id": "01283_p01",
+            "year": 165
+          },
+          {
+            "father": "Origen of Alexandria",
+            "work": "Commentary on the Gospel of John",
+            "quote": "The sentence, A bone of it you shall not break, John appears to have made use of in his Gospel, as applying to the transactions connected with Christ, and connecting with them the occasion spoken of in the law when those eating the sheep are bidden not to break a bone of it.",
+            "url": "https://www.newadvent.org/fathers/101510.htm",
+            "chunk_id": "101510_p02",
+            "year": 254
+          }
+        ]
+      }
     },
     {
       "ancient_jewish_witness": [],
@@ -1422,10 +1950,10 @@
       },
       "date": "c. 15th–13th c. BC (traditional) / 10th–5th c. BC (critical, monarchic-era tribal poetry); LXX c. 3rd c. BC; 4Q252 c. 50 BC–AD 25",
       "early_church_witness": [
-        "Augustine of Hippo, Reply to Faustus the Manichaean (Contra Faustum)",
+        "Justin Martyr, Dialogue with Trypho",
         "Origen of Alexandria, De Principiis (On First Principles)",
-        "Justin Martyr, First Apology",
-        "Justin Martyr, Dialogue with Trypho"
+        "Augustine of Hippo, Reply to Faustus the Manichaean (Contra Faustum)",
+        "Justin Martyr, First Apology"
       ],
       "id": "genesis-49-10-scepter-of-judah",
       "mt_reference": "Genesis 49:10",
@@ -1459,7 +1987,28 @@
       "textual_note": "The traditional Hebrew name 'Shiloh' (šîlōh) is uncertain, allowing the place 'to Shiloh' (Joshua 18:1) or 'tribute to him' (šay lōh). Brenton's Septuagint follows the Greek reading of the shorter Hebrew spelling as 'whose it is' (šellōh), rendering 'things stored up for him' (variant: 'for whom it is stored'). Where the Masoretic Text has 'ruler's staff from between his feet,' the Greek Septuagint renders 'a prince from his loins,' sharpening dynastic descent. The Septuagint also renders Hebrew 'obedience' as 'expectation' here. The post-New Testament Targum Onkelos (3rd–5th century AD) is an interpretive Aramaic paraphrase adding a perpetual Torah scribe ('forever').",
       "type": "Typological Fulfillment",
       "cuj_score": 58,
-      "rank": 25
+      "rank": 25,
+      "early_church_reading": {
+        "summary": "From the second to fifth centuries, Justin Martyr, Origen, Athanasius, John Chrysostom, and Augustine cited Jacob's blessing in apologetics, debates with Jewish critics, and preaching as a sign of Christ's timing. Relying on Septuagint wording, they argued that native Jewish kingship ended around Jesus's era and that Gentile believers fulfilled the promised expectation of the nations. Justin also noted a Greek textual dispute over \"what is laid up\" versus \"he for whom it is laid up,\" while Origen answered appeals to a continuing Jewish ruler.",
+        "quotes": [
+          {
+            "father": "Justin Martyr",
+            "work": "Dialogue with Trypho",
+            "quote": "He speaks therefore in the passage relating to Judah: 'A prince shall not fail from Judah, nor a ruler from his thighs, till that which is laid up for him come; and He shall be the expectation of the nations.' Genesis 49:10 And it is plain that this was spoken not of Judah, but of Christ.",
+            "url": "https://www.newadvent.org/fathers/01288.htm",
+            "chunk_id": "01288_p01",
+            "year": 165
+          },
+          {
+            "father": "Origen of Alexandria",
+            "work": "De Principiis (On First Principles)",
+            "quote": "And since the prediction declares that the ruler shall not fail from Judah, and the leader from between his thighs, until what is reserved for Him shall come, it is manifest that He has come to whom (belongs) what is reserved — the expecta­tion of the Gentiles. And this is clear from the multitude of the heathen who have believed on God through Jesus Christ.",
+            "url": "https://www.newadvent.org/fathers/04124.htm",
+            "chunk_id": "04124_p02",
+            "year": 254
+          }
+        ]
+      }
     },
     {
       "ancient_jewish_witness": [],
@@ -1473,8 +2022,9 @@
       },
       "date": "Traditional: 8th c. BC (c. 740–680 BC); critical consensus: late exilic Deutero-Isaiah (c. 545–539 BC); earliest manuscript: Great Isaiah Scroll (1QIsaᵃ, c. 125 BC)",
       "early_church_witness": [
-        "Epistle of Barnabas",
         "Justin Martyr, Dialogue with Trypho",
+        "Tertullian of Carthage, Against Praxeas",
+        "Epistle of Barnabas",
         "Tertullian, Of Patience",
         "Tertullian, An Answer to the Jews"
       ],
@@ -1514,7 +2064,28 @@
       "textual_note": "In Isaiah 42:1, the Septuagint translation shown above inserts 'Jacob' and 'Israel'. Those names are absent from the Masoretic Text and the Great Isaiah Scroll (1QIsaᵃ, about 125 BC). Matthew 12:18 also leaves them out. In 42:3, both the Masoretic Text and the Septuagint read 'to truth'. Matthew 12:20 condenses verses 3–4 and reads 'to victory'. In 42:4, the Masoretic Text reads 'his law' (tôrātô), and the Great Isaiah Scroll reads 'his laws'. By contrast, the Septuagint reads 'in his name shall the Gentiles trust' (or 'hope'), which Matthew 12:21 adopts. Post-New Testament Targum Jonathan keeps 'his Torah' (ʾôrāytēh) in 42:4.",
       "type": "Typological Fulfillment",
       "cuj_score": 57,
-      "rank": 26
+      "rank": 26,
+      "early_church_reading": {
+        "summary": "From the second through fifth centuries, Christian writers read these verses of Jesus's gentle mission and covenant with the nations. In debate with Jewish critics, the Epistle of Barnabas and Justin Martyr cited verse 6 for Christ's covenant bringing light to Gentiles. Tertullian used the passage against Marcion and to distinguish Father and Son, alongside Lactantius and Ambrose. Tertullian echoed Matthew's \"my Son,\" while Justin and Augustine cited the Septuagint's \"Jacob\" and \"Israel,\" which Augustine noted the Hebrew lacks.",
+        "quotes": [
+          {
+            "father": "Justin Martyr",
+            "work": "Dialogue with Trypho",
+            "quote": "And again in other words He cries: 'I the Lord have called You in righteousness, and will hold Your hand, and will strengthen You, and will give You for a covenant of the people, for a light of the Gentiles, to open the eyes of the blind, to bring out the prisoners from their bonds.' Isaiah 42:6 These words, indeed, sirs, refer also to Christ, and concern the enlightened nations; or will you say again, He speaks to them of the law and the proselytes?",
+            "url": "https://www.newadvent.org/fathers/01288.htm",
+            "chunk_id": "01288_p02",
+            "year": 165
+          },
+          {
+            "father": "Tertullian of Carthage",
+            "work": "Against Praxeas",
+            "quote": "Hear, then, other utterances also of the Father concerning the Son by the mouth of Isaiah: Behold my Son, whom I have chosen; my beloved, in whom I am well pleased: I will put my Spirit upon Him, and He shall bring forth judgment to the Gentiles. Isaiah 42:1",
+            "url": "https://www.newadvent.org/fathers/0317.htm",
+            "chunk_id": "0317_p02",
+            "year": 220
+          }
+        ]
+      }
     },
     {
       "ancient_jewish_witness": [],
@@ -1528,9 +2099,10 @@
       },
       "date": "Traditional: c. 520–480 BC; critical consensus (Zech 9–14): 5th–3rd century BC (earliest manuscript with Zech 12 fragments: 4QXIIᵉ / 4Q80, c. 75–50 BC, fragmentary at v. 10; Old Greek LXX c. 2nd century BC)",
       "early_church_witness": [
+        "Irenaeus of Lyons, Against Heresies",
+        "Tertullian of Carthage, On the Resurrection of the Flesh",
         "Justin Martyr, First Apology",
         "Justin Martyr, Dialogue with Trypho",
-        "Irenaeus of Lyons, Against Heresies",
         "Tertullian, Against Marcion"
       ],
       "id": "zechariah-12-10-pierced-one",
@@ -1563,7 +2135,28 @@
       "textual_note": "The Hebrew Masoretic Text reads plural 'they pierced' (dāqārû), matching John 19:37. Later Greek translators Aquila and Theodotion also render the verb as 'pierced' here. Brenton's Septuagint reads 'they mocked' (katōrchēsanto), likely swapping two similar Hebrew letters or softening wording about God. It also replaces Hebrew 'only son' with 'beloved' in verse 10. A Dead Sea Minor Prophets scroll (4QXIIᵉ / 4Q80, about 75–50 BC) is fragmentary at verse 10. The Masoretic Text shifts from first-person 'on Me' (ʾēlay) to third-person 'for him' (ʿālāyw). Some medieval Hebrew manuscripts read 'on him,' while John 19:37 omits 'Me' entirely ('on whom they pierced').",
       "type": "Typological Fulfillment",
       "cuj_score": 56,
-      "rank": 27
+      "rank": 27,
+      "early_church_reading": {
+        "summary": "From the late second through fifth centuries, Christian writers cited Zechariah 12:10 in anti-heretical debate, apologetics, and instruction. Irenaeus, Tertullian, and Cyril of Jerusalem linked the verse to Christ's return, Lactantius grouped it with crucifixion prophecies, and Ambrose cited its opening clause on the Holy Spirit. Wordings differed: Irenaeus and Tertullian read third-person \"him,\" whereas Lactantius followed first-person \"me\" as the speaker. Jerome and Augustine later noted that the Septuagint reads \"mocked\" or \"insulted\" where the Hebrew reads \"pierced\" as in John.",
+        "quotes": [
+          {
+            "father": "Irenaeus of Lyons",
+            "work": "Against Heresies",
+            "quote": "For some of them, beholding Him in glory, saw His glorious life (conversationem) at the Father's right hand; others beheld Him coming on the clouds as the Son of man; Daniel 7:13 and those who declared regarding Him, They shall look on Him whom they have pierced, Zechariah 12:10 indicated His [second] advent, concerning which He Himself says, Do you think that when the Son of man comes, He shall find faith on the earth?",
+            "url": "https://www.newadvent.org/fathers/0103433.htm",
+            "chunk_id": "0103_g031",
+            "year": 202
+          },
+          {
+            "father": "Tertullian of Carthage",
+            "work": "On the Resurrection of the Flesh",
+            "quote": "Who has yet beheld Jesus descending from heaven in like manner as the apostles saw Him ascend, according to the appointment of the two angels? Acts 1:11 Up to the present moment they have not, tribe by tribe, smitten their breasts, looking on Him whom they pierced.",
+            "url": "https://www.newadvent.org/fathers/0316.htm",
+            "chunk_id": "0316_p03",
+            "year": 220
+          }
+        ]
+      }
     },
     {
       "ancient_jewish_witness": [],
@@ -1577,6 +2170,7 @@
       },
       "date": "Traditional: about 1446–1406 BC. Critical consensus: sixth to fifth century BC. For the book of Leviticus, the earliest Hebrew copy is a Qumran Exodus–Leviticus scroll (4QExod-Levᶠ, about 250 BC, preserving only parts of Exodus 38–40 and Leviticus 1–2). For this passage, the earliest Hebrew witness is a Qumran Leviticus–Numbers scroll (4QLev-Numᵃ, about 150 BC, from verse 15). A Qumran Aramaic scroll (4QtgLev, second century BC) preserves verses 12–15 and 18–21 of chapter 16.",
       "early_church_witness": [
+        "John Chrysostom, Homilies on the Epistle to the Hebrews",
         "Origen, Homilies on Leviticus"
       ],
       "id": "leviticus-16-day-of-atonement",
@@ -1606,7 +2200,20 @@
       "textual_note": "The Masoretic Text and the Septuagint agree closely in Leviticus 16:14–16. A Qumran Leviticus–Numbers scroll (4QLev-Numᵃ, about 150 BC) supports the text from verse 15, and a Qumran Aramaic scroll (4QtgLev, second century BC) covers verses 12–15. Hebrew 'atonement cover' (kappōret) becomes Greek 'place of propitiation' (hilastērion), rendered 'mercy-seat' in the Septuagint translation shown above. Hebrew 'bull' becomes Greek 'calf', echoed in Hebrews 9:12, though Hebrews uses another Greek term for 'goat'. Hebrews 9:12 also combines and reverses the bull-then-goat order of Leviticus 16:14–15 into 'goats and calves'. Verses 29 and 34 call the rite a 'permanent statute' (ḥuqqat ʿôlām).",
       "type": "Typological Fulfillment",
       "cuj_score": 55,
-      "rank": 28
+      "rank": 28,
+      "early_church_reading": {
+        "summary": "Second- and third-century writers in this corpus apply neighboring Leviticus 16 details to Christ. Justin Martyr and Tertullian cite the two goats in apologetic debate, while Clement of Alexandria reads the linen robe allegorically. Direct commentary here on the annual blood entry appears later, mediated through Hebrews 9. In homilies preached around AD 400, John Chrysostom uses this canonical typology to contrast repeated animal blood with Christ's single self-offering as priest and victim.",
+        "quotes": [
+          {
+            "father": "John Chrysostom",
+            "work": "Homilies on the Epistle to the Hebrews",
+            "quote": "Nor yet that He should offer Himself often, as the High Priest enters into the Holy place every year with blood of others. Seest Thou how many are the differences? The often for the once; the blood of others, for His own. Great is the distance. He is Himself then both victim and Priest and sacrifice.",
+            "url": "https://www.newadvent.org/fathers/240217.htm",
+            "chunk_id": "2402_g016",
+            "year": 407
+          }
+        ]
+      }
     },
     {
       "ancient_jewish_witness": [],
@@ -1620,6 +2227,7 @@
       },
       "date": "Traditional: Davidic, about 1000 BC. Critical consensus: 9th–5th century BC (Hebrew 41:10). Septuagint Psalter: about 2nd century BC. Echoed in the Thanksgiving Hymns (1QHᵃ, about 1st century BC). Earliest full Greek copies: Codex Vaticanus and Codex Sinaiticus (4th century AD).",
       "early_church_witness": [
+        "Tertullian of Carthage, Against Marcion",
         "Origen, Commentary on the Gospel of John",
         "Augustine of Hippo, City of God"
       ],
@@ -1646,7 +2254,20 @@
       "textual_note": "Counting the psalm heading as verse 1 shifts the numbering. English Psalm 41:9 is Masoretic Hebrew 41:10, Rahlfs Septuagint 40:10, and Brenton's Septuagint 40:9 shown above. Masoretic 41:9 is the preceding line ('a vile thing is poured out upon him'). Although the Septuagint translation shown above reads idiomatically, its Greek literally says 'magnified tripping' (emegalynen pternismon). John 13:18 renders 'heel' (pternan) closer to Hebrew 'heel' (ʿāqēb) than the Septuagint noun for tripping. John also uses 'lifted up' (epēren) instead of 'magnified,' and substitutes a vivid eating verb (trōgōn) for the standard Greek verb (esthiōn).",
       "type": "Typological Fulfillment",
       "cuj_score": 55,
-      "rank": 29
+      "rank": 29,
+      "early_church_reading": {
+        "summary": "Early Christians read this psalm of Judas's betrayal following John 13:18. In the early third century, Tertullian cited it as prophetic proof against Marcion to show that Jesus fulfilled the Creator's Scriptures. Later fourth- and fifth-century writers, including John Chrysostom, Rufinus, and Augustine, used it in preaching, catechetical teaching, and apologetic works. Readers also noted textual details: Augustine used the Latin phrasing \"enlarged the heel\" and assigned \"in whom I trusted\" to the disciples rather than to Jesus personally.",
+        "quotes": [
+          {
+            "father": "Tertullian of Carthage",
+            "work": "Against Marcion",
+            "quote": "He might also have been betrayed by any stranger, did I not find that even here too He fulfilled a Psalm: He who ate bread with me has lifted up his heel against me.",
+            "url": "https://www.newadvent.org/fathers/03124.htm",
+            "chunk_id": "03124_p11",
+            "year": 220
+          }
+        ]
+      }
     },
     {
       "ancient_jewish_witness": [],
@@ -1659,7 +2280,9 @@
         "universal_canonical_weight_20": 10
       },
       "date": "Traditional: reign of Zedekiah (about 597–586 BC); critical scholars debate a pre-586 core versus exilic or post-exilic editing. Earliest witness to this passage: the Greek Septuagint (second century BC).",
-      "early_church_witness": [],
+      "early_church_witness": [
+        "Augustine of Hippo, City of God"
+      ],
       "id": "jeremiah-23-5-6-righteous-branch",
       "mt_reference": "Jeremiah 23:5–6",
       "name": "A Righteous Davidic Branch Executing Justice and Righteousness",
@@ -1691,7 +2314,20 @@
       "textual_note": "In verse 6, the Hebrew verb 'call' (yiqrəʾô) allows two readings. It can be passive ('he will be called: The LORD our righteousness') or take the LORD as subject ('the LORD will call him: Our Righteousness'). The Greek Septuagint likewise makes the Lord the subject and renders the name Iōsedek ('Josedec'). Because the Septuagint places verses 7–8 after verse 40, verse 9's heading ('among the prophets') attaches to verse 6 in the Septuagint translation shown above. Two Dead Sea Scrolls fragments of Jeremiah (4QJerᵇ and 4QJerᵈ) confirm that the shorter Septuagint reflects an earlier Hebrew edition, which omits the parallel in Jeremiah 33:14–26.",
       "type": "Direct Prediction",
       "cuj_score": 53,
-      "rank": 30
+      "rank": 30,
+      "early_church_reading": {
+        "summary": "No verified pre-Nicene citation of Jeremiah 23:5–6 appears in this corpus; a similar passage in Irenaeus quotes the restoration promise of verses 7–8 instead. The extant witness here comes later, in the early fifth century, when Augustine cites verses 5–6 in City of God as direct prophetic proof of Christ. Defending Christianity against pagan criticism, he places it among Jeremiah's messianic predictions, rendering the text as \"a righteous shoot\" and \"Our righteous Lord.\"",
+        "quotes": [
+          {
+            "father": "Augustine of Hippo",
+            "work": "City of God",
+            "quote": "Again the same prophet says concerning Him, Behold the days come, says the Lord, that I will raise up unto David a righteous shoot, and a King shall reign and shall be wise, and shall do judgment and justice in the earth. In those days Judah shall be saved, and Israel shall dwell confidently: and this is the name which they shall call Him, Our righteous Lord.",
+            "url": "https://www.newadvent.org/fathers/120118.htm",
+            "chunk_id": "120118_p03",
+            "year": 430
+          }
+        ]
+      }
     },
     {
       "ancient_jewish_witness": [],
@@ -1705,6 +2341,8 @@
       },
       "date": "About 705–701 BC (traditional and critical: First Isaiah, Assyrian crisis; minor later editing possible). Earliest manuscript: Great Isaiah Scroll (1QIsaᵃ, about 125 BC).",
       "early_church_witness": [
+        "Irenaeus of Lyons, Against Heresies",
+        "Tertullian of Carthage, Against Marcion",
         "Epistle of Barnabas",
         "Irenaeus, Against Heresies"
       ],
@@ -1730,10 +2368,31 @@
         "scholarly_evaluation": "Although Isaiah 28:16 addresses Judah's Assyrian crisis and omits 'in him' in Hebrew, verses 16–17 root Zion's security in a tested cornerstone of justice. The Great Isaiah Scroll (1QIsaᵃ, about 125 BC) reads 'laying,' leaving the foundation's timing open. Before Christianity, the Rule of the Community (1QS 8:7–8) and Thanksgiving Hymns (1QHᵃ 14:26–27) applied this cornerstone eschatologically to God's faithful end-time community. Paul and 1 Peter 2:6 both extended Isaiah 28:16's stone motif to Christ, adopting the Septuagint's 'not be put to shame' wording. Post-Christian Targum Jonathan (fourth to fifth century AD) paraphrases the stone royally as a 'strong, mighty king,' with 'these things' as the object of trust. This shows an end-time cornerstone typology applied to Christ; it does not by itself show a direct prediction."
       },
       "short_title": "The Precious Cornerstone in Zion",
-      "textual_note": "The Masoretic Text vocalizes yissad as past ('has laid'), while the Great Isaiah Scroll (1QIsaᵃ, about 125 BC) reads mysd ('laying'). Hebrew 'stone' is feminine, and 'whoever believes will not panic' (lōʾ yāḥîš) takes no object. The Septuagint renders that clause 'will not be put to shame,' followed by Paul and 1 Peter with masculine 'in him' (ep' autō). Both the Masoretic Text and the Great Isaiah Scroll omit 'in him' as well. Codex Vaticanus and original Codex Sinaiticus (א*) also omit it. Critical Greek editions agree, and Brenton's Septuagint brackets '[on him]' accordingly. Codex Alexandrinus adds the phrase, likely from later New Testament assimilation.",
+      "textual_note": "The Masoretic Text vocalizes yissad as past ('has laid'), while the Great Isaiah Scroll (1QIsaᵃ, about 125 BC) reads mysd ('laying'). Hebrew 'stone' is feminine, and 'whoever believes will not panic' (lōʾ yāḥîš) takes no object. Neither Hebrew witness has 'in him.' The Septuagint renders that clause 'will not be put to shame,' followed by Paul and 1 Peter with 'in him' (ep' autō). Codex Vaticanus (B) omits 'in him,' and Brenton's Septuagint brackets '[on him].' Original Codex Sinaiticus (א*) and standard critical Septuagint editions also omit it. Codex Alexandrinus (A) and a later corrector of Sinaiticus include it, likely reflecting later New Testament assimilation.",
       "type": "Typological Fulfillment",
       "cuj_score": 52,
-      "rank": 31
+      "rank": 31,
+      "early_church_reading": {
+        "summary": "From the second through fifth centuries, Christian writers applied Isaiah 28:16 to Christ, mostly using the Septuagint. The Epistle of Barnabas read the stone as Christ's flesh, with a variant closing (\"shall live forever\"). Irenaeus paired it with Daniel 2:34 to defend the virgin birth against Ebionite views. Against Marcion, Tertullian cited \"shall not be confounded\" to link Christ to the Creator. Cyprian, Gregory of Nyssa, and Cyril of Alexandria used it in testimonies and teaching, while Aphrahat read \"shall not fear.\"",
+        "quotes": [
+          {
+            "father": "Irenaeus of Lyons",
+            "work": "Against Heresies",
+            "quote": "For this stone from the earth derives existence from both the power and the wisdom of God. Wherefore also Isaiah says: Thus says the Lord, Behold, I deposit in the foundations of Zion a stone, precious, elect, the chief, the corner-one, to be had in honour. Isaiah 28:16 So, then, we understand that His advent in human nature was not by the will of a man, but by the will of God.",
+            "url": "https://www.newadvent.org/fathers/0103321.htm",
+            "chunk_id": "0103_g023",
+            "year": 202
+          },
+          {
+            "father": "Tertullian of Carthage",
+            "work": "Against Marcion",
+            "quote": "And was it not Paul himself who was there foretold, destined to be taken away from Judah — that is, from Judaism — for the erection of Christianity, in order to lay that only foundation, which is Christ? 1 Corinthians 3:11 Of this work the Creator also by the same prophet says, Behold, I lay in Sion for a foundation a precious stone and honourable; and he that rests thereon shall not be confounded.",
+            "url": "https://www.newadvent.org/fathers/03125.htm",
+            "chunk_id": "03125_p02",
+            "year": 220
+          }
+        ]
+      }
     },
     {
       "ancient_jewish_witness": [],
@@ -1747,6 +2406,8 @@
       },
       "date": "Traditional: about 1000 BC. Critical consensus: tenth to fourth century BC. Earliest witnesses: the Greek Septuagint Psalter (second century BC) and a Qumran Psalms scroll (4QPsᶜ, about AD 50–68, preserving verses 7–9).",
       "early_church_witness": [
+        "Origen of Alexandria, Against Celsus (Contra Celsum)",
+        "Cyprian of Carthage, Three Books of Testimonies Against the Jews",
         "Irenaeus of Lyons, Against Heresies",
         "John Chrysostom, Homilies on the First Epistle to the Corinthians"
       ],
@@ -1784,7 +2445,28 @@
       "textual_note": "Acts 2 and 13 follow shifts between the Masoretic Text and the Septuagint translation shown above (numbered Psalm 15:8–11). In verse 10, Hebrew 'pit' (šaḥat) becomes Greek 'decay' or 'corruption'. Hebrew 'your faithful one' (ḥăsîdĕkā, distinct from qādôš, 'holy') is plural in the written text (Ketiv) but singular in the traditional reading (Qere). The Septuagint reads singular ('Holy One' above). The Aramaic Targum and Syriac Peshitta agree. In verse 8, Hebrew 'I have set' (šiwwîtî) becomes 'I foresaw'. In verse 9, 'glory' becomes 'tongue', and 'securely' becomes 'in hope'. A Qumran Psalms scroll (4QPsᶜ, about AD 50–68) preserves verses 7–9.",
       "type": "Typological Fulfillment",
       "cuj_score": 51,
-      "rank": 32
+      "rank": 32,
+      "early_church_reading": {
+        "summary": "Following Acts 2, writers from the late second through fifth centuries applied this psalm (Psalm 15 in Greek and Latin Bibles) to Christ's bodily resurrection. They relied on the Septuagint phrasing \"see corruption,\" meaning decay, rather than the Hebrew sense of the pit. Irenaeus cited Acts 2 against teachers who separated Jesus from the Creator. Origen answered the pagan critic Celsus, while Cyprian and Lactantius used verse 10 as prophetic proof. Chrysostom, Rufinus, and Augustine later preached and commented on verses 10 and 11.",
+        "quotes": [
+          {
+            "father": "Origen of Alexandria",
+            "work": "Against Celsus (Contra Celsum)",
+            "quote": "And He took His life, when He manifested Himself to His disciples, having in their presence foretold to the unbelieving Jews, Destroy this temple, and in three days I will raise it up again, and He spoke this of the temple of His body; the prophets, moreover, having predicted such a result in many other passages of their writings, and in this, My flesh also shall rest in hope: for You will not leave my soul in hell, neither will You suffer Your Holy One to see corruption.",
+            "url": "https://www.newadvent.org/fathers/04163.htm",
+            "chunk_id": "04163_p02",
+            "year": 254
+          },
+          {
+            "father": "Cyprian of Carthage",
+            "work": "Three Books of Testimonies Against the Jews",
+            "quote": "24. That He was not to be overcome of death, nor should remain in Hades In the twenty-ninth Psalm: O Lord, You have brought back my soul from hell. Also in the fifteenth Psalm: You will not leave my soul in hell, neither will You suffer Your Holy One to see corruption.",
+            "url": "https://www.newadvent.org/fathers/050712b.htm",
+            "chunk_id": "050712b_p02",
+            "year": 258
+          }
+        ]
+      }
     },
     {
       "ancient_jewish_witness": [],
@@ -1798,6 +2480,8 @@
       },
       "date": "Traditional: about 733–732 BC (Isaiah of Jerusalem); critical consensus: late eighth century BC, with some proposing later editing. Earliest manuscript: the Great Isaiah Scroll (1QIsaᵃ, about 125 BC).",
       "early_church_witness": [
+        "Tertullian of Carthage, Against Marcion",
+        "Cyprian of Carthage, Three Books of Testimonies Against the Jews",
         "Tertullian, Against Marcion"
       ],
       "id": "isaiah-9-1-2-galilee-great-light",
@@ -1827,7 +2511,28 @@
       "textual_note": "Hebrew Bibles number these verses 8:23–9:1, while English Bibles use 9:1–2. The Hebrew Masoretic Text contrasts earlier humiliation with later honor, and the Great Isaiah Scroll (1QIsaᵃ, about 125 BC) broadly agrees with it. Critical Septuagint editions instead use commands ('Do this first, do it quickly'), while the Septuagint translation shown above opens with 'Drink this first' in verse 1. Matthew 4:15–16 drops verse 1's finite verbs while keeping 'way of the sea' from the Hebrew text. He also changes 'walking' and 'dwelling' to 'sitting' and turns the Greek future 'shall shine upon you' into the past 'dawned upon them.'",
       "type": "Typological Fulfillment",
       "cuj_score": 50,
-      "rank": 33
+      "rank": 33,
+      "early_church_reading": {
+        "summary": "Early citations of these verses are rarer than those of Isaiah 9:6, yet third-century writers applied them to Christ reaching the nations. Against Marcion, Tertullian argued that Jesus beginning ministry in Galilee fulfilled the Creator's prophecy, keeping the Septuagint opening (\"Drink in this first\"). Cyprian placed both verses in proof-text collections for Jewish readers to show Gentiles would believe in Christ, using Old Latin phrasing (\"walk in darkness\"). A fragment attributed to Irenaeus briefly cites Zebulon, while Chrysostom later preached on Matthew's wording, reading darkness as error.",
+        "quotes": [
+          {
+            "father": "Tertullian of Carthage",
+            "work": "Against Marcion",
+            "quote": "Then, what had he to do with Galilee, if he did not belong to the Creator by whom that region was destined (for His Christ) when about to enter on His ministry? As Isaiah says: Drink in this first, and be prompt, O region of Zabulon and land of Nephthalim, and you others who (inhabit) the sea-coast, and that of Jordan, Galilee of the nations, you people who sit in darkness, behold a great light",
+            "url": "https://www.newadvent.org/fathers/03124.htm",
+            "chunk_id": "03124_p02",
+            "year": 220
+          },
+          {
+            "father": "Cyprian of Carthage",
+            "work": "Three Books of Testimonies Against the Jews",
+            "quote": "The land of Zebulon, and the land of Nephtalim, by the way of the sea, and you others who inhabit the maritime places, and beyond Jordan of the nations. People that walk in darkness, behold yea great light; you who dwell in the region of the shadow of death, the light shall shine upon you.",
+            "url": "https://www.newadvent.org/fathers/050712a.htm",
+            "chunk_id": "050712a",
+            "year": 258
+          }
+        ]
+      }
     },
     {
       "ancient_jewish_witness": [],
@@ -1840,7 +2545,10 @@
         "universal_canonical_weight_20": 15
       },
       "date": "Traditional: Mosaic, about 15th–13th century BC; critical consensus: pre-exilic core edited about 6th–5th century BC. Earliest manuscripts: Exodus–Leviticus scroll (4QExod-Levᶠ, about 250 BC) and Paleo-Exodus scroll (4QpaleoExodᵐ, about 100–25 BC).",
-      "early_church_witness": [],
+      "early_church_witness": [
+        "Victorinus of Pettau, Commentary on the Apocalypse",
+        "John Chrysostom, Homilies on the Epistle to the Hebrews"
+      ],
       "id": "exodus-24-8-blood-of-the-covenant",
       "mt_reference": "Exodus 24:8",
       "name": "The 'Blood of the Covenant' Ceremony at Sinai",
@@ -1866,7 +2574,27 @@
       "textual_note": "The Masoretic Text and the Greek Septuagint closely match on 'the blood of the covenant' (Hebrew dam-habbərît). An Exodus–Leviticus scroll (4QExod-Levᶠ, about 250 BC) preserves portions of Exodus, while the Paleo-Exodus scroll (4QpaleoExodᵐ, about 100–25 BC) preserves parts of verse 8. Adapting the Septuagint, Hebrews 9:20 replaces 'Behold' with 'This is' and changes 'made' to 'commanded' in quoting Moses. Hebrews 9:19 also adds goats, water, scarlet wool, hyssop, and scroll-sprinkling, absent from Exodus 24:5–8. Earliest manuscripts of Mark 14:24 and Matthew 26:28 omit the word 'new' here. Codex Bezae (D) and some Old Latin manuscripts omit Luke 22:19b–20.",
       "type": "Typological Fulfillment",
       "cuj_score": 50,
-      "rank": 34
+      "rank": 34,
+      "early_church_reading": {
+        "summary": "In surveyed early Christian writings, direct comments on Exodus 24:8 are sparse and mainly follow Hebrews 9:19–20, which adds details like water and scarlet wool and renders covenant as testament. Around AD 300, Victorinus of Pettau read this rite in his Apocalypse commentary as a veiled sign of Christ's passion and death. Around AD 400, John Chrysostom preached typologically in Homily 16 on Hebrews that Sinai's calf blood prefigured Christ's blood, linking it to Jesus's Last Supper words.",
+        "quotes": [
+          {
+            "father": "Victorinus of Pettau",
+            "work": "Commentary on the Apocalypse",
+            "quote": "The legislator Moses intimating this, that it behooved Him to be sealed and concealed, even to the advent of His passion, veiled his face, and so spoke to the people; showing that the words of his announcement were veiled even to the advent of His time. For he himself, when he had read to the people, having taken the wool purpled with the blood of the calf, with water sprinkled the whole people, saying, This is the blood of His testament who has purified you.",
+            "url": "https://www.newadvent.org/fathers/0712.htm",
+            "chunk_id": "0712_p01"
+          },
+          {
+            "father": "John Chrysostom",
+            "work": "Homilies on the Epistle to the Hebrews",
+            "quote": "For (he says) when Moses had spoken every precept to all the people according to the law, he took the blood of calves, with water, and scarlet wool, and hyssop, and sprinkled both the book itself and all the people, saying, This is the blood of the testament, which God has enjoined unto you. Tell me then why is the book of the testament sprinkled, and also the people, except on account of the precious blood, figured from the first?",
+            "url": "https://www.newadvent.org/fathers/240216.htm",
+            "chunk_id": "2402_g015",
+            "year": 407
+          }
+        ]
+      }
     },
     {
       "ancient_jewish_witness": [],
@@ -1880,6 +2608,7 @@
       },
       "date": "Traditional: about 520–480 BC (Zechariah son of Berechiah). Critical consensus: fifth to third century BC, assigning chapters 9–14 to a later prophetic section (often called Deutero-Zechariah). Earliest witnesses for the book include a Qumran Minor Prophets Dead Sea Scroll (4QXIIᵉ, about 75–50 BC) and the Greek Septuagint (about second century BC). Verse 7 is absent from surviving Dead Sea Scrolls biblical manuscripts.",
       "early_church_witness": [
+        "Epistle of Barnabas, Epistle of Barnabas",
         "Justin Martyr, Dialogue with Trypho"
       ],
       "id": "zechariah-13-7-strike-the-shepherd",
@@ -1906,7 +2635,27 @@
       "textual_note": "No Qumran biblical scroll preserves Zechariah 13:7. The Damascus Document (CD-B 19:7–9, a medieval copy) matches the Masoretic Text's singular 'my shepherd' (rōʿî), 'strike,' 'my associate' (ʿămîtî), and 'scattered' wording. Older Greek witnesses like Codex Vaticanus read plural 'shepherds,' 'my citizen,' and 'draw out' instead. Brenton's Septuagint translation reflects that plural text. Fifth-century Codex Alexandrinus shifts to the singular, likely assimilated to Hebrew or Gospel texts. Mark 14:27 and Matthew 26:31 follow the Hebrew singular, change 'Strike!' to 'I will strike,' and omit verses 7c–8. Matthew adds 'of the flock,' while John 18:8–9 omits the quote. Epistle of Barnabas 5:12 and Justin Martyr (Dialogue 53) follow the Gospel singular.",
       "type": "Typological Fulfillment",
       "cuj_score": 50,
-      "rank": 35
+      "rank": 35,
+      "early_church_reading": {
+        "summary": "Second-century Christians cited Zechariah 13:7 with varied wording and applications. The Epistle of Barnabas used a first-person form (\"when I shall smite\"), matching Matthew and Mark, as prophetic proof of Jesus's willing crucifixion. In Dialogue with Trypho, Justin Martyr quoted the imperative singular (\"Smite the Shepherd\") in Jewish-Christian debate, pointing to the disciples scattering after the crucifixion. Writers also diverged: Tertullian read the plural Septuagint (\"shepherds\") to rebuke fleeing clergy, and Jerome later noted Matthew's departure from the imperative in Greek and Hebrew.",
+        "quotes": [
+          {
+            "father": "Epistle of Barnabas",
+            "work": "Epistle of Barnabas",
+            "quote": "For this purpose, then, He endured. For God says, The stroke of his flesh is from them; and when I shall smite the Shepherd, then the sheep of the flock shall be scattered. Zechariah 13:7 He himself willed thus to suffer, for it was necessary that He should suffer on the tree.",
+            "url": "https://www.newadvent.org/fathers/0124.htm",
+            "chunk_id": "0124_p01"
+          },
+          {
+            "father": "Justin Martyr",
+            "work": "Dialogue with Trypho",
+            "quote": "Hence also we are strong in His faith and doctrine, since we have [this our] persuasion both from the prophets, and from those who throughout the world are seen to be worshippers of God in the name of that crucified One. The following is said, too, by Zechariah: 'O sword, rise up against My Shepherd, and against the man of My people, says the Lord of hosts. Smite the Shepherd, and His flock shall be scattered.'",
+            "url": "https://www.newadvent.org/fathers/01284.htm",
+            "chunk_id": "01284",
+            "year": 165
+          }
+        ]
+      }
     },
     {
       "ancient_jewish_witness": [],
@@ -1919,7 +2668,10 @@
         "universal_canonical_weight_20": 13
       },
       "date": "Traditional dating places Amos around 760–750 BC under Kings Uzziah and Jeroboam II. Most critical scholars date the book's core to the mid-eighth century BC and verses 11–15 to the exilic or post-exilic sixth or fifth century BC. The Qumran Florilegium (4Q174, late first century BC) quotes verse 11, and the Damascus Document (CD 7:16) also cites it. The Wadi Murabba'at Minor Prophets Scroll (MurXII, late first or early second century AD) is the earliest Hebrew copy preserving verses 11–12. Earlier Qumran Minor Prophets scrolls (4QXIIᶜ and 4QXIIᵍ) lack these verses. The Greek Septuagint dates to about the second century BC.",
-      "early_church_witness": [],
+      "early_church_witness": [
+        "Irenaeus of Lyons, Against Heresies",
+        "Anonymous (On Re-Baptism), A Treatise on Re-Baptism"
+      ],
       "id": "amos-9-11-12-tabernacle-of-david",
       "mt_reference": "Amos 9:11–12",
       "name": "Rebuilding David's Fallen House and the Nations",
@@ -1945,7 +2697,28 @@
       "textual_note": "Earlier Qumran Amos scrolls (4QXIIᶜ and 4QXIIᵍ) lack verses 11–12. In verse 12, the Masoretic Text and the Wadi Murabba'at Minor Prophets Scroll (MurXII, about AD 100) read 'possess' (yîrĕšû) before 'the remnant of Edom' (ʾĕdôm). Both make Edom and the nations direct objects, marking Edom with the Hebrew object marker ʾet. Reading similar unvocalized consonants without that marker, the Greek Septuagint shifts to 'mankind' (ʾādām) and 'may seek' (yidrĕšû). The critical Septuagint (Codex Vaticanus) leaves 'seek' without an explicit object, while Brenton's Septuagint supplies '[me]' in brackets. Acts 15:17 and fifth-century Codex Alexandrinus add 'the Lord' as object. Acts 15:16 adapts verse 11 via Jeremiah 12:15.",
       "type": "Typological Fulfillment",
       "cuj_score": 50,
-      "rank": 36
+      "rank": 36,
+      "early_church_reading": {
+        "summary": "Early Christian writers followed the Septuagint wording in Acts 15, where the remnant of humanity seeks the Lord. Around AD 180, Irenaeus cited James's speech against Gnostics and Marcionites to show Israel's God welcomed Gentiles under the new covenant. Around AD 300, the anonymous Treatise on Re-Baptism applied verse 12 to Jews and Gentiles invoking Jesus's name. In the fourth and fifth centuries, Methodius tied verse 11 to bodily resurrection, Chrysostom to Christ's reign and Incarnation, and Cyril of Alexandria to Christ's resurrection.",
+        "quotes": [
+          {
+            "father": "Irenaeus of Lyons",
+            "work": "Against Heresies",
+            "quote": "And thus do the words of the prophets agree, as it is written, After this I will return, and will build again the tabernacle of David, which is fallen down; and I will build the ruins thereof, and I will set it up: that the residue of men may seek after the Lord, and all the Gentiles, among whom my name has been invoked, says the Lord, doing these things.",
+            "url": "https://www.newadvent.org/fathers/0103312.htm",
+            "chunk_id": "0103312",
+            "year": 202
+          },
+          {
+            "father": "Anonymous (On Re-Baptism)",
+            "work": "A Treatise on Re-Baptism",
+            "quote": "Therefore also the residue of men, that is, some of the Jews and all the Gentiles upon whom the name of the Lord is called, may and of necessity must seek the Lord, because that very invocation of the name affords them the opportunity, or even imposes on them the necessity, of seeking the Lord.",
+            "url": "https://www.newadvent.org/fathers/0515.htm",
+            "chunk_id": "0515_p02",
+            "year": 300
+          }
+        ]
+      }
     },
     {
       "ancient_jewish_witness": [],
@@ -1959,7 +2732,8 @@
       },
       "date": "Traditional: about 1446–1406 BC (Mosaic). Critical consensus: edited into the Pentateuch around the sixth to fifth century BC, with verses 18–20 often viewed as a later insertion. Scholars debate whether the chapter's independent source is monarchic or post-exilic. Earliest witnesses for the book include the Greek Septuagint (about third century BC) and a Paleo-Hebrew Genesis Dead Sea Scroll (6QpaleoGen, about 250–150 BC). The Aramaic Genesis Apocryphon Dead Sea Scroll (1QapGen, column 22, about first century BC to first century AD) paraphrases this scene.",
       "early_church_witness": [
-        "Justin Martyr, Dialogue with Trypho"
+        "Justin Martyr, Dialogue with Trypho",
+        "Cyprian of Carthage, Epistles of Cyprian"
       ],
       "id": "genesis-14-18-melchizedek-priest-king",
       "mt_reference": "Genesis 14:18–20",
@@ -1989,7 +2763,28 @@
       "textual_note": "No biblical Dead Sea Scroll preserves Genesis 14:18–20. The Aramaic Genesis Apocryphon (1QapGen 22:14–17, first century BC to first century AD) paraphrases the scene. In verse 18, the Hebrew verb for bringing out bread and wine (wayyôṣēʾ) describes ordinary hospitality, not sacrifice. Later Eucharistic readings by Clement and Cyprian go beyond Genesis and Hebrews. In verse 20, Hebrew 'he gave him' (wayyitten-lô) leaves the giver implicit. The Greek Septuagint supplies 'Abram,' which Hebrews 7:2 follows. The title 'God Most High' (ʾĒl ʿElyôn) stands alone in verses 18–20. In verse 22, the Masoretic Text adds YHWH, while the critical Septuagint omits it.",
       "type": "Typological Fulfillment",
       "cuj_score": 49,
-      "rank": 37
+      "rank": 37,
+      "early_church_reading": {
+        "summary": "From the second century onward, Christian writers paired Genesis 14:18–20 with Psalm 110:4 as a type of Christ's eternal priesthood. In Jewish and anti-Marcionite debate, Justin Martyr and Tertullian stressed Melchizedek's uncircumcised priesthood and Abraham's tithes to include Gentiles. Clement of Alexandria and Cyprian (later quoted by Augustine) read the bread and wine liturgically as prefiguring the Eucharist. Later, Ambrose rejected treating Melchizedek as an angel, and John Chrysostom stressed he was a mortal human priest.",
+        "quotes": [
+          {
+            "father": "Justin Martyr",
+            "work": "Dialogue with Trypho",
+            "quote": "Melchizedek, the priest of the Most High, was uncircumcised; to whom also Abraham the first who received circumcision after the flesh, gave tithes, and he blessed him: after whose order God declared, by the mouth of David, that He would establish the everlasting priest.",
+            "url": "https://www.newadvent.org/fathers/01282.htm",
+            "chunk_id": "01282_p01",
+            "year": 165
+          },
+          {
+            "father": "Cyprian of Carthage",
+            "work": "Epistles of Cyprian",
+            "quote": "Also in the priest Melchizedek we see prefigured the sacrament of the sacrifice of the Lord, according to what divine Scripture testifies, and says, And Melchizedek, king of Salem, brought forth bread and wine. Genesis 14:18 Now he was a priest of the most high God, and blessed Abraham.",
+            "url": "https://www.newadvent.org/fathers/050662.htm",
+            "chunk_id": "0506_g012",
+            "year": 258
+          }
+        ]
+      }
     },
     {
       "ancient_jewish_witness": [],
@@ -2003,9 +2798,10 @@
       },
       "date": "Traditional: about 700 BC (Isaiah of Jerusalem); critical consensus: about 550–539 BC (exilic Deutero-Isaiah). Earliest manuscript: Great Isaiah Scroll (1QIsaᵃ, about 125 BC).",
       "early_church_witness": [
+        "Justin Martyr, First Apology",
+        "Tertullian of Carthage, Against Marcion",
         "Athanasius the Apostolic, Letter to Epictetus (Letter 59)",
         "Epistle of Barnabas",
-        "Justin Martyr, First Apology",
         "Irenaeus, Against Heresies"
       ],
       "id": "isaiah-50-6-servant-mocked-struck",
@@ -2033,7 +2829,28 @@
       "textual_note": "Isaiah 50:6 shows a three-way textual split. The Masoretic Text reads 'pluckers [of the beard]' (ləmōrəṭîm), while the Great Isaiah Scroll (1QIsaᵃ, about 125 BC, column XLII) reads 'those who cast/strike' (lmṭlym). The Septuagint translation shown above uses punishment nouns ('scourges,' 'blows,' and 'spitting') and omits beard-plucking. No Gospel mentions beard-plucking, and Luke 22:63–65 and John 18–19 omit spitting. Mark 14:65 and Matthew 26:67 share Greek roots for blows and spitting with the Septuagint. For flogging, Matthew 27:26 uses 'having scourged' (phragellōsas), not the verb 'to scourge' (mastigoō). That verb is cognate with the Septuagint's noun 'scourges' (mastigas) and appears in Mark 10:34 and John 19:1.",
       "type": "Typological Fulfillment",
       "cuj_score": 49,
-      "rank": 38
+      "rank": 38,
+      "early_church_reading": {
+        "summary": "From the second century onward, Christian writers read Isaiah 50:6 as Christ foretelling his scourging, blows, and spitting. The Epistle of Barnabas, Justin Martyr, Irenaeus, and Lactantius paired it with other passion texts in apologetic proofs. Against Marcion, Tertullian applied it to Christ while noting Jewish readers referred it to the prophet himself. Following the Septuagint, they read cheeks struck by blows or hands rather than the Hebrew beard-plucking. In the fourth century, Athanasius argued the Word ascribed his body's suffering to himself.",
+        "quotes": [
+          {
+            "father": "Justin Martyr",
+            "work": "First Apology",
+            "quote": "And when the Spirit of prophecy speaks from the person of Christ, the utterances are of this sort: I have spread out My hands to a disobedient and gainsaying people, to those who walk in a way that is not good. Isaiah 65:2 And again: I gave My back to the scourges, and My cheeks to the buffetings; I turned not away My face from the shame of spittings",
+            "url": "https://www.newadvent.org/fathers/0126.htm",
+            "chunk_id": "0126_p02",
+            "year": 165
+          },
+          {
+            "father": "Tertullian of Carthage",
+            "work": "Against Marcion",
+            "quote": "As for instance, in Isaiah: I gave my back to the smiters, and my cheeks (I exposed) to their hands. I hid not my face from shame and spitting. For whether it was Christ even then, as we hold, or the prophet, as the Jews say, who pronounced these words concerning himself, in either case, that which as yet had not happened sounded as if it had been already accomplished.",
+            "url": "https://www.newadvent.org/fathers/03123.htm",
+            "chunk_id": "03123_p01",
+            "year": 220
+          }
+        ]
+      }
     },
     {
       "ancient_jewish_witness": [
@@ -2052,6 +2869,8 @@
       },
       "date": "c. 539 BC (traditional) / c. 167–164 BC (critical consensus); earliest Qumran Daniel scrolls: 4QDanᶜ (about 125–100 BC) and 4QDanᵃ (about 75–50 BC)",
       "early_church_witness": [
+        "Clement of Alexandria, The Stromata (Miscellanies)",
+        "Tertullian of Carthage, An Answer to the Jews",
         "Clement of Alexandria, Stromata 1.21 (ends 70 weeks in AD 70)",
         "Tertullian, An Answer to the Jews 8 (ends 70 weeks in AD 70)",
         "Irenaeus, Against Heresies 5.25 (defers 9:27 half-week to future Antichrist)",
@@ -2091,7 +2910,28 @@
       "textual_note": "Surviving Qumran biblical scrolls lack verses 24–27. One Daniel scroll (4QDanᵉ) breaks off at verse 17. In verse 25, the Masoretic Text uses a pause accent (ʾatnāḥ) to separate seven weeks from sixty-two, reading 'an anointed one, a prince' (māšîaḥ nāgîd). Brenton's Septuagint translation shown above (Theodotion's Greek) merges both periods into 'Christ the prince' as one span. In verse 26, Hebrew 'has nothing' (wĕʾên lô) becomes 'no judgment in him' in Brenton's Septuagint. Hebrew 'people of the prince' shifts to 'with the prince,' while verse 27 turns 'sacrifice' into 'my sacrifice' (first person). The earlier Old Greek version alters the totals further.",
       "type": "Typological Fulfillment",
       "cuj_score": 49,
-      "rank": 39
+      "rank": 39,
+      "early_church_reading": {
+        "summary": "From the late second through fourth centuries, Christian writers applied Daniel 9:24–27 to Christ and Jerusalem's crisis, though they disagreed on its timetable. In apologetics and debate with Jewish critics, Clement of Alexandria and Tertullian ended the seventy weeks at Jerusalem's fall in AD 70. Eusebius and Aphrahat later linked verses 26–27 to Christ and that destruction. By contrast, Irenaeus and Hippolytus deferred the final week or half-week to a future Antichrist. Hippolytus also linked the first seven weeks to Joshua son of Jozadak.",
+        "quotes": [
+          {
+            "father": "Clement of Alexandria",
+            "work": "The Stromata (Miscellanies)",
+            "quote": "And Christ our Lord, the Holy of Holies, having come and fulfilled the vision and the prophecy, was anointed in His flesh by the Holy Spirit of His Father. In those sixty and two weeks, as the prophet said, and in the one week, was He Lord.",
+            "url": "https://www.newadvent.org/fathers/02101.htm",
+            "chunk_id": "02101_p05",
+            "year": 215
+          },
+          {
+            "father": "Tertullian of Carthage",
+            "work": "An Answer to the Jews",
+            "quote": "For, after His advent, we read, according to Daniel, that the city itself had to be exterminated; and we recognise that so it has befallen. For the Scripture says thus, that the city and the holy place are simultaneously exterminated together with the leader, Daniel 9:26 — undoubtedly (that Leader) who was to proceed from Bethlehem, and from the tribe of Judah.",
+            "url": "https://www.newadvent.org/fathers/0308.htm",
+            "chunk_id": "0308_p03",
+            "year": 220
+          }
+        ]
+      }
     },
     {
       "ancient_jewish_witness": [],
@@ -2105,6 +2945,8 @@
       },
       "date": "Traditional dating is Mosaic (about 1450–1400 BC), while critical scholars date the strand to the eighth through sixth centuries BC, finalized in the Persian period. Early witnesses include the Greek Septuagint Pentateuch (third century BC) and a Dead Sea Genesis fragment (1QGen, about 30 BC–AD 50) covering verses 13–15. Pseudo-Jubilees (4Q225, about 30 BC–AD 20) also retells the scene.",
       "early_church_witness": [
+        "Irenaeus of Lyons, Against Heresies",
+        "Tertullian of Carthage, An Answer to the Jews",
         "Irenaeus, Against Heresies",
         "Tertullian, Against Marcion",
         "Origen, Homilies on Genesis",
@@ -2136,7 +2978,28 @@
       "textual_note": "In Genesis 22:2, the Masoretic Text reads 'land of Moriah,' while 'high land' appears in the Greek Septuagint. The Samaritan Pentateuch reads 'Moreh,' and 'Amorites' appears in the Peshitta. Hebrew 'your only son' (yĕḥîdĕkā) matches Hebrews 11:17. The Septuagint softens it to 'beloved' (agapēton), easing tension with Ishmael's earlier birth. In verse 8, the Hebrew means 'will provide for himself' (yirʾeh-lô), matching the Greek text. Brenton's Septuagint ('provide himself a sheep') drops 'for,' yet does not mean God offers Himself. Hebrew 'the sheep or goat' (haśśeh) becomes Greek 'sheep' (probaton) in verse 8. By contrast, John 1:29 uses 'lamb' (amnos), fitting Passover or Isaiah 53:7.",
       "type": "Typological Fulfillment",
       "cuj_score": 46,
-      "rank": 40
+      "rank": 40,
+      "early_church_reading": {
+        "summary": "From the late second century, Christian writers read the binding of Isaac as typology in debates with Marcionite and Jewish critics. Irenaeus linked Abraham offering his \"only-begotten and beloved son\" (combining Hebrews and Septuagint wording) to God offering His Son. Tertullian compared Isaac's wood and the substituted ram to Christ's cross and crown of thorns. Comments directly on Genesis 22:8 appear later in the corpus, in John Chrysostom's homilies, while Augustine traced the ram typology in City of God.",
+        "quotes": [
+          {
+            "father": "Irenaeus of Lyons",
+            "work": "Against Heresies",
+            "quote": "For Abraham, according to his faith, followed the command of the Word of God, and with a ready mind delivered up, as a sacrifice to God, his only-begotten and beloved son, in order that God also might be pleased to offer up for all his seed His own beloved and only-begotten Son, as a sacrifice for our redemption.",
+            "url": "https://www.newadvent.org/fathers/0103405.htm",
+            "chunk_id": "0103_g025",
+            "year": 202
+          },
+          {
+            "father": "Tertullian of Carthage",
+            "work": "An Answer to the Jews",
+            "quote": "But, because these had been mysteries which were being kept for perfect fulfilment in the times of Christ, Isaac, on the one hand, with his wood, was reserved, the ram being offered which was caught by the horns in the bramble; Christ, on the other hand, in His times, carried His wood on His own shoulders, adhering to the horns of the cross, with a thorny crown encircling His head.",
+            "url": "https://www.newadvent.org/fathers/0308.htm",
+            "chunk_id": "0308_p03",
+            "year": 220
+          }
+        ]
+      }
     },
     {
       "ancient_jewish_witness": [],
@@ -2150,9 +3013,9 @@
       },
       "date": "Traditional and critical dating both place the core oracle around 735–732 BC, with later editorial framing in critical views. Earliest manuscripts are the Great Isaiah Scroll (1QIsaᵃ, about 125 BC) and a Qumran fragment (4QIsaˡ, about 100–50 BC).",
       "early_church_witness": [
-        "Justin Martyr, First Apology",
         "Justin Martyr, Dialogue with Trypho",
         "Irenaeus of Lyons, Against Heresies",
+        "Justin Martyr, First Apology",
         "Cyril of Jerusalem, Catechetical Lectures",
         "John Chrysostom, Homilies on the Gospel of Matthew",
         "John Cassian, On the Incarnation of the Lord, Against Nestorius"
@@ -2187,7 +3050,28 @@
       "textual_note": "The Masoretic Text and the Great Isaiah Scroll (1QIsaᵃ, about 125 BC) read 'the young woman is pregnant' (hāʿalmāh hārāh), without a future verb. Isaiah uses the narrower word for virgin (bətûlāh) five times elsewhere. The pre-Christian Septuagint reads definite 'the virgin' (parthenos) with a future verb, while Brenton's English Septuagint leaves it indefinite. That Greek word usually means virgin, yet Genesis 34:3 applies it to Dinah. Second-century AD revisions by Aquila and Symmachus chose 'young woman' (neanis). Theodotion agreed. The naming verb is 'she will call' in Hebrew and 'one will call' in that scroll. Codex Vaticanus reads 'you will call,' while 'they will call' appears in Matthew 1:23.",
       "type": "Typological Fulfillment",
       "cuj_score": 45,
-      "rank": 41
+      "rank": 41,
+      "early_church_reading": {
+        "summary": "From the mid-second century, Christian writers cited Isaiah 7:14 in doctrinal debate and responses to Jewish and Marcionite critics. Using the Septuagint's \"virgin,\" Justin Martyr answered Jewish interpreters who read \"young woman\" and linked the sign to Hezekiah. Irenaeus defended that Greek version against Aquila, Theodotion, and the Ebionites, reading \"Emmanuel\" for divinity and \"butter and honey\" for humanity. Tertullian stressed the name's meaning, while Jerome later noted wording differences across Matthew, the Septuagint, and Hebrew.",
+        "quotes": [
+          {
+            "father": "Justin Martyr",
+            "work": "Dialogue with Trypho",
+            "quote": "But since you and your teachers venture to affirm that in the prophecy of Isaiah it is not said, 'Behold, the virgin shall conceive,' but, 'Behold, the young woman shall conceive, and bear a son;' and [since] you explain the prophecy as if [it referred] to Hezekiah, who was your king, I shall endeavour to discuss shortly this point in opposition to you, and to show that reference is made to Him who is acknowledged by us as Christ.",
+            "url": "https://www.newadvent.org/fathers/01283.htm",
+            "chunk_id": "01283_p01",
+            "year": 165
+          },
+          {
+            "father": "Irenaeus of Lyons",
+            "work": "Against Heresies",
+            "quote": "Carefully, then, has the Holy Ghost pointed out, by what has been said, His birth from a virgin, and His essence, that He is God (for the name Emmanuel indicates this). And He shows that He is a man, when He says, Butter and honey shall He eat; and in that He terms Him a child also, [in saying,] before He knows good and evil; for these are all the tokens of a human infant.",
+            "url": "https://www.newadvent.org/fathers/0103321.htm",
+            "chunk_id": "0103_g023",
+            "year": 202
+          }
+        ]
+      }
     },
     {
       "ancient_jewish_witness": [],
@@ -2201,6 +3085,8 @@
       },
       "date": "Traditional dating assigns the psalm to David (about 1000 BC), while critical scholars date its final form to the sixth or fifth century BC in verses 35–36. A Dead Sea Psalms scroll (4QPsᵃ, about 175–125 BC) preserves Hebrew verses 1–19, and the Greek Septuagint dates to the second century BC. Verse 21 appears in Codex Vaticanus and Codex Sinaiticus from the fourth century AD.",
       "early_church_witness": [
+        "Hippolytus of Rome, Expository Treatise Against the Jews",
+        "Origen of Alexandria, Against Celsus (Contra Celsum)",
         "Irenaeus, Against Heresies",
         "Tertullian, Against Marcion",
         "Origen, Commentary on the Gospel of John"
@@ -2239,7 +3125,411 @@
       "textual_note": "English Psalm 69:4, 9, and 21 match Psalm 68:4, 9, and 21 in Brenton's Septuagint. Hebrew Masoretic numbering is 69:5, 10, and 22, matching Rahlfs's Septuagint at 68:5, 10, and 22. Thus Hebrew 69:4, 9, and 21 denote different verses. In English verse 9, Hebrew 'has consumed' (ʾăkālātnî) matches the Old Greek past tense (katephagen). Later Greek copies with a future verb reflect John 2:17. In verse 21, Hebrew 'bitter plant' in food (rōʾš) and 'vinegar' (ḥōmeṣ) become Greek 'gall' (cholē) and 'sour wine' (oxos). John 15:25 omits verse 4's restitution clause, and Acts 1:20 shifts verse 25's plural 'their camp' to singular.",
       "type": "Typological Fulfillment",
       "cuj_score": 45,
-      "rank": 42
+      "rank": 42,
+      "early_church_reading": {
+        "summary": "Early third-century writers read Psalm 69 (Psalm 68 in the Septuagint) as Christ speaking in His passion. In debate with Jewish critics, Tertullian cited restoring what was not seized (verse 4) and gall and vinegar (verse 21). A work attributed to Hippolytus applied those lines and verse 9 (zeal and reproaches) to Jesus. Against Celsus, Origen cited verse 21 as a standard prophetic reply alongside a figurative reading. Later, John Chrysostom and Augustine used these verses in homilies and expositions.",
+        "quotes": [
+          {
+            "father": "Hippolytus of Rome",
+            "work": "Expository Treatise Against the Jews",
+            "quote": "Then, in what next follows, Christ speaks, as it were, in His own person: Then I restored that, says He, which I took not away; that is, on account of the sin of Adam I endured the death which was not mine by sinning.",
+            "url": "https://www.newadvent.org/fathers/0503.htm",
+            "chunk_id": "0503",
+            "year": 235
+          },
+          {
+            "father": "Origen of Alexandria",
+            "work": "Against Celsus (Contra Celsum)",
+            "quote": "Now this matter admits of an explanation of a peculiar and figurative kind; but on the present occasion, the statement that the prophets predicted this very incident may be accepted as the more common answer to the objection. For in the sixty-ninth Psalm there is written, with reference to Christ: And they gave me gall for my meat, and in my thirst they gave me vinegar to drink.",
+            "url": "https://www.newadvent.org/fathers/04162.htm",
+            "chunk_id": "04162_p03",
+            "year": 254
+          }
+        ]
+      }
+    },
+    {
+      "ancient_jewish_witness": [],
+      "canon": "Hebrew Bible",
+      "category": "Messianic Identity",
+      "cuj_breakdown": {
+        "reader_accessibility_35": 19,
+        "second_temple_corroboration_15": 2,
+        "textual_and_historical_force_30": 12,
+        "universal_canonical_weight_20": 11
+      },
+      "date": "Traditional: Sons of Korah, about 970–600 BC. Critical consensus: pre-exilic royal wedding psalm. Early Hebrew fragments appear in a Dead Sea Scroll of Psalms (11QPsᵈ, late 1st century BC to mid-1st century AD) and a second Qumran Psalms scroll (4QPsᶜ, mid-1st century AD). The Greek Septuagint dates to about the 2nd century BC, copied early in an Oxyrhynchus papyrus (P.Oxy. 5101, 1st–2nd century AD).",
+      "early_church_witness": [
+        "Justin Martyr, Dialogue with Trypho",
+        "Tertullian of Carthage, Against Praxeas",
+        "Irenaeus, Against Heresies",
+        "Athanasius the Apostolic, Four Discourses Against the Arians",
+        "Hilary of Poitiers, On the Trinity (De Trinitate)",
+        "Cyril of Alexandria, Commentary on the Gospel of John"
+      ],
+      "id": "psalm-45-6-7-royal-throne-anointing",
+      "mt_reference": "Psalm 45:6–7 (Hebrew 45:7–8)",
+      "name": "The Anointed King's Eternal, Righteous Throne",
+      "nt_fulfillments": [
+        {
+          "note": "Hebrews 1:8–9 quotes the Greek Septuagint of Psalm 45:6–7 (Greek 44:7–8) alongside Psalm 102:25–27 and Psalm 110:1 to contrast the exalted Son with angelic servants. With minor Greek phrasing adjustments, the author applies this royal portrait typologically to Christ's reign. He highlights the eternal throne, righteous scepter, and joyful anointing while distinguishing the Son from 'your God.'",
+          "verses": [
+            "heb_1_8",
+            "heb_1_9"
+          ]
+        }
+      ],
+      "ot_verses": [
+        "ps_44_6",
+        "ps_44_7"
+      ],
+      "plain_english_hook": "A royal wedding psalm praises an anointed king with an eternal, righteous throne and calls him 'God' in the traditional rendering. Hebrews applies that royal portrait to the exalted Jesus.",
+      "scholarly_discussion": {
+        "critical_objection": "Jewish, Muslim, and critical scholars note Psalm 45 celebrates a mortal king marrying a foreign princess and fathering literal sons (Hebrew 45:11–17; English 45:10–16). Its verb-free Hebrew ('your throne, God,' kisʾăkā ʾĕlōhîm) in the Elohistic Psalter (Psalms 42–83) favors 'your divine throne' or 'your throne is God's' instead. English verse 7 subordinates him to 'your God,' and Ibn Ezra (12th century AD) rejects royal deification.",
+        "scholarly_evaluation": "Hebrews applies Psalm 45 as royal typology: its eternal throne, righteous scepter, and anointing echo Israel's Davidic ideal (2 Samuel 7:13–16; Psalm 89:29), outgrowing any mortal ruler. Hebrews 1:8–9 quotes this portrait alongside Psalms 102:25–27 and 110:1 to exalt the Son above angelic servants. The psalm originally celebrates a mortal king's wedding, and no pre-AD 70 Jewish text reads it messianically. While alternate Hebrew renderings exist, direct address ('O God') is grammatically viable in the pre-Christian 2nd-century BC Septuagint ('the God,' ho theos) and Hebrews 1:8. Even so, Hebrews 1:9 ('God, your God') clearly distinguishes the anointed Son from his God. Later, Targum Psalms (4th–7th century AD) names 'King Messiah' in Hebrew verse 3 while redirecting verse 7 to YHWH. This shows a coherent Davidic royal typology."
+      },
+      "short_title": "Anointed King With an Eternal Throne",
+      "textual_note": "English Psalm 45:6–7 matches Masoretic Hebrew 45:7–8, Rahlfs Septuagint 44:7–8, and Brenton's Septuagint 44:6–7 shown above. The Hebrew has no verb (literally 'your throne, God,' kisʾăkā ʾĕlōhîm). It can read as direct address ('O God'), a description ('your divine throne'), or a statement ('your throne is God's'). A Dead Sea Scroll (11QPsᵈ, late 1st century BC–mid-1st century AD) preserves fragmentary Hebrew 45:6–8. Another (4QPsᶜ, mid-1st century AD) preserves 45:8–11. The 2nd-century BC Septuagint writes 'the God' (ho theos), allowing direct address or a statement. Hebrews 1:8–9 adjusts the Greek slightly. Papyrus 46 (about AD 200) and Codex Sinaiticus (4th century AD) read 'his kingdom' (autou), not Septuagint 'your kingdom' (sou). Codex Vaticanus agrees.",
+      "type": "Typological Fulfillment",
+      "cuj_score": 44,
+      "rank": 43,
+      "early_church_reading": {
+        "summary": "From the second century onward, Justin Martyr, Tertullian, and Origen cited this psalm (numbered Psalm 44 in the Septuagint) as addressing Christ as God. In debates with Jewish opponents and rivals who merged Father and Son, they stressed that one called God is anointed by God. Origen also recorded a Jewish debater assigning verse 6 to God alone and verse 7 to the Messiah. In the fourth century, Athanasius and Hilary answered Arian readings by referring the anointing to Christ's humanity.",
+        "quotes": [
+          {
+            "father": "Justin Martyr",
+            "work": "Dialogue with Trypho",
+            "quote": "And again, in other words: 'Your throne, O God, is for ever and ever. A sceptre of equity is the sceptre of Your kingdom: You have loved righteousness and hated iniquity: therefore God, even Your God, has anointed You with the oil of gladness above Your fellows.' If, therefore, you assert that the Holy Spirit calls some other one God and Lord, besides the Father of all things and His Christ, answer me;",
+            "url": "https://www.newadvent.org/fathers/01285.htm",
+            "chunk_id": "01285_p01",
+            "year": 165
+          },
+          {
+            "father": "Tertullian of Carthage",
+            "work": "Against Praxeas",
+            "quote": "Your throne, O God, is for ever and ever; the sceptre of Your kingdom is a sceptre of righteousness. You have loved righteousness, and hated iniquity: therefore God, even Your God, has anointed You or made You His Christ. Now, since He here speaks to God, and affirms that God is anointed by God, He must have affirmed that Two are God, by reason of the sceptre's royal power.",
+            "url": "https://www.newadvent.org/fathers/0317.htm",
+            "chunk_id": "0317_p02",
+            "year": 220
+          }
+        ]
+      }
+    },
+    {
+      "ancient_jewish_witness": [],
+      "canon": "Hebrew Bible",
+      "category": "Suffering & Atonement",
+      "cuj_breakdown": {
+        "reader_accessibility_35": 24,
+        "second_temple_corroboration_15": 0,
+        "textual_and_historical_force_30": 10,
+        "universal_canonical_weight_20": 10
+      },
+      "date": "Traditional: Mosaic, about 15th–13th century BC. Critical consensus: older traditions edited in the 6th–5th century BC. Earliest book witnesses are a Leviticus-Numbers scroll (4QLev-Numᵃ, about 150–100 BC) and a Numbers scroll (4QNumᵇ, about 30 BC–AD 20), though neither preserves verses 8–9.",
+      "early_church_witness": [
+        "Epistle of Barnabas, Epistle of Barnabas",
+        "Irenaeus of Lyons, Against Heresies",
+        "Epistle of Barnabas",
+        "Justin Martyr, First Apology",
+        "Justin Martyr, Dialogue with Trypho",
+        "Irenaeus, Against Heresies"
+      ],
+      "id": "numbers-21-8-9-bronze-serpent",
+      "mt_reference": "Numbers 21:8–9",
+      "name": "The Bronze Serpent and Saving Faith in John",
+      "nt_fulfillments": [
+        {
+          "note": "John 3:14–15 draws an explicit comparative analogy ('just as... even so must') rather than claiming a direct prediction. It parallels looking at Moses's bronze serpent for physical survival with trusting the Son of Man for eternal life. Using John's distinctive double meaning for 'lifted up,' it points to both crucifixion and exaltation (John 8:28; 12:32–34).",
+          "verses": [
+            "jn_3_14",
+            "jn_3_15"
+          ]
+        }
+      ],
+      "ot_verses": [
+        "nm_21_8",
+        "nm_21_9"
+      ],
+      "plain_english_hook": "When venomous snakes struck Israel in the desert, anyone who looked at the bronze serpent Moses raised on a pole lived. John's Gospel compares that rescue to trusting the lifted, crucified Jesus.",
+      "scholarly_discussion": {
+        "critical_objection": "Jewish, Muslim, and critical scholars note Numbers 21:8–9 is a non-predictive desert story, and Hezekiah later destroyed that serpent for idolatry (2 Kings 18:4). Wisdom of Solomon 16:7 and Mishnah Rosh Hashanah 3:8 insist God alone saved without an intermediary object. Critics add that John's Greek 'lifted up' (hypsoō) wordplay lacks Synoptic parallels and reflects post-Easter theology.",
+        "scholarly_evaluation": "Numbers 21 narrates a past rescue, yet John 3:14–15 transparently draws a 'just as... so' analogy from that episode. In the Hebrew text, God himself commands Moses to mount the bronze serpent on a pole as a visible means of physical deliverance. Second Temple Jewish writers already read this episode symbolically, though with no pre-Christian messianic reading. Wisdom of Solomon 16:5–7 calls it a 'symbol of salvation' reminding sufferers that God alone saves, and Philo links it to self-mastery (Allegorical Interpretation 2.79–81). Unlike idolizing a bronze image, John depicts God giving his Son (John 3:16), framing trust in the lifted Son as trust in God's saving provision. This shows a deliberate analogy unique to John's Gospel and built on early symbolic reading; it does not by itself show a predictive prophecy."
+      },
+      "short_title": "The Bronze Serpent in the Wilderness",
+      "textual_note": "In Brenton's Septuagint shown above, verse 8 opens with 'And Moses prayed to the Lord for the people,' matching Masoretic 21:7b. Hebrew 'standard' (nēs) becomes Greek 'signal-staff' or 'sign' (sēmeion) in the Septuagint. John 3:14 drops that noun and uses 'lift up' (hypsoō), absent from both the Hebrew and Greek texts of Numbers 21:8–9. No Dead Sea Scroll fragments survive for verses 8–9, though a Leviticus-Numbers scroll (4QLev-Numᵃ) and a Numbers scroll (4QNumᵇ) preserve the wider book and chapter 21 context. These verses fall in gaps of Papyrus Chester Beatty VI (2nd century AD) and Codex Sinaiticus (4th century AD). Codex Vaticanus (4th century AD) preserves the earliest continuous copy.",
+      "type": "Typological Fulfillment",
+      "cuj_score": 44,
+      "rank": 44,
+      "early_church_reading": {
+        "summary": "From the second century onward, Christian writers echoed John 3:14 by reading the bronze serpent as pointing to the cross. The Epistle of Barnabas treated it as a sign of saving faith in Jesus. Irenaeus used it against Gnostic critics, and Justin Martyr presented it to pagan readers. Later writers differed on what the serpent symbolized: Augustine linked it to Christ's death, while Gregory of Nazianzus read it as a contrast depicting defeated evil.",
+        "quotes": [
+          {
+            "father": "Epistle of Barnabas",
+            "work": "Epistle of Barnabas",
+            "quote": "And Moses spoke unto them, saying, When any one of you is bitten, let him come to the serpent placed on the pole; and let him hope and believe, that even though dead, it is able to give him life, and immediately he shall be restored. Numbers 21:9 And they did so. You have in this also [an indication of] the glory of Jesus; for in Him and to Him are all things.",
+            "url": "https://www.newadvent.org/fathers/0124.htm",
+            "chunk_id": "0124_p01"
+          },
+          {
+            "father": "Irenaeus of Lyons",
+            "work": "Against Heresies",
+            "quote": "For the law never hindered them from believing in the Son of God; nay, but it even exhorted them Numbers 21:8 so to do, saying that men can be saved in no other way from the old wound of the serpent than by believing in Him who, in the likeness of sinful flesh, is lifted up from the earth upon the tree of martyrdom, and draws all things to Himself, John 12:32, John 3:14 and vivifies the dead.",
+            "url": "https://www.newadvent.org/fathers/0103402.htm",
+            "chunk_id": "0103_g024",
+            "year": 202
+          }
+        ]
+      }
+    },
+    {
+      "ancient_jewish_witness": [],
+      "canon": "Hebrew Bible",
+      "category": "Ancestry & Covenant",
+      "cuj_breakdown": {
+        "reader_accessibility_35": 22,
+        "second_temple_corroboration_15": 0,
+        "textual_and_historical_force_30": 11,
+        "universal_canonical_weight_20": 10
+      },
+      "date": "Traditional: c. 10th century BC (Solomonic era); Critical: debated, either pre-exilic royal liturgy or early post-exilic compilation (most scholars date it prior to 2 Chr 6:41–42, which adapts vv. 8–10); LXX Psalter c. 2nd century BC; earliest MS: 11QPsᵃ (11Q5, vv. 8–18) c. AD 30–50",
+      "early_church_witness": [
+        "Irenaeus of Lyons, Against Heresies",
+        "Tertullian of Carthage, An Answer to the Jews",
+        "Irenaeus, Against Heresies",
+        "Cyril of Jerusalem, Catechetical Lectures"
+      ],
+      "id": "psalm-132-11-17-davidic-descendant",
+      "mt_reference": "Psalm 132:11, 17",
+      "name": "The Lord's Sworn Oath to Seat David's Descendant on His Throne",
+      "nt_fulfillments": [
+        {
+          "note": "All three references come from Luke-Acts, connecting Jesus's birth and resurrection to Psalm 132's covenant oath. Gabriel promises Jesus 'the throne of His father David' (Luke 1:32), and Zechariah echoes verse 17 with 'a horn of salvation' (Luke 1:69). Acts 2:30 cites verse 11's oath as the basis for Jesus's resurrection and heavenly enthronement (verses 31–34).",
+          "verses": [
+            "acts_2_30",
+            "lk_1_32",
+            "lk_1_69"
+          ]
+        }
+      ],
+      "ot_verses": [
+        "ps_131_11",
+        "ps_131_17"
+      ],
+      "plain_english_hook": "God swears an oath to keep David's line on his throne and raise a royal 'horn' for his house. Luke and Acts apply both covenant promises to Jesus's birth, resurrection, and reign.",
+      "scholarly_discussion": {
+        "critical_objection": "Jewish, Muslim, and critical scholars note that Psalm 132 conditions rule on obedience (verse 12) and anchors David's throne in earthly Jerusalem ('there,' verses 13–17), not heaven. Biological paternal descent also clashes with the virgin birth, diverging genealogies through Jeconiah (Jeremiah 22:30) and Nathan, and Mary's Levitical relative (Luke 1:36). Finally, every New Testament link comes from Luke-Acts alone.",
+        "scholarly_evaluation": "While Psalm 132 sets conditional rule in earthly Jerusalem, Luke-Acts reads its oath typologically within the enduring Davidic covenant. Verse 11 echoes God's lasting promise to David (2 Samuel 7:12–16; Psalm 89:3–4), adding a sprouting royal 'horn' in verse 17. The Great Psalms Scroll (11QPsᵃ, about AD 30–50) preserves verses 8–18 in close agreement with the later Hebrew text. Luke-Acts alone invokes this psalm, deliberately reframing David's throne around Jesus's resurrection and heavenly reign (Psalm 110:1). Biological descent and the diverging genealogies remain debated, yet Christian interpreters point to legal paternity through Joseph (Matthew 1:16–25). Before Luke-Acts wrote, Paul already rooted Jesus's messiahship in David's line (Romans 1:3). This shows a coherent typological use of Israel's Davidic oath; it does not by itself show a direct earthly prediction."
+      },
+      "short_title": "God's Oath to Seat David's Royal Heir",
+      "textual_note": "Numbered Psalm 131 in the Septuagint translation shown above and Psalm 132 in Hebrew Bibles, the passage is attested before AD 70. The Great Psalms Scroll (11QPsᵃ, about AD 30–50) preserves verses 8–18 in close agreement with the Masoretic Text, apart from minor spelling and particle variants. In verse 11, both the Hebrew for 'your body' (biṭnəkā, masculine singular, addressed to David) and the Greek for 'body' (koilias) refer to David's offspring. Acts 2:30 substitutes the Greek for 'loins' (osphyos), emphasizing paternal descent. In verses 13–17, Hebrew 'there' (šām) locates the sprouting 'horn' in earthly Zion.",
+      "type": "Typological Fulfillment",
+      "cuj_score": 43,
+      "rank": 45,
+      "early_church_reading": {
+        "summary": "In the second and early third centuries, Irenaeus and Tertullian cited verse 11 against Gnostic and Marcionite critics to link the Creator's oath to Jesus. Reading the Latin wording for fruit of the womb literally, Tertullian and Augustine connected it to Christ's virgin birth. For verse 17, Tertullian already identified the lamp as John the Baptist in his early third-century An Answer to the Jews. Later, Augustine and Cyril of Alexandria shared that reading, while fourth-century Cyril of Jerusalem noted interpretations as prophecy or Christ's flesh.",
+        "quotes": [
+          {
+            "father": "Irenaeus of Lyons",
+            "work": "Against Heresies",
+            "quote": "David likewise speaks of Him who, from the virgin, is Emmanuel: Turn not away the face of Your anointed. The Lord has sworn a truth to David, and will not turn from him. Of the fruit of your body will I set upon your seat.",
+            "url": "https://www.newadvent.org/fathers/0103309.htm",
+            "chunk_id": "0103_g017",
+            "year": 202
+          },
+          {
+            "father": "Tertullian of Carthage",
+            "work": "An Answer to the Jews",
+            "quote": "For the same John is called not merely an angel of Christ, but withal a lamp shining before Christ: for David predicts, I have prepared the lamp for my Christ; and him Christ Himself, coming to fulfil the prophets, called so to the Jews.",
+            "url": "https://www.newadvent.org/fathers/0308.htm",
+            "chunk_id": "0308_p02",
+            "year": 220
+          }
+        ]
+      }
+    },
+    {
+      "ancient_jewish_witness": [],
+      "canon": "Hebrew Bible",
+      "category": "Resurrection & Ascension",
+      "cuj_breakdown": {
+        "reader_accessibility_35": 22,
+        "second_temple_corroboration_15": 0,
+        "textual_and_historical_force_30": 8,
+        "universal_canonical_weight_20": 10
+      },
+      "date": "Hebrew and Greek Jonah 2:1 (English 1:17). Traditional: 8th century BC (reign of Jeroboam II). Critical consensus: 5th–4th century BC. Earliest Hebrew witness: a Dead Sea Scroll of the Twelve Prophets (4QXIIᵃ, about 150–125 BC).",
+      "early_church_witness": [
+        "Justin Martyr, Dialogue with Trypho",
+        "Origen of Alexandria, Commentary on the Gospel of Matthew",
+        "Irenaeus, Against Heresies",
+        "Augustine of Hippo, Letters of St. Augustine",
+        "Augustine of Hippo, City of God"
+      ],
+      "id": "jonah-1-17-three-days-sign",
+      "mt_reference": "Jonah 1:17 (Hebrew 2:1)",
+      "name": "Jonah's Three Days and Matthew's Burial Sign",
+      "nt_fulfillments": [
+        {
+          "note": "Asked for a sign, Jesus points to the sign of Jonah (Matt 12:39). Matthew 12:40 quotes the second clause of Jonah 2:1 (English 1:17), following the Greek Septuagint. Using a 'just as... so' analogy, it parallels Jonah's three days and three nights inside the sea creature with the Son of Man's burial.",
+          "verses": [
+            "mt_12_39",
+            "mt_12_40"
+          ]
+        }
+      ],
+      "ot_verses": [
+        "jon_2_1"
+      ],
+      "plain_english_hook": "Jonah spent three days and three nights alive inside a great fish before returning to dry land. Matthew's Gospel compares that three-day ordeal to Jesus's burial and vindication.",
+      "scholarly_discussion": {
+        "critical_objection": "Jewish, Muslim, and critical scholars note Jonah prayed alive inside the fish, never dying, with no pre-Christian Jewish messianic reading. Friday evening to Sunday dawn spans at most two nights, clashing with 'three nights' (Matt 12:40) and 'on the third day' (16:21; 1 Cor 15:4). Mark 8:11–12 refuses any sign, while Luke 11:29–32 limits Jonah's sign to preaching repentance to Nineveh.",
+        "scholarly_evaluation": "Although Jonah stayed alive, Matthew 12:40 openly frames his ordeal as a 'just as... so' analogy. Jonah 2:2–6 uses poetic death-and-rescue imagery for drowning peril: 'the belly of Sheol' and rescue from 'the pit' (Hebrew 2:3–7). Matthew connects that scriptural pattern of deliverance from death to Jesus's burial and vindication. He also retains Nineveh's repentance (12:41), sharing that theme with Luke 11:29–32. Matthew quotes 'three days and three nights' verbatim from Greek Jonah 2:1. Elsewhere he uses inclusive counting of partial days ('on the third day,' 16:21; 17:23; 20:19), though two-night tension remains. A Dead Sea Scroll of the Twelve Prophets (4QXIIᵃ, about 150–125 BC) attests Hebrew Jonah. This shows a deliberate Matthean typology from Jonah's text; it does not by itself show a prediction or agreement with Mark and Luke."
+      },
+      "short_title": "The Sign of Jonah: Three Days in the Fish",
+      "textual_note": "In the Masoretic Text and Greek Septuagint, Jonah chapter 1 ends at 1:16. The fish verse is Jonah 2:1, numbered Jonah 1:17 in English Bibles. Hebrew 'fish' (dāg) becomes Greek 'sea creature' (kētos), rendered 'whale' in the Septuagint translation shown above. Matthew 12:40 quotes the second clause of Greek Jonah 2:1 verbatim, replacing 'and' with 'for just as.' In Jonah's prayer, 'to the point of death' (Hebrew ʿad-nepeš, 2:6) expresses mortal peril. Portions of Jonah survive in a Dead Sea Scroll of the Twelve Prophets (4QXIIᵃ, about 150–125 BC). Fourth-century Greek witnesses include Codex Vaticanus and Codex Sinaiticus.",
+      "type": "Typological Fulfillment",
+      "cuj_score": 40,
+      "rank": 46,
+      "early_church_reading": {
+        "summary": "From the second century onward, Christian writers read Jonah's three days inside the great fish as a type of Christ's burial and resurrection. Justin Martyr cited the sign in debate with Jewish critics, while Irenaeus used it against Gnostics to affirm a real stay among the dead. Origen treated it as a heavenly sign of Christ rising, and Methodius linked it to bodily resurrection. Later, Cyril of Jerusalem and Augustine answered skeptics, with Augustine explaining \"three days and three nights\" through inclusive counting of partial days.",
+        "quotes": [
+          {
+            "father": "Justin Martyr",
+            "work": "Dialogue with Trypho",
+            "quote": "And that He would rise again on the third day after the crucifixion, it is written in the memoirs that some of your nation, questioning Him, said, 'Show us a sign;' and He replied to them, 'An evil and adulterous generation seeks after a sign; and no sign shall be given them, save the sign of Jonah.' And since He spoke this obscurely, it was to be understood by the audience that after His crucifixion He should rise again on the third day.",
+            "url": "https://www.newadvent.org/fathers/01287.htm",
+            "chunk_id": "01287_p02",
+            "year": 165
+          },
+          {
+            "father": "Origen of Alexandria",
+            "work": "Commentary on the Gospel of Matthew",
+            "quote": "For if, as Jonah passed three days and three nights in the whale's belly, so the Son of man did in the heart of the earth, and after this rose up from it — whence but from heaven shall we say that the sign of the resurrection of Christ came?",
+            "url": "https://www.newadvent.org/fathers/101612.htm",
+            "chunk_id": "101612_p01",
+            "year": 254
+          }
+        ]
+      }
+    },
+    {
+      "ancient_jewish_witness": [],
+      "canon": "Hebrew Bible",
+      "category": "Birth & Origins",
+      "cuj_breakdown": {
+        "reader_accessibility_35": 16,
+        "second_temple_corroboration_15": 0,
+        "textual_and_historical_force_30": 8,
+        "universal_canonical_weight_20": 10
+      },
+      "date": "Traditional: about 755–715 BC (Hosea). Critical consensus: 8th-century BC northern core with 7th–6th century BC Judean editing. The Greek Septuagint dates to about the 2nd century BC. Two Qumran Minor Prophets scrolls preserve Hosea (4QXIIᶜ, about 75 BC; 4QXIIᵍ, about 25 BC), though verse 1 is missing.",
+      "early_church_witness": [
+        "Irenaeus of Lyons, Against Heresies",
+        "John Chrysostom, Homilies on the Gospel of Matthew",
+        "Irenaeus, Against Heresies"
+      ],
+      "id": "hosea-11-1-out-of-egypt",
+      "mt_reference": "Hosea 11:1",
+      "name": "Out of Egypt I Called My Son: Israel and Jesus",
+      "nt_fulfillments": [
+        {
+          "note": "After reporting Joseph's flight into Egypt until Herod's death, Matthew quotes the closing line of Hosea 11:1 with his formal fulfillment formula, following the Hebrew singular (\"my son\"). Looking ahead to the family's return in verses 19–21, he connects Jesus directly with Israel's Exodus.",
+          "verses": [
+            "mt_2_14",
+            "mt_2_15"
+          ]
+        }
+      ],
+      "ot_verses": [
+        "hos_11_1"
+      ],
+      "plain_english_hook": "Hosea recalled God calling Israel out of Egypt as his son. Matthew applies that line to Jesus in Egypt until Herod's death, presenting him as faithful Israel reliving the Exodus.",
+      "scholarly_discussion": {
+        "critical_objection": "Jewish, Muslim, and critical scholars note Hosea 11:1 recalls Israel's past Exodus, followed by Baal worship (verse 2), with no pre-Christian messianic reading. Matthew omits the opening naming Israel and uses a formal fulfillment formula during the stay in Egypt (2:15), before returning (2:19–21). Luke 2:22–39 sends the family straight from Jerusalem purification to Nazareth with yearly Passovers (2:41), leaving no clear room for Egypt.",
+        "scholarly_evaluation": "Hosea 11:1 clearly looks back at Israel's past Exodus rather than predicting the future, and no pre-Christian Jewish text reads it messianically. Earlier scripture connects Israel as God's \"firstborn son\" (Exodus 4:22–23) with the Davidic king as God's son (2 Samuel 7:14 and Psalm 2:7), bridging nation and Messiah. Matthew 2:15 follows the Hebrew singular \"my son\" (libnî) rather than the Old Greek plural (\"his children\"). Summarizing the stay until Herod's death (verse 15a) anticipates the return in verses 19–21, where verse 20 echoes Exodus 4:19. With Jesus's Jordan crossing and forty-day wilderness testing (chapters 3–4), Matthew portrays him as faithful Israel reliving the Exodus without verse 2's idolatry. This shows deliberate Exodus typology; it does not by itself show a predictive prophecy or resolve the timeline tension with Luke 2:39."
+      },
+      "short_title": "Out of Egypt I Called My Son",
+      "textual_note": "The traditional Hebrew text (Masoretic Text) reads singular \"my son\" (libnî), matching Matthew 2:15. The Syriac Peshitta and Latin Vulgate also read the singular. Later Greek revisions such as Aquila and Symmachus agree. By contrast, the Old Greek wording in the Septuagint translation shown above reads plural \"his children,\" reflecting either a variant Hebrew text (lĕbānāyw) or a collective sense. Brenton's Septuagint attaches the end of Hebrew Hosea 10:15 to 11:1, whereas modern critical Greek editions keep it in 10:15. Verse 1 does not survive in the Dead Sea Scrolls. A Qumran Minor Prophets scroll (4QXIIᵍ, about 25 BC) starts chapter 11 at verse 2.",
+      "type": "Typological Fulfillment",
+      "cuj_score": 34,
+      "rank": 47,
+      "early_church_reading": {
+        "summary": "In the late second century, Irenaeus cited Matthew's quote of Hosea 11:1 against Gnostics to show the prophets' God is Jesus's Father. Most surviving discussion appears later and reads the verse differently. Aphrahat applied it to Israel as an analogy for calling Christ God's Son, while Athanasius read it directly of Jesus's return from Egypt. Answering Jewish objections, Chrysostom framed Israel's exodus as a type fulfilled in Jesus. Jerome noted that Matthew follows the Hebrew singular (\"my son\"), not the Septuagint plural (\"his sons\").",
+        "quotes": [
+          {
+            "father": "Irenaeus of Lyons",
+            "work": "Against Heresies",
+            "quote": "Then again Matthew, when speaking of the angel, says, The angel of the Lord appeared to Joseph in sleep. Matthew 1:20 Of what Lord he does himself interpret: That it may be fulfilled which was spoken of the Lord by the prophet, Out of Egypt have I called my son.",
+            "url": "https://www.newadvent.org/fathers/0103309.htm",
+            "chunk_id": "0103_g017",
+            "year": 202
+          }
+        ]
+      }
+    },
+    {
+      "ancient_jewish_witness": [],
+      "canon": "Hebrew Bible",
+      "category": "Suffering & Atonement",
+      "cuj_breakdown": {
+        "reader_accessibility_35": 18,
+        "second_temple_corroboration_15": 0,
+        "textual_and_historical_force_30": 6,
+        "universal_canonical_weight_20": 4
+      },
+      "date": "Traditional: about 520–480 BC (Zechariah). Critical consensus: 5th–3rd century BC (later chapters, often called Deutero-Zechariah). The Greek Septuagint dates to about the 2nd century BC. Two Qumran Minor Prophets scrolls preserve other verses (4QXIIᵉ, about 75–50 BC; 4QXIIᵍ, about 50–25 BC), while verses 12–13 do not survive.",
+      "early_church_witness": [
+        "Tertullian of Carthage, Against Marcion",
+        "Tertullian of Carthage, On the Resurrection of the Flesh"
+      ],
+      "id": "zechariah-11-12-13-thirty-pieces-silver",
+      "mt_reference": "Zechariah 11:12–13",
+      "name": "The Shepherd Valued at Thirty Pieces of Silver",
+      "nt_fulfillments": [
+        {
+          "note": "In Matthew 26:15, the priests weigh out thirty silver coins to Judas, echoing the Greek wording of Zechariah 11:12. After they buy a potter's field, Matthew 27:9–10 presents a fulfillment quotation under Jeremiah's name. It blends Zechariah 11:13 with Jeremiah's imagery of a potter, innocent blood, and a field purchase (Jeremiah 18–19 and 32:6–15).",
+          "verses": [
+            "mt_26_15",
+            "mt_27_9",
+            "mt_27_10"
+          ]
+        }
+      ],
+      "ot_verses": [
+        "zec_11_12",
+        "zec_11_13"
+      ],
+      "plain_english_hook": "In a symbolic act, Israel's leaders paid God's shepherd thirty silver coins, the price of a slave. Matthew draws on that scene for Judas's betrayal money and the potter's field.",
+      "scholarly_discussion": {
+        "critical_objection": "Jewish, Muslim, and critical scholars note Zechariah 11:12–13 is a past sign-act before a foolish shepherd (verses 15–17). Matthew 27:9–10 credits Jeremiah, shifts \"I threw\" to \"they gave,\" and bars coins from the temple treasury (27:6). Only Matthew specifies thirty coins (Mark 14:11 and Luke 22:5 omit the sum; John omits payment). Acts 1:18–19 has Judas buy the field himself without priests, thirty coins, or potter.",
+        "scholarly_evaluation": "Zechariah 11:12–13 records a past symbolic act rather than a direct prediction, and Matthew 27:9–10 credits Jeremiah while adapting the wording. In Hebrew, thirty shekels matches a gored slave's price (Exodus 21:32), linking the dismissal of God's shepherd to God's own valuation before covenant rupture (verses 10 and 14). Matthew 26:15 echoes Zechariah 11:12 (\"weighed out thirty pieces of silver\"), pairing it with Zechariah 13:7's stricken shepherd (Matthew 26:31). Like Mark 1:2–3 naming Isaiah while combining Malachi and Isaiah, Matthew 27:9–10 resembles a composite quotation under the major prophet's name. It weaves Zechariah 11:13's silver and Hebrew \"potter\" (hayyôṣēr) with Jeremiah's potter, innocent-blood, and field imagery (Jeremiah 18–19 and 32:6–15). This shows deliberate rejected-shepherd typology; it does not by itself show a literal prediction, settle why Jeremiah is named, or resolve the Acts 1:18–19 tension."
+      },
+      "short_title": "Thirty Pieces of Silver for the Shepherd",
+      "textual_note": "No Dead Sea Scrolls fragment preserves Zechariah 11:12–13. Two Qumran Minor Prophets scrolls (4QXIIᵉ and 4QXIIᵍ) contain other verses. Against the Hebrew Masoretic past tense \"I said\" (wāʾōmar) in verse 12, the Septuagint translation shown above reads future \"I will say\" (erō). In verse 13, the Hebrew reads \"potter\" (hayyôṣēr), while Brenton's Septuagint reads \"furnace\" (chōneutērion). Targum Jonathan renders the word as \"treasurer\" instead. Medieval Jewish commentators Rashi and Radak read \"treasury\" (hāʾôṣār). Matthew 27:9–10 keeps \"potter\" and \"directed me,\" while crediting Jeremiah. It shifts first-person \"I was valued\" and \"I threw\" to third-person \"priced\" and \"they gave,\" adding \"sons of Israel\" and \"field,\" which are unattested in Zechariah.",
+      "type": "Typological Fulfillment",
+      "cuj_score": 28,
+      "rank": 48,
+      "early_church_reading": {
+        "summary": "In the early third century, Tertullian cited the thirty silver coins against rivals like Marcion as literal prophecy of Jesus's betrayal. Following Matthew, he attributed the passage to Jeremiah. Later writers traced the text to Zechariah and engaged textual differences. Cyril of Jerusalem harmonized the Septuagint reading \"foundry\" with Matthew's \"potter's field\" in catechesis. Jerome treated the differing Hebrew, Septuagint, and Gospel texts as conveying meaning over literal wording, while Augustine linked the Jeremiah label to prophetic unity and Jeremiah's field purchase.",
+        "quotes": [
+          {
+            "father": "Tertullian of Carthage",
+            "work": "Against Marcion",
+            "quote": "The very amount and the destination of the money, which on Judas' remorse was recalled from its first purpose of a fee, and appropriated to the purchase of a potter's field, as narrated in the Gospel of Matthew, were clearly foretold by Jeremiah: And they took the thirty pieces of silver, the price of Him who was valued and gave them for the potter's field.",
+            "url": "https://www.newadvent.org/fathers/03124.htm",
+            "chunk_id": "03124_p11",
+            "year": 220
+          },
+          {
+            "father": "Tertullian of Carthage",
+            "work": "On the Resurrection of the Flesh",
+            "quote": "He was numbered with the transgressors; Isaiah 53:12 He was pierced in His hands and His feet; they cast lots for his raiment; they gave Him gall, and made Him drink vinegar; they shook their heads, and mocked Him; He was appraised by the traitor in thirty pieces of silver. Zechariah 11:12 What figures of speech does Isaiah here give us? What tropes does David? What allegories does Jeremiah?",
+            "url": "https://www.newadvent.org/fathers/0316.htm",
+            "chunk_id": "0316_p02",
+            "year": 220
+          }
+        ]
+      }
     }
   ],
   "Ancient Judaism": {
