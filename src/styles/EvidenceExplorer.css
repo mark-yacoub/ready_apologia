@@ -1376,3 +1376,14 @@
 .attribution-phrase {
   font-weight: 600;
 }
+
+.prophecies-type-legend {
+  margin: 0 0 14px;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--ra-ink-3, #6b6560);
+}
+.prophecies-type-legend strong {
+  color: var(--ra-ink-2, #57514a);
+  font-weight: 650;
+}

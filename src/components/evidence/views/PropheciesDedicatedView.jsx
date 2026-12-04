@@ -322,6 +322,14 @@ export const PropheciesDedicatedView = ({ prophecies = [], ancientJudaism = null
             ))}
           </ScrollableTrack>
         </div>
+        {activeTab !== 'Ancient Judaism' &&
+          evidenceObj?.directionToLlm?.type_definitions?.['Direct Prediction'] &&
+          evidenceObj?.directionToLlm?.type_definitions?.['Typological Fulfillment'] && (
+            <p className="prophecies-type-legend">
+              <strong>Direct Prediction:</strong> {evidenceObj.directionToLlm.type_definitions['Direct Prediction']}{' '}
+              <strong>Typological Fulfillment:</strong> {evidenceObj.directionToLlm.type_definitions['Typological Fulfillment']}
+            </p>
+          )}
         <div className={`feed-content-area ${activeTab !== 'Ancient Judaism' ? 'prophecies-feed' : ''}`}>
           {feedContent}
         </div>
