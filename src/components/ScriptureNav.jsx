@@ -234,7 +234,7 @@ export default function ScriptureNav() {
       {/* 1. Header Brand */}
       <div className="sidebar-header">
         <a href={`${getBaseUrl()}${HOME_PATH}`} className="sidebar-home-link ra-focus-ring" aria-label={HOME_LINK_LABEL}>
-          <img src={`${getBaseUrl()}${LOGO_PATH}`} alt="" className="sidebar-home-logo" />
+          <img src={`${getBaseUrl()}${LOGO_PATH}`} alt={SITE_NAME} width="34" height="26" className="sidebar-home-logo" />
           <span>{SITE_NAME}</span>
         </a>
         <h3 className="sidebar-desktop-title">Navigation</h3>

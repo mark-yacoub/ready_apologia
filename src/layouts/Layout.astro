@@ -215,7 +215,7 @@ const serializedSchema = typeof resolvedSchema === 'string'
 						     swapped for a separate "back to top" button showing the title, so each control does one thing. -->
 						<div class="brand-container" id="header-brand">
 							<a href={`${base}${HOME_PATH}`} class="brand-home-link ra-focus-ring" aria-label={HOME_LINK_LABEL}>
-								<img src={`${base}${LOGO_PATH}`} alt="" class="header-shield-logo" />
+								<img src={`${base}${LOGO_PATH}`} alt={SITE_NAME} width="34" height="26" class="header-shield-logo" />
 								<span class="brand-text">{SITE_NAME}</span>
 							</a>
 							<button type="button" class="brand-page-title ra-focus-ring" id="header-page-title" hidden></button>
