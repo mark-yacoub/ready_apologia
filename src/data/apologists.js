@@ -59,6 +59,7 @@ export const CHANNELS = {
   patristicnectarfilms: { name: 'Patristic Nectar', handle: 'PatristicNectarFilms' },
   anandaapologetics: { name: 'Anandaapologetics', handle: 'Anandaapologetics' },
   orthodoxshahada: { name: 'Orthodox Shahada', handle: 'OrthodoxShahada' },
+  pfanderfilms: { name: 'PfanderFilms', handle: 'pfanderfilms' },
 };
 
 const P = (slug, name, aliases = [name], channels = [], extra = {}) => ({ slug, name, aliases, channels, ...extra });
@@ -100,7 +101,7 @@ export const APOLOGISTS = [
   P('seth-postell', 'Dr. Seth Postell', ['Dr. Seth Postell', 'Seth Postell', 'Seth Postell (ONE FOR ISRAEL)', 'Dr. Seth Postell (ONE FOR ISRAEL)']),
   P('bob-of-speakers-corner', 'Bob of Speakers Corner', ['Bob of Speakers Corner', 'Bob (Speakers Corner)', 'Bob Speakers Corner']),
   P('lady-logic', 'Lady Logic', ['Lady Logic', 'LadyLogic']),
-  P('jay-smith', 'Jay Smith', ['Jay Smith', 'Dr. Jay Smith', 'Pfander', 'Pfander Centre']),
+  P('jay-smith', 'Jay Smith', ['Jay Smith', 'Dr. Jay Smith', 'Pfander', 'Pfander Centre'], ['pfanderfilms']),
   P('gary-habermas', 'Gary Habermas', ['Gary Habermas', 'Dr. Gary Habermas']),
   P('gabriel-wissa', 'Fr. Gabriel Wissa', ['Fr. Gabriel Wissa', 'Gabriel Wissa', 'Father Gabriel Wissa']),
   P('titus-kennedy', 'Dr. Titus Kennedy', ['Dr. Titus Kennedy', 'Titus Kennedy']),

@@ -105,7 +105,7 @@ const TIER_1 = new Set([
   'patristicnectarfilms', 'anandaapologetics', 'orthodoxshahada',
 ]);
 const TIER_2 = new Set(['inspiringphilosophy', 'capturingchristianity', 'testifyapologetics', 'weshuff']);
-const TIER_3 = new Set(['davidwood', 'cirainternational', 'crossexamined', 'redpenlogic', 'givemeananswer', 'mikewinger', 'livingwaters', 'apologeticsroadshow', 'oneforisrael']);
+const TIER_3 = new Set(['davidwood', 'cirainternational', 'crossexamined', 'redpenlogic', 'givemeananswer', 'mikewinger', 'livingwaters', 'apologeticsroadshow', 'oneforisrael', 'pfanderfilms']);
 const TIER_4 = new Set(['shamounian', 'towardsjesus', 'godlogic', 'godlogic2.0', 'godlogicapologetics']);
 const TIER_5 = new Set(['apologiastudios', 'vocabmalone']);
 
