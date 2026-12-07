@@ -1284,6 +1284,14 @@
 .prophecy-ec-quote figcaption a {
   color: var(--ra-sand-ink, #855b26);
 }
+.prophecy-ec-sources {
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--ra-ink-3, #6b6560);
+}
+.prophecy-ec-sources a {
+  color: var(--ra-sand-ink, #855b26);
+}
 .quote-type-pill {
   font-family: var(--ra-sans, 'Public Sans', sans-serif);
   font-size: 10.5px;

@@ -78,12 +78,25 @@ test('prophecies.json v2 schema, ranking, referential integrity, and attribution
     p.early_church_reading.quotes.forEach((q, qIdx) => {
       assert.ok(typeof q.father === 'string' && q.father.trim().length > 0, `missing father on ${p.id}[${qIdx}]`);
       assert.ok(typeof q.work === 'string' && q.work.trim().length > 0, `missing work on ${p.id}[${qIdx}]`);
+      assert.ok(typeof q.locator === 'string' && q.locator.trim().length > 0, `missing locator on ${p.id}[${qIdx}]`);
       assert.ok(typeof q.quote === 'string' && q.quote.trim().length > 0, `missing quote on ${p.id}[${qIdx}]`);
       assert.ok(typeof q.url === 'string' && q.url.startsWith('https://'), `invalid url on ${p.id}[${qIdx}]`);
       assert.ok(!('year' in q), `legacy year key present on ${p.id}[${qIdx}]`);
-      if ('death_year' in q) {
-        assert.ok(Number.isInteger(q.death_year), `expected integer death_year on ${p.id}[${qIdx}]`);
-      }
+      const hasDeathYear = Number.isInteger(q.death_year);
+      const hasWritten = typeof q.written === 'string' && q.written.trim().length > 0;
+      assert.ok(hasDeathYear !== hasWritten, `expected exactly one of integer death_year or written on ${p.id}[${qIdx}]`);
+    });
+    assert.ok(
+      Array.isArray(p.early_church_reading.summary_sources) && p.early_church_reading.summary_sources.length <= 6,
+      `expected summary_sources array of length <= 6 in ${p.id}`
+    );
+    p.early_church_reading.summary_sources.forEach((s, sIdx) => {
+      assert.ok(typeof s.father === 'string' && s.father.trim().length > 0, `missing source father on ${p.id}[${sIdx}]`);
+      assert.ok(typeof s.work === 'string' && s.work.trim().length > 0, `missing source work on ${p.id}[${sIdx}]`);
+      assert.ok(typeof s.locator === 'string' && s.locator.trim().length > 0, `missing source locator on ${p.id}[${sIdx}]`);
+      assert.ok(typeof s.excerpt === 'string' && s.excerpt.trim().length > 0, `missing source excerpt on ${p.id}[${sIdx}]`);
+      assert.ok(typeof s.chunk_id === 'string' && s.chunk_id.trim().length > 0, `missing source chunk_id on ${p.id}[${sIdx}]`);
+      assert.ok(typeof s.url === 'string' && s.url.startsWith('https://'), `invalid source url on ${p.id}[${sIdx}]`);
     });
   });
 

@@ -7,9 +7,9 @@ import { SourceBlock } from '../SourceBlock.jsx';
 import { ProphecyCard } from '../ProphecyCard.jsx';
 import { replaceUrl } from '../../../utils/url_history.js';
 
-export const PropheciesDedicatedView = ({ prophecies = [], ancientJudaism = null, verseTexts = {}, evidenceId = 'prophecies', typeDefinitions = null }) => {
+export const PropheciesDedicatedView = ({ prophecies = [], ancientJudaism = null, verseTexts = {}, evidenceId = 'prophecies', typeDefinitions = null, initialTab = 'Ranked' }) => {
   // Initialize deterministically for SSR; sync window.location.hash after hydration.
-  const [activeTab, setActiveTab] = useState('Ranked');
+  const [activeTab, setActiveTab] = useState(initialTab);
   const [activeFilter, setActiveFilter] = useState('All');
   const [targetedId, setTargetedId] = useState(null);
   const [targetAjQuoteId, setTargetAjQuoteId] = useState(null);

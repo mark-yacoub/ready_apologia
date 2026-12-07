@@ -12,6 +12,7 @@ const cacheDir = fs.mkdtempSync(path.join(os.tmpdir(), 'ra-ssr-'));
 
 let vite;
 let EvidenceExplorer;
+let PropheciesDedicatedView;
 
 before(async () => {
   vite = await createServer({
@@ -37,6 +38,8 @@ before(async () => {
   });
   const mod = await vite.ssrLoadModule('/src/components/EvidenceExplorer.jsx');
   EvidenceExplorer = mod.default;
+  const propMod = await vite.ssrLoadModule('/src/components/evidence/views/PropheciesDedicatedView.jsx');
+  PropheciesDedicatedView = propMod.PropheciesDedicatedView;
 });
 
 after(async () => {
@@ -62,11 +65,43 @@ test('all evidence datasets server-render through EvidenceExplorer without throw
       assert.ok(html.includes('prophecies-type-legend'), 'missing prophecies-type-legend');
       assert.ok(html.includes('How the Early Church Read It'), 'missing early-church disclosure');
       assert.ok(html.includes('died c. AD'), 'missing died c. AD caption');
+      assert.ok(html.includes('Also drawn on:'), 'missing Also drawn on: summary sources');
       assert.ok(!html.includes('Early Church Fathers'), 'legacy Early Church Fathers chip group still present');
       assert.equal(
         (html.match(/class="prophecy-card[ "]/g) || []).length,
         evidenceData.prophecies.length,
         'prophecy-card count mismatch'
+      );
+    }
+  }
+});
+
+test('PropheciesDedicatedView server-renders all 4 tabs cleanly', () => {
+  const data = JSON.parse(
+    fs.readFileSync(path.join(root, 'src/data/evidence/prophecies.json'), 'utf-8')
+  );
+  for (const tab of ['Ranked', 'Category', 'Book', 'Ancient Judaism']) {
+    const html = renderToStaticMarkup(
+      React.createElement(PropheciesDedicatedView, {
+        prophecies: data.prophecies,
+        ancientJudaism: data['Ancient Judaism'],
+        verseTexts: {},
+        evidenceId: 'prophecies',
+        typeDefinitions: data.metadata?.type_definitions || null,
+        initialTab: tab,
+      })
+    );
+    assert.ok(html.length > 100, `empty HTML on tab ${tab}`);
+    if (tab === 'Ancient Judaism') {
+      assert.ok(
+        html.includes('aj-') || html.includes('fathers-grid'),
+        'Ancient Judaism tab missing aj- or fathers-grid'
+      );
+    } else if (tab === 'Book') {
+      assert.equal(
+        (html.match(/class="prophecy-card[ "]/g) || []).length,
+        data.prophecies.length,
+        'Book tab prophecy-card count mismatch'
       );
     }
   }

@@ -129,14 +129,27 @@ const ProphecyCard = ({ prophecy, verseTexts, isTargeted = false, onOpenAncientJ
                 </summary>
                 <div className="prophecy-disclosure-body">
                   <p>{ecReading.summary}</p>
+                  {(ecReading.summary_sources || []).length > 0 && (
+                    <p className="prophecy-ec-sources">
+                      Also drawn on:{' '}
+                      {ecReading.summary_sources.map((s, i) => (
+                        <React.Fragment key={s.chunk_id ? `${s.chunk_id}-${i}` : i}>
+                          {i > 0 ? '; ' : ''}
+                          <a href={s.url} target="_blank" rel="noopener noreferrer">
+                            {s.father}, {s.locator || s.work}
+                          </a>
+                        </React.Fragment>
+                      ))}
+                    </p>
+                  )}
                   {(ecReading.quotes || []).map((q, i) => (
                     <figure className="prophecy-ec-quote" key={i}>
                       <blockquote>{q.quote}</blockquote>
                       <figcaption>
                         {'— '}
                         {q.father}
-                        {q.death_year ? ` (died c. AD ${q.death_year})` : ''},{' '}
-                        <a href={q.url} target="_blank" rel="noopener noreferrer">{q.work}</a>
+                        {q.death_year ? ` (died c. AD ${q.death_year})` : q.written ? ` (written ${q.written})` : ''},{' '}
+                        <a href={q.url} target="_blank" rel="noopener noreferrer">{q.locator || q.work}</a>
                       </figcaption>
                     </figure>
                   ))}
@@ -152,7 +165,6 @@ const ProphecyCard = ({ prophecy, verseTexts, isTargeted = false, onOpenAncientJ
                 <div className="prophecy-disclosure-body">
                   {ajWitnesses.length > 0 && (
                     <div className="prophecy-witness-group">
-                      <span className="prophecy-sub-label">Ancient Jewish Expectations</span>
                       <div className="prophecy-witness-chips">
                         {ajWitnesses.map((w, i) => {
                           const label = typeof w === 'object' ? w.label : w;
