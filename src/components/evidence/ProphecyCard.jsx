@@ -143,12 +143,12 @@ const ProphecyCard = ({ prophecy, verseTexts, isTargeted = false, onOpenAncientJ
                     </p>
                   )}
                   {(ecReading.quotes || []).map((q, i) => (
-                    <figure className="prophecy-ec-quote" key={i}>
+                    <figure className="prophecy-ec-quote" key={q.chunk_id ? `${q.chunk_id}-${i}` : i}>
                       <blockquote>{q.quote}</blockquote>
                       <figcaption>
                         {'— '}
                         {q.father}
-                        {q.death_year ? ` (died c. AD ${q.death_year})` : q.written ? ` (written ${q.written})` : ''},{' '}
+                        {q.death_year != null ? ` (died c. AD ${q.death_year})` : q.written ? ` (written ${q.written})` : ''},{' '}
                         <a href={q.url} target="_blank" rel="noopener noreferrer">{q.locator || q.work}</a>
                       </figcaption>
                     </figure>

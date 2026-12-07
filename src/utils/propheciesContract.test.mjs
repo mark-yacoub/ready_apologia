@@ -80,6 +80,7 @@ test('prophecies.json v2 schema, ranking, referential integrity, and attribution
       assert.ok(typeof q.work === 'string' && q.work.trim().length > 0, `missing work on ${p.id}[${qIdx}]`);
       assert.ok(typeof q.locator === 'string' && q.locator.trim().length > 0, `missing locator on ${p.id}[${qIdx}]`);
       assert.ok(typeof q.quote === 'string' && q.quote.trim().length > 0, `missing quote on ${p.id}[${qIdx}]`);
+      assert.ok(typeof q.chunk_id === 'string' && q.chunk_id.trim().length > 0, `missing chunk_id on ${p.id}[${qIdx}]`);
       assert.ok(typeof q.url === 'string' && q.url.startsWith('https://'), `invalid url on ${p.id}[${qIdx}]`);
       assert.ok(!('year' in q), `legacy year key present on ${p.id}[${qIdx}]`);
       const hasDeathYear = Number.isInteger(q.death_year);
