@@ -231,7 +231,11 @@ export default function ScriptureNav() {
     <div className="nav-sidebar-inner">
       {/* 1. Header Brand */}
       <div className="sidebar-header">
-        <h3>Navigation</h3>
+        <a href={`${getBaseUrl()}/`} className="sidebar-home-link">
+          <img src={`${getBaseUrl()}/assets/logo.png`} alt="" className="sidebar-home-logo" />
+          <span>Ready Apologia</span>
+        </a>
+        <h3 className="sidebar-desktop-title">Navigation</h3>
       </div>
 
       {/* 2. Desktop Navigation Panel (Visible only on desktop, hidden on mobile) */}
@@ -386,7 +390,33 @@ export default function ScriptureNav() {
           border-bottom: 1px solid var(--ra-line, #e8e2d9);
           background-color: var(--ra-paper, #fbf9f5);
         }
-        .sidebar-header h3 {
+        .sidebar-home-link {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          min-height: 44px;
+          text-decoration: none;
+          border-radius: 8px;
+          font-family: var(--ra-display, 'Literata', Georgia, serif);
+          font-weight: 700;
+          font-size: 16px;
+          color: var(--ra-ink, #1b1917);
+        }
+        .sidebar-home-link:hover span {
+          color: var(--ra-accent);
+        }
+        .sidebar-home-link:focus-visible {
+          outline: 2px solid var(--ra-accent);
+          outline-offset: 2px;
+        }
+        .sidebar-home-logo {
+          height: 26px;
+          width: auto;
+          display: block;
+        }
+        /* Desktop: the header right beside the sidebar already carries the logo + name link. */
+        .sidebar-desktop-title {
+          display: none;
           margin: 0;
           padding: 0;
           border: 0;
@@ -394,6 +424,10 @@ export default function ScriptureNav() {
           font-weight: 700;
           font-size: 16px;
           color: var(--ra-ink, #1b1917);
+        }
+        @media (min-width: 768px) {
+          .sidebar-home-link { display: none; }
+          .sidebar-desktop-title { display: block; }
         }
 
         .sidebar-tabs-vertical {

@@ -209,10 +209,13 @@ const serializedSchema = typeof resolvedSchema === 'string'
 							</svg>
 						</button>
 
-						<!-- Brand Logo Crest + Typography (Brand ID swap on scroll) -->
+						<!-- Brand Logo Crest + Typography (Brand ID swap on scroll). Links to the homepage;
+						     while the text shows the page title, clicking the text scrolls to top instead. -->
 						<div class="brand-container">
-							<img src={`${base}/assets/logo.png`} alt="Ready Apologia Emblem" class="header-shield-logo" />
-							<span class="brand-text" id="header-brand-text" data-original="Ready Apologia">Ready Apologia</span>
+							<a href={`${base}/`} class="brand-home-link" aria-label="Ready Apologia home">
+								<img src={`${base}/assets/logo.png`} alt="" class="header-shield-logo" />
+							</a>
+							<a href={`${base}/`} class="brand-text" id="header-brand-text" data-original="Ready Apologia">Ready Apologia</a>
 						</div>
 					</div>
 
@@ -335,8 +338,9 @@ const serializedSchema = typeof resolvedSchema === 'string'
 				mainContent.addEventListener('scroll', handleScroll);
 				activeScrollHandler = handleScroll;
 
-				const handleBrandClick = () => {
+				const handleBrandClick = (e) => {
 					if (headerBrand.classList.contains('chapter-active')) {
+						e.preventDefault();
 						mainContent.scrollTo({ top: 0, behavior: 'smooth' });
 					}
 				};
@@ -645,6 +649,19 @@ const serializedSchema = typeof resolvedSchema === 'string'
 		flex: 1;
 	}
 
+	.brand-home-link {
+		display: flex;
+		align-items: center;
+		min-height: 44px;
+		flex-shrink: 0;
+		border-radius: 6px;
+	}
+	.brand-home-link:focus-visible,
+	.brand-text:focus-visible {
+		outline: 2px solid var(--ra-accent);
+		outline-offset: 2px;
+	}
+
 	.header-shield-logo {
 		height: 26px !important;
 		width: auto !important;
@@ -658,7 +675,10 @@ const serializedSchema = typeof resolvedSchema === 'string'
 		letter-spacing: 0.3px;
 		color: var(--ra-ink);
 		transition: color 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-		cursor: default;
+		cursor: pointer;
+		text-decoration: none;
+		display: block;
+		line-height: 44px;
 		white-space: nowrap;
 		overflow: hidden;
 		text-overflow: ellipsis;
