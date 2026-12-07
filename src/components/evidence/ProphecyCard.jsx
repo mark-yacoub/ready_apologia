@@ -9,8 +9,7 @@ const ProphecyCard = ({ prophecy, verseTexts, isTargeted = false, onOpenAncientJ
   const isDirect = prophecy.type === 'Direct Prediction';
   const hasDiscussion = !!(prophecy.scholarly_discussion?.critical_objection || prophecy.scholarly_discussion?.scholarly_evaluation);
   const ajWitnesses = prophecy.ancient_jewish_witness || [];
-  const patWitnesses = prophecy.early_church_witness || [];
-  const hasWitnesses = ajWitnesses.length > 0 || patWitnesses.length > 0;
+  const hasWitnesses = ajWitnesses.length > 0;
   const ecReading = prophecy.early_church_reading;
   const hasEcReading = !!(ecReading?.summary);
 
@@ -136,7 +135,7 @@ const ProphecyCard = ({ prophecy, verseTexts, isTargeted = false, onOpenAncientJ
                       <figcaption>
                         {'— '}
                         {q.father}
-                        {q.year ? ` (c. AD ${q.year})` : ''},{' '}
+                        {q.death_year ? ` (died c. AD ${q.death_year})` : ''},{' '}
                         <a href={q.url} target="_blank" rel="noopener noreferrer">{q.work}</a>
                       </figcaption>
                     </figure>
@@ -148,7 +147,7 @@ const ProphecyCard = ({ prophecy, verseTexts, isTargeted = false, onOpenAncientJ
             {hasWitnesses && (
               <details className="prophecy-disclosure">
                 <summary className="prophecy-disclosure-summary">
-                  <span>Second Temple &amp; Early Church Witnesses ({ajWitnesses.length + patWitnesses.length})</span>
+                  <span>Ancient Jewish Witnesses ({ajWitnesses.length})</span>
                 </summary>
                 <div className="prophecy-disclosure-body">
                   {ajWitnesses.length > 0 && (
@@ -172,16 +171,6 @@ const ProphecyCard = ({ prophecy, verseTexts, isTargeted = false, onOpenAncientJ
                             <span key={quoteId || i} className="prophecy-witness-chip">{label}</span>
                           );
                         })}
-                      </div>
-                    </div>
-                  )}
-                  {patWitnesses.length > 0 && (
-                    <div className="prophecy-witness-group">
-                      <span className="prophecy-sub-label">Early Church Fathers</span>
-                      <div className="prophecy-witness-chips">
-                        {patWitnesses.map((w, i) => (
-                          <span key={i} className="prophecy-witness-chip">{w}</span>
-                        ))}
                       </div>
                     </div>
                   )}

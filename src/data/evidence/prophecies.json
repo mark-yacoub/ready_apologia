@@ -27,7 +27,7 @@
           "textual_note",
           "scholarly_discussion.{critical_objection, scholarly_evaluation}",
           "ancient_jewish_witness.{quote_id, label}",
-          "early_church_witness"
+          "early_church_reading.{summary, quotes[]}"
         ]
       },
       "deep_link": "/evidence/prophecies#<id>",
@@ -36,7 +36,8 @@
     "type_definitions": {
       "Direct Prediction": "The passage itself looks ahead to a future figure or act of God beyond its author's day. The label describes the passage, not a claim that the fulfilment is undisputed.",
       "Typological Fulfillment": "The passage describes a person, event or institution of its own time; the New Testament presents Jesus as the fuller realisation of that pattern."
-    }
+    },
+    "early_church_reading": "early_church_reading = {summary, quotes[]} shows how early Christian writers read the passage. summary is 30-90 plain words. Each quote {father, work, quote, url, chunk_id, death_year?} is a contiguous excerpt from the New Advent English translation, checked by script against the local corpus, with editorial verse-reference markers removed. death_year is the year the writer died (omitted when unknown), not the date of the work; render it as 'died c. AD N'. Render under a disclosure titled 'How the Early Church Read It'."
   },
   "metadata": {
     "schema_version": "2.0",
@@ -84,14 +85,6 @@
         "universal_canonical_weight_20": 20
       },
       "date": "Traditional: about 740–680 BC. Critical consensus: about 550–539 BC. Earliest manuscript: the Great Isaiah Scroll (1QIsaᵃ, about 125 BC).",
-      "early_church_witness": [
-        "Justin Martyr, First Apology",
-        "Lactantius, The Divine Institutes",
-        "Clement of Rome, 1 Clement",
-        "Justin Martyr, Dialogue with Trypho",
-        "Origen of Alexandria, Against Celsus (Contra Celsum)",
-        "Augustine of Hippo, Tractates on the Gospel of John"
-      ],
       "id": "isaiah-52-53-suffering-servant",
       "mt_reference": "Isaiah 52:13–53:12",
       "name": "The Suffering Servant Who Bears Sin and Is Vindicated",
@@ -169,19 +162,19 @@
         "quotes": [
           {
             "father": "Justin Martyr",
+            "death_year": 165,
             "work": "First Apology",
             "quote": "But that, having become man for our sakes, He endured to suffer and to be dishonoured, and that He shall come again with glory, hear the prophecies which relate to this; they are these: Because they delivered His soul unto death, and He was numbered with the transgressors, He has borne the sin of many, and shall make intercession for the transgressors. For, behold, My Servant shall deal prudently, and shall be exalted, and shall be greatly extolled.",
             "url": "https://www.newadvent.org/fathers/0126.htm",
-            "chunk_id": "0126_p03",
-            "year": 165
+            "chunk_id": "0126_p03"
           },
           {
             "father": "Lactantius",
+            "death_year": 320,
             "work": "The Divine Institutes",
-            "quote": "Likewise respecting His silence, which He perseveringly maintained even to His death, Isaiah thus spoke again: Isaiah 53:7 He was led as a sheep to the slaughter; and as a lamb before the shearer is dumb, so He opened not His mouth.",
+            "quote": "Likewise respecting His silence, which He perseveringly maintained even to His death, Isaiah thus spoke again: He was led as a sheep to the slaughter; and as a lamb before the shearer is dumb, so He opened not His mouth.",
             "url": "https://www.newadvent.org/fathers/07014.htm",
-            "chunk_id": "07014_p03",
-            "year": 320
+            "chunk_id": "07014_p03"
           }
         ]
       }
@@ -197,11 +190,6 @@
         "universal_canonical_weight_20": 19
       },
       "date": "Traditional setting about 627–586 BC; critical scholars date it to the 6th–5th century BC. The Old Greek translation dates to about the second century BC. Fragmentary Qumran scrolls (4QJerᵃ and 4QJerᶜ) do not preserve verses 31–34.",
-      "early_church_witness": [
-        "Justin Martyr, Dialogue with Trypho",
-        "Tertullian of Carthage, Against Marcion",
-        "Augustine of Hippo, On the Spirit and the Letter"
-      ],
       "id": "jeremiah-31-31-34-new-covenant",
       "mt_reference": "Jeremiah 31:31–34",
       "name": "A New Covenant Written on the Heart with Full Forgiveness",
@@ -243,19 +231,19 @@
         "quotes": [
           {
             "father": "Justin Martyr",
+            "death_year": 165,
             "work": "Dialogue with Trypho",
             "quote": "If, therefore, God proclaimed a new covenant which was to be instituted, and this for a light of the nations, we see and are persuaded that men approach God, leaving their idols and other unrighteousness, through the name of Him who was crucified, Jesus Christ, and abide by their confession even unto death, and maintain piety.",
             "url": "https://www.newadvent.org/fathers/01282.htm",
-            "chunk_id": "01282_p01",
-            "year": 165
+            "chunk_id": "01282_p01"
           },
           {
             "father": "Tertullian of Carthage",
+            "death_year": 220,
             "work": "Against Marcion",
             "quote": "Behold, the days come, says the Lord, that I will make a new covenant with the house of Jacob, and with the house of Judah; not according to the covenant that I made with their fathers in the day when I arrested their dispensation, in order to bring them out of the land of Egypt. He thus shows that the ancient covenant is temporary only, when He indicates its change; also when He promises that it shall be followed by an eternal one.",
             "url": "https://www.newadvent.org/fathers/03124.htm",
-            "chunk_id": "03124_p01",
-            "year": 220
+            "chunk_id": "03124_p01"
           }
         ]
       }
@@ -280,12 +268,6 @@
         "universal_canonical_weight_20": 16
       },
       "date": "Traditional: about 740–700 BC. Many critical scholars date verse 10, and often verses 1–9, to the sixth or fifth century BC. Earliest manuscript: the Great Isaiah Scroll (1QIsaᵃ, about 125 BC).",
-      "early_church_witness": [
-        "Tertullian of Carthage, Against Marcion",
-        "Lactantius, The Divine Institutes",
-        "Justin Martyr, Dialogue with Trypho",
-        "Irenaeus of Lyons, Against Heresies"
-      ],
       "id": "isaiah-11-1-10-shoot-of-jesse",
       "mt_reference": "Isaiah 11:1–2, 10",
       "name": "The Spirit-Anointed Shoot of Jesse as Banner for the Nations",
@@ -324,19 +306,19 @@
         "quotes": [
           {
             "father": "Tertullian of Carthage",
+            "death_year": 220,
             "work": "Against Marcion",
-            "quote": "In Him dwelt the fullness of the Spirit; therefore I acknowledge Him to be the rod of the stem of Jesse. His blooming flower shall be my Christ, upon whom has rested, according to Isaiah, the spirit of wisdom and understanding, the spirit of counsel and might, the spirit of knowledge and of piety, and of the fear of the Lord. Isaiah 11:1-2 Now to no man, except Christ, would the diversity of spiritual proofs suitably apply.",
+            "quote": "In Him dwelt the fullness of the Spirit; therefore I acknowledge Him to be the rod of the stem of Jesse. His blooming flower shall be my Christ, upon whom has rested, according to Isaiah, the spirit of wisdom and understanding, the spirit of counsel and might, the spirit of knowledge and of piety, and of the fear of the Lord. Now to no man, except Christ, would the diversity of spiritual proofs suitably apply.",
             "url": "https://www.newadvent.org/fathers/03123.htm",
-            "chunk_id": "03123_p02",
-            "year": 220
+            "chunk_id": "03123_p02"
           },
           {
             "father": "Lactantius",
+            "death_year": 320,
             "work": "The Divine Institutes",
-            "quote": "Both David himself and other prophets announced that of the house of this very David, Christ should be born according to the flesh. Thus it is written in Isaiah: Isaiah 11:10 And in that day there shall be a root of Jesse, and He who shall arise to rule over the nations, in Him shall the Gentiles trust; and His rest shall be glorious.",
+            "quote": "Both David himself and other prophets announced that of the house of this very David, Christ should be born according to the flesh. Thus it is written in Isaiah: And in that day there shall be a root of Jesse, and He who shall arise to rule over the nations, in Him shall the Gentiles trust; and His rest shall be glorious.",
             "url": "https://www.newadvent.org/fathers/07014.htm",
-            "chunk_id": "07014_p02",
-            "year": 320
+            "chunk_id": "07014_p02"
           }
         ]
       }
@@ -365,12 +347,6 @@
         "universal_canonical_weight_20": 19
       },
       "date": "Traditional: sixth century BC; critical consensus: about 167–164 BC (Maccabean crisis). Earliest copy: a Qumran Daniel scroll (4QDanᶜ, about 125–100 BC). Another scroll (4QDanᵃ, about 50 BC) preserves parts of chapter 7, though verses 13–14 are missing.",
-      "early_church_witness": [
-        "Justin Martyr, Dialogue with Trypho",
-        "Tertullian of Carthage, Against Marcion",
-        "Irenaeus, Against Heresies",
-        "Tertullian, Against Marcion"
-      ],
       "id": "daniel-7-13-14-son-of-man",
       "mt_reference": "Daniel 7:13–14",
       "name": "One Like a Human Being Given an Everlasting Kingdom",
@@ -409,19 +385,19 @@
         "quotes": [
           {
             "father": "Justin Martyr",
+            "death_year": 165,
             "work": "Dialogue with Trypho",
             "quote": "But if so great a power is shown to have followed and to be still following the dispensation of His suffering, how great shall that be which shall follow His glorious advent! For He shall come on the clouds as the Son of man, so Daniel foretold, and His angels shall come with Him.",
             "url": "https://www.newadvent.org/fathers/01283.htm",
-            "chunk_id": "01283_p01",
-            "year": 165
+            "chunk_id": "01283_p01"
           },
           {
             "father": "Tertullian of Carthage",
+            "death_year": 220,
             "work": "Against Marcion",
             "quote": "Of this advent the same prophet says: Behold, one like the Son of man came with the clouds of heaven, and came to the Ancient of days; and they brought Him before Him, and there was given Him dominion and glory, and a kingdom, that all people, nations, and languages should serve Him. His dominion is an everlasting dominion, which shall not pass away; and His kingdom that which shall not be destroyed.",
             "url": "https://www.newadvent.org/fathers/03123.htm",
-            "chunk_id": "03123_p01",
-            "year": 220
+            "chunk_id": "03123_p01"
           }
         ]
       }
@@ -442,12 +418,6 @@
         "universal_canonical_weight_20": 19
       },
       "date": "Traditional Davidic era (about 1000 BC); critical scholars date it as a pre-exilic royal psalm placed at the post-exilic Psalter's opening. Earliest witness is the Florilegium scroll (4Q174, late first century BC, verses 1–2). Two Dead Sea Psalms scrolls (11QPsᶜ and 3QPs, late first century BC to first century AD) preserve parts of verses 1–8.",
-      "early_church_witness": [
-        "Justin Martyr, First Apology",
-        "Tertullian of Carthage, Against Marcion",
-        "Justin Martyr, Dialogue with Trypho",
-        "Augustine of Hippo, Expositions on the Book of Psalms"
-      ],
       "id": "psalm-2-anointed-king-and-son",
       "mt_reference": "Psalm 2:1–2, 7–9",
       "name": "The Nations Against the Lord's Anointed King and Son",
@@ -491,19 +461,19 @@
         "quotes": [
           {
             "father": "Justin Martyr",
+            "death_year": 165,
             "work": "First Apology",
             "quote": "He foretold the conspiracy which was formed against Christ by Herod the king of the Jews, and the Jews themselves, and Pilate, who was your governor among them, with his soldiers; and how He should be believed on by men of every race; and how God calls Him His Son, and has declared that He will subdue all His enemies under Him",
             "url": "https://www.newadvent.org/fathers/0126.htm",
-            "chunk_id": "0126_p02",
-            "year": 165
+            "chunk_id": "0126_p02"
           },
           {
             "father": "Tertullian of Carthage",
+            "death_year": 220,
             "work": "Against Marcion",
             "quote": "And then He fulfilled all that had been written of His passion. At that time the heathen raged, and the people imagined vain things; the kings of the earth set themselves, and the rulers gathered themselves together against the Lord and against His Christ. The heathen were Pilate and the Romans; the people were the tribes of Israel; the kings were represented in Herod, and the rulers in the chief priests.",
             "url": "https://www.newadvent.org/fathers/03124.htm",
-            "chunk_id": "03124_p11",
-            "year": 220
+            "chunk_id": "03124_p11"
           }
         ]
       }
@@ -528,13 +498,6 @@
         "universal_canonical_weight_20": 17
       },
       "date": "Traditional: about 740–700 BC; critical consensus: about 538–515 BC (post-exilic). Earliest copy: the Great Isaiah Scroll (1QIsaᵃ, about 125 BC).",
-      "early_church_witness": [
-        "Irenaeus of Lyons, Against Heresies",
-        "Tertullian of Carthage, Against Marcion",
-        "Athanasius the Apostolic, Four Discourses Against the Arians",
-        "Augustine of Hippo, On the Trinity",
-        "Cyril of Alexandria, Commentary on the Gospel of Luke"
-      ],
       "id": "isaiah-61-1-2-anointed-herald",
       "mt_reference": "Isaiah 61:1–2",
       "name": "The Spirit-Anointed Herald of Good News and Release",
@@ -573,19 +536,19 @@
         "quotes": [
           {
             "father": "Irenaeus of Lyons",
+            "death_year": 202,
             "work": "Against Heresies",
-            "quote": "For in the name of Christ is implied, He that anoints, He that is anointed, and the unction itself with which He is anointed. And it is the Father who anoints, but the Son who is anointed by the Spirit, who is the unction, as the Word declares by Isaiah, The Spirit of the Lord is upon me, because He has anointed me, Isaiah 61:1 — pointing out both the anointing Father, the anointed Son, and the unction, which is the Spirit.",
+            "quote": "For in the name of Christ is implied, He that anoints, He that is anointed, and the unction itself with which He is anointed. And it is the Father who anoints, but the Son who is anointed by the Spirit, who is the unction, as the Word declares by Isaiah, The Spirit of the Lord is upon me, because He has anointed me, — pointing out both the anointing Father, the anointed Son, and the unction, which is the Spirit.",
             "url": "https://www.newadvent.org/fathers/0103318.htm",
-            "chunk_id": "0103_g022",
-            "year": 202
+            "chunk_id": "0103_g022"
           },
           {
             "father": "Tertullian of Carthage",
+            "death_year": 220,
             "work": "Against Marcion",
             "quote": "Accordingly, He who began (His course) with consolation for the poor, and the humble, and the hungry, and the weeping, was at once eager to represent Himself as Him whom He had pointed out by the mouth of Isaiah: The Spirit of the Lord is upon me, because He has anointed me to preach good tidings unto the poor.",
             "url": "https://www.newadvent.org/fathers/03124.htm",
-            "chunk_id": "03124_p03",
-            "year": 220
+            "chunk_id": "03124_p03"
           }
         ]
       }
@@ -606,11 +569,6 @@
         "universal_canonical_weight_20": 17
       },
       "date": "Traditional: about 520–480 BC (Zechariah). Critical consensus for chapters 9–14: 5th to 3rd century BC. The Greek Septuagint Minor Prophets dates to about the 2nd century BC, while the Nahal Hever Greek Minor Prophets scroll (8ḤevXIIgr) preserves 9:1–5.",
-      "early_church_witness": [
-        "Justin Martyr, Dialogue with Trypho",
-        "Clement of Alexandria, The Instructor (Paedagogus)",
-        "Justin Martyr, First Apology"
-      ],
       "id": "zechariah-9-9-humble-king-donkey",
       "mt_reference": "Zechariah 9:9",
       "name": "Zion's Humble King Entering Jerusalem on a Donkey",
@@ -648,19 +606,19 @@
         "quotes": [
           {
             "father": "Justin Martyr",
+            "death_year": 165,
             "work": "Dialogue with Trypho",
             "quote": "Nay, it was prophesied by Zechariah, one of the twelve [prophets], that such would take place, in the following words: 'Rejoice greatly, daughter of Zion; shout, and declare, daughter of Jerusalem; behold, your King shall come to you, righteous, bringing salvation, meek, and lowly, riding on an ass, and the foal of an ass.'",
             "url": "https://www.newadvent.org/fathers/01284.htm",
-            "chunk_id": "01284",
-            "year": 165
+            "chunk_id": "01284"
           },
           {
             "father": "Clement of Alexandria",
+            "death_year": 215,
             "work": "The Instructor (Paedagogus)",
-            "quote": "Rejoice greatly, O daughter of Sion; tell aloud, O daughter of Jerusalem: behold, your King comes, just, meek, and bringing salvation; meek truly is He, and riding on a beast of burden, and a young colt. Zechariah 9:9; Genesis 49:11 It was not enough to have said colt alone, but He added to it also young, to show the youth of humanity in Christ, and the eternity of simplicity, which shall know no old age.",
+            "quote": "Rejoice greatly, O daughter of Sion; tell aloud, O daughter of Jerusalem: behold, your King comes, just, meek, and bringing salvation; meek truly is He, and riding on a beast of burden, and a young colt. It was not enough to have said colt alone, but He added to it also young, to show the youth of humanity in Christ, and the eternity of simplicity, which shall know no old age.",
             "url": "https://www.newadvent.org/fathers/02091.htm",
-            "chunk_id": "02091_p01",
-            "year": 215
+            "chunk_id": "02091_p01"
           }
         ]
       }
@@ -681,11 +639,6 @@
         "universal_canonical_weight_20": 18
       },
       "date": "Setting about 1000–970 BC (traditional); 7th–6th century BC redaction (critical consensus). Earliest partial witness to verses 12–14 is the Florilegium scroll (4Q174, about 50 BC–AD 25). The earliest Samuel scroll (4QSamᵇ, about 250 BC) does not preserve verses 12–16.",
-      "early_church_witness": [
-        "Justin Martyr, Dialogue with Trypho",
-        "Lactantius, The Divine Institutes",
-        "Augustine of Hippo, City of God"
-      ],
       "id": "2-samuel-7-12-16-davidic-covenant",
       "mt_reference": "2 Samuel 7:12–14, 16",
       "name": "God's Covenant of an Everlasting Kingdom with David",
@@ -726,19 +679,19 @@
         "quotes": [
           {
             "father": "Justin Martyr",
+            "death_year": 165,
             "work": "Dialogue with Trypho",
             "quote": "And Nathan likewise, speaking to David about Him, thus continued: 'I will be His Father, and He shall be my Son; and my mercy shall I not take away from Him, as I did from them that went before Him; and I will establish Him in my house, and in His kingdom forever.'",
             "url": "https://www.newadvent.org/fathers/01288.htm",
-            "chunk_id": "01288_p01",
-            "year": 165
+            "chunk_id": "01288_p01"
           },
           {
             "father": "Lactantius",
+            "death_year": 320,
             "work": "The Divine Institutes",
             "quote": "Besides, the reign of Solomon was not everlasting; for he reigned forty years. In the next place, Solomon was never called the son of God, but the son of David; and the house which he built was not firmly established, as the Church, which is the true temple of God, which does not consist of walls, but of the heart and faith of the men who believe in Him, and are called faithful.",
             "url": "https://www.newadvent.org/fathers/07014.htm",
-            "chunk_id": "07014_p02",
-            "year": 320
+            "chunk_id": "07014_p02"
           }
         ]
       }
@@ -754,13 +707,6 @@
         "universal_canonical_weight_20": 16
       },
       "date": "Traditional and critical consensus: post-exilic Persian period, about 475–430 BC. Earliest surviving copy of Malachi 3:1: the Dead Sea Minor Prophets scroll (4QXIIᵃ, about 150–125 BC).",
-      "early_church_witness": [
-        "Irenaeus of Lyons, Against Heresies",
-        "Origen of Alexandria, Commentary on the Gospel of John",
-        "Tertullian, Against Marcion",
-        "Origen, Commentary on the Gospel of John",
-        "Cyril of Alexandria, Commentary on the Gospel of John"
-      ],
       "id": "malachi-3-1-messenger-and-lord",
       "mt_reference": "Malachi 3:1",
       "name": "A Messenger Sent Ahead Before the Lord Visits His Temple",
@@ -798,19 +744,19 @@
         "quotes": [
           {
             "father": "Irenaeus of Lyons",
+            "death_year": 202,
             "work": "Against Heresies",
-            "quote": "By what God, then, was John, the forerunner, who testifies of the Light, sent [into the world]? Truly it was by Him, of whom Gabriel is the angel, who also announced the glad tidings of his birth: [that God] who also had promised by the prophets that He would send His messenger before the face of His Son, Malachi 3:1 who should prepare His way, that is, that he should bear witness of that Light in the spirit and power of Elias.",
+            "quote": "By what God, then, was John, the forerunner, who testifies of the Light, sent [into the world]? Truly it was by Him, of whom Gabriel is the angel, who also announced the glad tidings of his birth: [that God] who also had promised by the prophets that He would send His messenger before the face of His Son, who should prepare His way, that is, that he should bear witness of that Light in the spirit and power of Elias.",
             "url": "https://www.newadvent.org/fathers/0103311.htm",
-            "chunk_id": "0103_g018",
-            "year": 202
+            "chunk_id": "0103_g018"
           },
           {
             "father": "Origen of Alexandria",
+            "death_year": 254,
             "work": "Commentary on the Gospel of John",
             "quote": "As we are now engaged with what is said of John, and are asking about his mission, I may take the opportunity to state the view which I entertain about him. We have read this prophecy about him, Behold, I send My messenger (angel) before Your face, who shall prepare Your way before You; and at this we ask if it can be one of the holy angels who is sent down on this ministry as forerunner of our Saviour.",
             "url": "https://www.newadvent.org/fathers/101502.htm",
-            "chunk_id": "101502_p03",
-            "year": 254
+            "chunk_id": "101502_p03"
           }
         ]
       }
@@ -826,13 +772,6 @@
         "universal_canonical_weight_20": 16
       },
       "date": "Traditional: about 1406 BC. Critical: late 7th to 5th century BC. Early witnesses include the Greek Septuagint (about 3rd century BC) and the Qumran Testimonia scroll (4Q175, about 100–75 BC).",
-      "early_church_witness": [
-        "Clement of Alexandria, The Instructor (Paedagogus)",
-        "Cyprian of Carthage, Three Books of Testimonies Against the Jews",
-        "Augustine of Hippo, Reply to Faustus the Manichaean (Contra Faustum)",
-        "Augustine of Hippo, Tractates on the Gospel of John",
-        "Irenaeus of Lyons, Against Heresies"
-      ],
       "id": "deuteronomy-18-15-19-prophet-like-moses",
       "mt_reference": "Deuteronomy 18:15, 18–19",
       "name": "A Prophet Like Moses Raised Up From Among Israel",
@@ -873,19 +812,19 @@
         "quotes": [
           {
             "father": "Clement of Alexandria",
+            "death_year": 215,
             "work": "The Instructor (Paedagogus)",
-            "quote": "A prophet, says he, like Me shall God raise up to you of your brethren, pointing out Jesus the Son of God, by an allusion to Jesus the son of Nun; for the name of Jesus predicted in the law was a shadow of Christ. He adds, therefore, consulting the advantage of the people, Him shall you hear; Deuteronomy 18:15 and, The man who will not hear that Prophet, Deuteronomy 18:19 him He threatens.",
+            "quote": "A prophet, says he, like Me shall God raise up to you of your brethren, pointing out Jesus the Son of God, by an allusion to Jesus the son of Nun; for the name of Jesus predicted in the law was a shadow of Christ. He adds, therefore, consulting the advantage of the people, Him shall you hear; and, The man who will not hear that Prophet, him He threatens.",
             "url": "https://www.newadvent.org/fathers/02091.htm",
-            "chunk_id": "02091_p03",
-            "year": 215
+            "chunk_id": "02091_p03"
           },
           {
             "father": "Cyprian of Carthage",
+            "death_year": 258,
             "work": "Three Books of Testimonies Against the Jews",
-            "quote": "And whosoever shall not hear whatsoever things that Prophet shall speak in my name, I will avenge it. Deuteronomy 18:18-19 Concerning whom also Christ says in the Gospel according to John: Search the Scriptures, in which you think you have eternal life. These are they which set forth testimony concerning me; and you will not come to me, that you might have life.",
+            "quote": "And whosoever shall not hear whatsoever things that Prophet shall speak in my name, I will avenge it. Concerning whom also Christ says in the Gospel according to John: Search the Scriptures, in which you think you have eternal life. These are they which set forth testimony concerning me; and you will not come to me, that you might have life.",
             "url": "https://www.newadvent.org/fathers/050712a.htm",
-            "chunk_id": "050712a",
-            "year": 258
+            "chunk_id": "050712a"
           }
         ]
       }
@@ -906,12 +845,6 @@
         "universal_canonical_weight_20": 15
       },
       "date": "Traditional: about 740–700 BC. Critical scholars: eighth to sixth century BC. Earliest manuscripts: the Nahal Hever Greek scroll (8ḤevXIIgr, late first century BC to early first century AD) and the Wadi Murabba'at Hebrew scroll (MurXII, early second century AD).",
-      "early_church_witness": [
-        "Justin Martyr, First Apology",
-        "Origen of Alexandria, Against Celsus (Contra Celsum)",
-        "Justin Martyr, Dialogue with Trypho",
-        "John Chrysostom, Homilies on the Gospel of Matthew"
-      ],
       "id": "micah-5-2-bethlehem-ruler",
       "mt_reference": "Micah 5:2 (Hebrew 5:1)",
       "name": "A Future Ruler of Israel Emerging From Bethlehem",
@@ -948,19 +881,19 @@
         "quotes": [
           {
             "father": "Justin Martyr",
+            "death_year": 165,
             "work": "First Apology",
-            "quote": "He spoke thus: And you, Bethlehem, the land of Judah, are not the least among the princes of Judah; for out of you shall come forth a Governor, who shall feed My people. Micah 5:2 Now there is a village in the land of the Jews, thirty-five stadia from Jerusalem, in which Jesus Christ was born, as you can ascertain also from the registers of the taxing made under Cyrenius, your first procurator in Judæa.",
+            "quote": "He spoke thus: And you, Bethlehem, the land of Judah, are not the least among the princes of Judah; for out of you shall come forth a Governor, who shall feed My people. Now there is a village in the land of the Jews, thirty-five stadia from Jerusalem, in which Jesus Christ was born, as you can ascertain also from the registers of the taxing made under Cyrenius, your first procurator in Judæa.",
             "url": "https://www.newadvent.org/fathers/0126.htm",
-            "chunk_id": "0126_p02",
-            "year": 165
+            "chunk_id": "0126_p02"
           },
           {
             "father": "Origen of Alexandria",
+            "death_year": 254,
             "work": "Against Celsus (Contra Celsum)",
             "quote": "Now the Scripture speaks, respecting the place of the Saviour's birth — that the Ruler was to come forth from Bethlehem — in the following manner: And you Bethlehem, house of Ephrata, are not the least among the thousands of Judah: for out of you shall He come forth unto Me who is to be Ruler in Israel; and His goings forth have been of old, from everlasting.",
             "url": "https://www.newadvent.org/fathers/04161.htm",
-            "chunk_id": "04161_p04",
-            "year": 254
+            "chunk_id": "04161_p04"
           }
         ]
       }
@@ -981,10 +914,6 @@
         "universal_canonical_weight_20": 15
       },
       "date": "Traditional and critical consensus: about 585–571 BC (Babylonian exile). Earliest Ezekiel manuscripts include a Qumran copy (4QEzekᵃ, about 50 BC) and the Masada Ezekiel scroll (MasEzek, about 50–1 BC, starting at 35:11).",
-      "early_church_witness": [
-        "Origen of Alexandria, Commentary on the Gospel of John",
-        "Cyril of Alexandria, Commentary on the Gospel of John"
-      ],
       "id": "ezekiel-34-23-24-one-shepherd-david",
       "mt_reference": "Ezekiel 34:23–24",
       "name": "God Appointing One Shepherd, 'My Servant David,' Over Israel",
@@ -1015,11 +944,11 @@
         "quotes": [
           {
             "father": "Origen of Alexandria",
+            "death_year": 254,
             "work": "Commentary on the Gospel of John",
-            "quote": "David also is called Christ, as where Ezekiel in his prophecy to the shepherds adds as from the mouth of God: Ezekiel 34:23 I will raise up David my servant, who shall be their shepherd. For it is not the patriarch David who is to rise and be the shepherd of the saints, but Christ.",
+            "quote": "David also is called Christ, as where Ezekiel in his prophecy to the shepherds adds as from the mouth of God: I will raise up David my servant, who shall be their shepherd. For it is not the patriarch David who is to rise and be the shepherd of the saints, but Christ.",
             "url": "https://www.newadvent.org/fathers/101501.htm",
-            "chunk_id": "101501_p02",
-            "year": 254
+            "chunk_id": "101501_p02"
           }
         ]
       }
@@ -1035,16 +964,6 @@
         "universal_canonical_weight_20": 19
       },
       "date": "Traditional: about 1000–970 BC (Davidic). Critical: pre-exilic to post-exilic (English verses 27–31 often post-exilic). Earliest manuscripts: a Qumran Psalms scroll (4QPsᶠ, about 50 BC) and the Nahal Hever Psalms scroll (5/6ḤevPs, about AD 50–68).",
-      "early_church_witness": [
-        "Justin Martyr, Dialogue with Trypho",
-        "Tertullian of Carthage, Against Marcion",
-        "Justin Martyr, First Apology",
-        "Tertullian, Against Marcion",
-        "Augustine of Hippo, Expositions on the Book of Psalms",
-        "Augustine of Hippo, Tractates on the Gospel of John",
-        "Gregory the Theologian, Select Orations",
-        "Leo the Great, Sermons of St. Leo the Great"
-      ],
       "id": "psalm-22-suffering-and-vindication",
       "mt_reference": "Psalm 22:1, 7–8, 15–16, 18, 22 (Hebrew 22:2, 8–9, 16–17, 19, 23)",
       "name": "The Forsaken Sufferer's Lament and Vindication",
@@ -1103,19 +1022,19 @@
         "quotes": [
           {
             "father": "Justin Martyr",
+            "death_year": 165,
             "work": "Dialogue with Trypho",
             "quote": "Now I will demonstrate to you that the whole Psalm refers thus to Christ, by the words which I shall again explain. What is said at first — 'O God, my God, attend to me: why have You forsaken me?' — announced from the beginning that which was to be said in the time of Christ. For when crucified, He spoke: 'O God, my God, why have You forsaken me?'",
             "url": "https://www.newadvent.org/fathers/01287.htm",
-            "chunk_id": "01287_p01",
-            "year": 165
+            "chunk_id": "01287_p01"
           },
           {
             "father": "Tertullian of Carthage",
+            "death_year": 220,
             "work": "Against Marcion",
             "quote": "Although His raiment was, without doubt, parted among the soldiers, and partly distributed by lot, yet Marcion has erased it all (from his Gospel), for he had his eye upon the Psalm: They parted my garments among them, and cast lots upon my vesture. You may as well take away the cross itself! But even then the Psalm is not silent concerning it: They pierced my hands and my feet.",
             "url": "https://www.newadvent.org/fathers/03124.htm",
-            "chunk_id": "03124_p11",
-            "year": 220
+            "chunk_id": "03124_p11"
           }
         ]
       }
@@ -1131,11 +1050,6 @@
         "universal_canonical_weight_20": 16
       },
       "date": "Traditional: about 740–680 BC; critical consensus: about 545–539 BC (late exilic). Earliest copy: the Great Isaiah Scroll (1QIsaᵃ, about 125 BC).",
-      "early_church_witness": [
-        "Justin Martyr, Dialogue with Trypho",
-        "Tertullian of Carthage, Against Praxeas",
-        "Epistle of Barnabas"
-      ],
       "id": "isaiah-49-6-light-to-gentiles",
       "mt_reference": "Isaiah 49:6",
       "name": "The Servant Called to Be a Light to the Nations",
@@ -1171,19 +1085,19 @@
         "quotes": [
           {
             "father": "Justin Martyr",
+            "death_year": 165,
             "work": "Dialogue with Trypho",
             "quote": "To us, therefore, it has been granted to hear, and to understand, and to be saved by this Christ, and to recognise all the [truths revealed] by the Father. Wherefore He said to Him: 'It is a great thing for You to be called my servant, to raise up the tribes of Jacob, and turn again the dispersed of Israel. I have appointed You for a light to the Gentiles, that You may be their salvation unto the end of the earth.'",
             "url": "https://www.newadvent.org/fathers/01288.htm",
-            "chunk_id": "01288_p02",
-            "year": 165
+            "chunk_id": "01288_p02"
           },
           {
             "father": "Tertullian of Carthage",
+            "death_year": 220,
             "work": "Against Praxeas",
             "quote": "Hear also what He says to the Son: Is it a great thing for You, that You should be called my Son to raise up the tribes of Jacob, and to restore the dispersed of Israel? I have given You for a light to the Gentiles, that You may be their salvation to the end of the earth.",
             "url": "https://www.newadvent.org/fathers/0317.htm",
-            "chunk_id": "0317_p02",
-            "year": 220
+            "chunk_id": "0317_p02"
           }
         ]
       }
@@ -1204,18 +1118,6 @@
         "universal_canonical_weight_20": 20
       },
       "date": "Traditional: about 1000 BC (David). Critical view: 10th–7th century BC pre-exilic royal psalm, with a minority proposing 5th–2nd century BC. Absent from surviving Dead Sea Scrolls (earliest Psalms scroll, 4QPsᵃ, is about 150 BC), though translated in Greek Septuagint Psalm 109 (about 2nd century BC).",
-      "early_church_witness": [
-        "Justin Martyr, Dialogue with Trypho",
-        "Lactantius, The Divine Institutes",
-        "1 Clement 36 (late 1st c., pre-Nicene)",
-        "Justin Martyr, Dialogue with Trypho (2nd c., pre-Nicene)",
-        "Tertullian, Against Marcion (early 3rd c., pre-Nicene)",
-        "Basil the Great, On the Holy Spirit (4th c., post-Nicene reception)",
-        "Ambrose of Milan, Exposition of the Christian Faith (4th c., post-Nicene reception)",
-        "Gregory the Theologian, Select Orations (4th c., post-Nicene reception)",
-        "Cyril of Alexandria, Commentary on the Gospel of John (5th c., post-Nicene reception)",
-        "Leo the Great, Sermons of St. Leo the Great (5th c., post-Nicene reception)"
-      ],
       "id": "psalm-110-lord-and-melchizedek-priest",
       "mt_reference": "Psalm 110:1, 4",
       "name": "The Royal 'My Lord' Enthroned as Priest Like Melchizedek",
@@ -1258,19 +1160,19 @@
         "quotes": [
           {
             "father": "Justin Martyr",
+            "death_year": 165,
             "work": "Dialogue with Trypho",
             "quote": "'The Lord has sworn, and will not repent,' it is said; and, 'You are a priest forever, after the order of Melchizedek,' with what follows and precedes. Not even you will venture to object that Hezekiah was either a priest, or is the everlasting priest of God; but that this is spoken of our Jesus, these expressions show.",
             "url": "https://www.newadvent.org/fathers/01283.htm",
-            "chunk_id": "01283_p01",
-            "year": 165
+            "chunk_id": "01283_p01"
           },
           {
             "father": "Lactantius",
+            "death_year": 320,
             "work": "The Divine Institutes",
             "quote": "But that Christ, after His passion and resurrection, was about to ascend to God the Father, David bore witness in these words in the cixth Psalm: The Lord said to my Lord, Sit at my right hand, until I make Your enemies Your footstool. Whom could this prophet, being himself a king, call his Lord, who sat at the right hand of God, but Christ the Son of God, who is King of kings and Lord of lords?",
             "url": "https://www.newadvent.org/fathers/07014.htm",
-            "chunk_id": "07014_p02",
-            "year": 320
+            "chunk_id": "07014_p02"
           }
         ]
       }
@@ -1286,13 +1188,6 @@
         "universal_canonical_weight_20": 18
       },
       "date": "Traditional: late eighth century BC (Isaiah of Jerusalem); critical consensus: about 550–539 BC during the late Babylonian exile. Earliest manuscript: the Great Isaiah Scroll (1QIsaᵃ, about 125 BC).",
-      "early_church_witness": [
-        "Irenaeus of Lyons, Against Heresies",
-        "Clement of Alexandria, Exhortation to the Heathen (Protrepticus)",
-        "Justin Martyr, Dialogue with Trypho",
-        "Tertullian, Against Marcion",
-        "Origen, Commentary on the Gospel of John"
-      ],
       "id": "isaiah-40-3-5-wilderness-voice",
       "mt_reference": "Isaiah 40:3–5",
       "name": "A Voice Calling to Prepare the Lord's Way in the Wilderness",
@@ -1334,19 +1229,19 @@
         "quotes": [
           {
             "father": "Irenaeus of Lyons",
+            "death_year": 202,
             "work": "Against Heresies",
             "quote": "He preached to them, therefore, the repentance from wickedness, but he did not declare to them another God, besides Him who made the promise to Abraham; he, the forerunner of Christ, of whom Matthew again says, and Luke likewise, For this is he that was spoken of from the Lord by the prophet, The voice of one crying in the wilderness, Prepare the way of the Lord, make straight the paths of our God.",
             "url": "https://www.newadvent.org/fathers/0103309.htm",
-            "chunk_id": "0103_g017",
-            "year": 202
+            "chunk_id": "0103_g017"
           },
           {
             "father": "Clement of Alexandria",
+            "death_year": 215,
             "work": "Exhortation to the Heathen (Protrepticus)",
-            "quote": "Who, then, is John? John 1:23 In a word, we may say, The beseeching voice of the Word crying in the wilderness. What do you cry, O voice? Tell us also. Make straight the paths of the Lord. Isaiah 40:3 John is the forerunner, and that voice the precursor of the Word; an inviting voice, preparing for salvation — a voice urging men on to the inheritance of the heavens, and through which the barren and the desolate is childless no more.",
+            "quote": "Who, then, is John? In a word, we may say, The beseeching voice of the Word crying in the wilderness. What do you cry, O voice? Tell us also. Make straight the paths of the Lord. John is the forerunner, and that voice the precursor of the Word; an inviting voice, preparing for salvation — a voice urging men on to the inheritance of the heavens, and through which the barren and the desolate is childless no more.",
             "url": "https://www.newadvent.org/fathers/020801.htm",
-            "chunk_id": "020801",
-            "year": 215
+            "chunk_id": "020801"
           }
         ]
       }
@@ -1362,11 +1257,6 @@
         "universal_canonical_weight_20": 14
       },
       "date": "Traditional: c. 450–430 BC; critical consensus: 5th c. BC, with MT 3:22–24 (Eng. 4:4–6) possibly added 4th c. BC (earliest MS: 4QXIIᵃ, c. 150–125 BC)",
-      "early_church_witness": [
-        "Justin Martyr, Dialogue with Trypho",
-        "Origen of Alexandria, Commentary on the Gospel of Matthew",
-        "John Chrysostom, Homilies on the Gospel of Matthew"
-      ],
       "id": "malachi-4-5-6-elijah-forerunner",
       "mt_reference": "Malachi 4:5–6 (Hebrew 3:23–24)",
       "name": "The Elijah Forerunner Applied to John the Baptist",
@@ -1400,19 +1290,19 @@
         "quotes": [
           {
             "father": "Justin Martyr",
+            "death_year": 165,
             "work": "Dialogue with Trypho",
             "quote": "If therefore Scripture compels you to admit that two advents of Christ were predicted to take place — one in which He would appear suffering, and dishonoured, and without comeliness; but the other in which He would come glorious and Judge of all, as has been made manifest in many of the fore-cited passages — shall we not suppose that the word of God has proclaimed that Elijah shall be the precursor of the great and terrible day, that is, of His second advent?",
             "url": "https://www.newadvent.org/fathers/01284.htm",
-            "chunk_id": "01284",
-            "year": 165
+            "chunk_id": "01284"
           },
           {
             "father": "Origen of Alexandria",
+            "death_year": 254,
             "work": "Commentary on the Gospel of Matthew",
             "quote": "And it seems to be indicated by these words, that Elijah was to prepare for the glorious coming of Christ by certain holy words and dispositions in their souls, those who had been made fittest for this, which those upon earth could not have endured, because of the excellency of the glory, unless they had been prepared before hand by Elijah.",
             "url": "https://www.newadvent.org/fathers/101613.htm",
-            "chunk_id": "101613_p01",
-            "year": 254
+            "chunk_id": "101613_p01"
           }
         ]
       }
@@ -1428,13 +1318,6 @@
         "universal_canonical_weight_20": 18
       },
       "date": "Anonymous psalm; traditional views span Davidic to post-exilic (c. 1000–400 BC); critical consensus: late pre-exilic or post-exilic (c. 6th–4th c. BC); earliest witnesses: LXX Psalter (2nd c. BC), 4QPsᵇ (late 1st c. BC–1st c. AD; v. 22 missing), 11QPsᵃ (c. 30–50 AD)",
-      "early_church_witness": [
-        "Tertullian of Carthage, Against Marcion",
-        "Origen of Alexandria, Commentary on the Gospel of John",
-        "Epistle of Barnabas",
-        "Irenaeus, Against Heresies",
-        "Tertullian, Against Marcion"
-      ],
       "id": "psalm-118-22-26-rejected-cornerstone",
       "mt_reference": "Psalm 118:22–23, 25–26",
       "name": "The Rejected Stone Becoming the Chief Cornerstone",
@@ -1478,19 +1361,19 @@
         "quotes": [
           {
             "father": "Tertullian of Carthage",
+            "death_year": 220,
             "work": "Against Marcion",
-            "quote": "He feared, no doubt, that our building was to stand in Christ upon the foundation of the ancient prophets, since the apostle himself never fails to build us up everywhere with (the words of) the prophets. For whence did he learn to call Christ the chief corner-stone, Ephesians 2:20 but from the figure given him in the Psalm: The stone which the builders rejected has become the head (stone) of the corner?",
+            "quote": "He feared, no doubt, that our building was to stand in Christ upon the foundation of the ancient prophets, since the apostle himself never fails to build us up everywhere with (the words of) the prophets. For whence did he learn to call Christ the chief corner-stone, but from the figure given him in the Psalm: The stone which the builders rejected has become the head (stone) of the corner?",
             "url": "https://www.newadvent.org/fathers/03125.htm",
-            "chunk_id": "03125_p06",
-            "year": 220
+            "chunk_id": "03125_p06"
           },
           {
             "father": "Origen of Alexandria",
+            "death_year": 254,
             "work": "Commentary on the Gospel of John",
             "quote": "And in the Psalms our Lord is called the stone, as follows: The stone which the builders rejected is made the head of the corner. It is from the Lord, and it is wonderful in our eyes.",
             "url": "https://www.newadvent.org/fathers/101501.htm",
-            "chunk_id": "101501_p02",
-            "year": 254
+            "chunk_id": "101501_p02"
           }
         ]
       }
@@ -1511,12 +1394,6 @@
         "universal_canonical_weight_20": 14
       },
       "date": "c. 740–681 BC (traditional) / 6th–5th c. BC (critical); earliest manuscript: the Great Isaiah Scroll (1QIsaᵃ, about 125 BC)",
-      "early_church_witness": [
-        "Justin Martyr, First Apology",
-        "Tertullian of Carthage, On the Resurrection of the Flesh",
-        "Justin Martyr, First Apology 48 (conflates Matt 11:5's lepers and dead into Isa 35:6; cites non-extant Acts of Pontius Pilate)",
-        "Justin Martyr, Dialogue with Trypho 69"
-      ],
       "id": "isaiah-35-4-6-healing-miracles",
       "mt_reference": "Isaiah 35:4–6",
       "name": "Healing of the Blind, Deaf, Lame, and Mute When God Saves",
@@ -1550,19 +1427,19 @@
         "quotes": [
           {
             "father": "Justin Martyr",
+            "death_year": 165,
             "work": "First Apology",
-            "quote": "And that it was predicted that our Christ should heal all diseases and raise the dead, hear what was said. There are these words: At His coming the lame shall leap as an hart, and the tongue of the stammerer shall be clear speaking: the blind shall see, and the lepers shall be cleansed; and the dead shall rise, and walk about. Isaiah 35:6 And that He did those things, you can learn from the Acts of Pontius Pilate.",
+            "quote": "And that it was predicted that our Christ should heal all diseases and raise the dead, hear what was said. There are these words: At His coming the lame shall leap as an hart, and the tongue of the stammerer shall be clear speaking: the blind shall see, and the lepers shall be cleansed; and the dead shall rise, and walk about. And that He did those things, you can learn from the Acts of Pontius Pilate.",
             "url": "https://www.newadvent.org/fathers/0126.htm",
-            "chunk_id": "0126_p03",
-            "year": 165
+            "chunk_id": "0126_p03"
           },
           {
             "father": "Tertullian of Carthage",
+            "death_year": 220,
             "work": "On the Resurrection of the Flesh",
-            "quote": "Not even of His mighty works have they used parabolic language. Or else, were not the eyes of the blind opened? Did not the tongue of the dumb recover speech? Isaiah 35:5 did not the relaxed hands and palsied knees become strong, and the lame leap as an hart? No doubt we are accustomed also to give a spiritual significance to these statements of prophecy, according to the analogy of the physical diseases which were healed by the Lord; but still they were all fulfilled literally",
+            "quote": "Not even of His mighty works have they used parabolic language. Or else, were not the eyes of the blind opened? Did not the tongue of the dumb recover speech? did not the relaxed hands and palsied knees become strong, and the lame leap as an hart? No doubt we are accustomed also to give a spiritual significance to these statements of prophecy, according to the analogy of the physical diseases which were healed by the Lord; but still they were all fulfilled literally",
             "url": "https://www.newadvent.org/fathers/0316.htm",
-            "chunk_id": "0316_p02",
-            "year": 220
+            "chunk_id": "0316_p02"
           }
         ]
       }
@@ -1578,12 +1455,6 @@
         "universal_canonical_weight_20": 16
       },
       "date": "Traditional: Mosaic; critical consensus: compiled c. 6th–5th c. BC; earliest witnesses: Septuagint (c. 3rd c. BC), Sirach 44:21 (c. 180 BC), and 4QGen-Exodᵃ (c. 125–100 BC, Gen 22:14 only)",
-      "early_church_witness": [
-        "Irenaeus of Lyons, Against Heresies",
-        "Tertullian of Carthage, On the Flesh of Christ",
-        "Justin Martyr, Dialogue with Trypho",
-        "Irenaeus, Against Heresies"
-      ],
       "id": "genesis-12-3-abrahamic-blessing",
       "mt_reference": "Genesis 12:3; 22:18",
       "name": "All Nations Blessed Through Abraham and His Offspring",
@@ -1622,19 +1493,19 @@
         "quotes": [
           {
             "father": "Irenaeus of Lyons",
+            "death_year": 202,
             "work": "Against Heresies",
-            "quote": "You are the children of the prophets, and of the covenant which God made with our fathers, saying unto Abraham, And in your seed shall all the kindreds of the earth be blessed. Unto you first, God, having raised up His Son, sent Him blessing you, that each may turn himself from his iniquities. Acts 3:12, etc. Peter, together with John, preached to them this plain message of glad tidings, that the promise which God made to the fathers had been fulfilled by Jesus",
+            "quote": "You are the children of the prophets, and of the covenant which God made with our fathers, saying unto Abraham, And in your seed shall all the kindreds of the earth be blessed. Unto you first, God, having raised up His Son, sent Him blessing you, that each may turn himself from his iniquities. Peter, together with John, preached to them this plain message of glad tidings, that the promise which God made to the fathers had been fulfilled by Jesus",
             "url": "https://www.newadvent.org/fathers/0103312.htm",
-            "chunk_id": "0103312",
-            "year": 202
+            "chunk_id": "0103312"
           },
           {
             "father": "Tertullian of Carthage",
+            "death_year": 220,
             "work": "On the Flesh of Christ",
-            "quote": "For, unfolding the promised blessing upon all nations in the person of Abraham, And in your seed shall all nations of the earth be blessed, he adds, He says not, And to seeds, as of many; but as of one, And to your seed, which is Christ. Galatians 3:8, 16 When we read and believe these things, what sort of flesh ought we, and can we, acknowledge in Christ? Surely none other than Abraham's, since Christ is the seed of Abraham",
+            "quote": "For, unfolding the promised blessing upon all nations in the person of Abraham, And in your seed shall all nations of the earth be blessed, he adds, He says not, And to seeds, as of many; but as of one, And to your seed, which is Christ. When we read and believe these things, what sort of flesh ought we, and can we, acknowledge in Christ? Surely none other than Abraham's, since Christ is the seed of Abraham",
             "url": "https://www.newadvent.org/fathers/0315.htm",
-            "chunk_id": "0315_p03",
-            "year": 220
+            "chunk_id": "0315_p03"
           }
         ]
       }
@@ -1655,16 +1526,6 @@
         "universal_canonical_weight_20": 11
       },
       "date": "Hebrew numbering: Isaiah 9:5–6 (English and Greek: 9:6–7). Traditional and widely held critical view: about 735–701 BC, with some proposing late seventh-century or post-exilic dates. Earliest surviving copy: the Great Isaiah Scroll (1QIsaᵃ, column VIII, about 125 BC).",
-      "early_church_witness": [
-        "Justin Martyr, First Apology",
-        "Origen of Alexandria, Commentary on the Gospel of John",
-        "Justin Martyr, Dialogue with Trypho (2nd c., Old Greek 'Messenger of great counsel')",
-        "Tertullian of Carthage, On the Flesh of Christ (early 3rd c., Old Greek/Latin 'Angel of great counsel')",
-        "Athanasius the Apostolic, On Luke 10:22 and Matthew 11:27 (In Illud Omnia) (4th c., expanded LXX citing 'Mighty God')",
-        "Gregory of Nyssa, Against Eunomius (4th c., Nicene reception citing LXX 'Angel of mighty counsel' and 'Father of the age to come')",
-        "Augustine of Hippo, Sermons on Selected Lessons of the New Testament (4th–5th c., post-Nicene reception)",
-        "John Cassian, On the Incarnation of the Lord, Against Nestorius (5th c., post-Nicene reception)"
-      ],
       "id": "isaiah-9-6-7-davidic-child-king",
       "mt_reference": "Isaiah 9:6–7 (Hebrew 9:5–6)",
       "name": "A Royal Child Ruling David's Endless Throne in Peace",
@@ -1703,19 +1564,19 @@
         "quotes": [
           {
             "father": "Justin Martyr",
+            "death_year": 165,
             "work": "First Apology",
-            "quote": "And how Christ after He was born was to escape the notice of other men until He grew to man's estate, which also came to pass, hear what was foretold regarding this. There are the following predictions: — Unto us a child is born, and unto us a young man is given, and the government shall be upon His shoulders; Isaiah 9:6 which is significant of the power of the cross, for to it, when He was crucified, He applied His shoulders",
+            "quote": "And how Christ after He was born was to escape the notice of other men until He grew to man's estate, which also came to pass, hear what was foretold regarding this. There are the following predictions: — Unto us a child is born, and unto us a young man is given, and the government shall be upon His shoulders; which is significant of the power of the cross, for to it, when He was crucified, He applied His shoulders",
             "url": "https://www.newadvent.org/fathers/0126.htm",
-            "chunk_id": "0126_p02",
-            "year": 165
+            "chunk_id": "0126_p02"
           },
           {
             "father": "Origen of Alexandria",
+            "death_year": 254,
             "work": "Commentary on the Gospel of John",
-            "quote": "For no one knows the Father save the Son, Matthew 11:27 and he to whomsoever the Son reveals Him, and inasmuch as He is the Word He is the Messenger of Great Counsel, Isaiah 9:5-6 who has the government upon His shoulders; for He entered on His kingdom by enduring the cross.",
+            "quote": "For no one knows the Father save the Son, and he to whomsoever the Son reveals Him, and inasmuch as He is the Word He is the Messenger of Great Counsel, who has the government upon His shoulders; for He entered on His kingdom by enduring the cross.",
             "url": "https://www.newadvent.org/fathers/101501.htm",
-            "chunk_id": "101501_p04",
-            "year": 254
+            "chunk_id": "101501_p04"
           }
         ]
       }
@@ -1731,11 +1592,6 @@
         "universal_canonical_weight_20": 17
       },
       "date": "Traditional: ninth century BC. Critical consensus: fifth to fourth century BC. Earliest witnesses: the Greek Septuagint (second century BC) and the Wadi Murabba'at Minor Prophets scroll (MurXII, late first to early second century AD). Earlier Qumran scrolls (4QXIIᶜ, about 75 BC; 4QXIIᵍ, about 25 BC) lack this passage.",
-      "early_church_witness": [
-        "Justin Martyr, Dialogue with Trypho",
-        "Irenaeus of Lyons, Against Heresies",
-        "Tertullian, Against Marcion"
-      ],
       "id": "joel-2-28-32-outpouring-of-spirit",
       "mt_reference": "Joel 2:28–32 (Hebrew 3:1–5)",
       "name": "Outpouring of God's Spirit on All Flesh (Joel 3:1–5; English 2:28–32)",
@@ -1780,19 +1636,19 @@
         "quotes": [
           {
             "father": "Justin Martyr",
+            "death_year": 165,
             "work": "Dialogue with Trypho",
             "quote": "I have already said, and do again say, that it had been prophesied that this would be done by Him after His ascension to heaven. It is accordingly said, 'He ascended on high, He led captivity captive, He gave gifts unto the sons of men.' And again, in another prophecy it is said: 'And it shall come to pass after this, I will pour out My Spirit on all flesh, and on My servants, and on My handmaids, and they shall prophesy.'",
             "url": "https://www.newadvent.org/fathers/01286.htm",
-            "chunk_id": "01286_p02",
-            "year": 165
+            "chunk_id": "01286_p02"
           },
           {
             "father": "Irenaeus of Lyons",
+            "death_year": 202,
             "work": "Against Heresies",
-            "quote": "It shall come to pass in the last days, says God, I will pour out of my Spirit upon all flesh, and they shall prophesy. Joel 2:28 The God, therefore, who did promise by the prophet, that He would send His Spirit upon the whole human race, was He who did send; and God Himself is announced by Peter as having fulfilled His own promise.",
+            "quote": "It shall come to pass in the last days, says God, I will pour out of my Spirit upon all flesh, and they shall prophesy. The God, therefore, who did promise by the prophet, that He would send His Spirit upon the whole human race, was He who did send; and God Himself is announced by Peter as having fulfilled His own promise.",
             "url": "https://www.newadvent.org/fathers/0103312.htm",
-            "chunk_id": "0103312",
-            "year": 202
+            "chunk_id": "0103312"
           }
         ]
       }
@@ -1813,13 +1669,6 @@
         "universal_canonical_weight_20": 13
       },
       "date": "c. 1446–1406 BC (traditional) / archaic poetry c. 10th–8th c. BC, compiled c. 6th–5th c. BC (critical); earliest scrolls: Leviticus–Numbers (4QLev-Numᵃ, about 150 BC) and Testimonia (4Q175, about 100–75 BC)",
-      "early_church_witness": [
-        "Justin Martyr, Dialogue with Trypho",
-        "Irenaeus of Lyons, Against Heresies",
-        "Justin Martyr, Dialogue with Trypho 106",
-        "Irenaeus, Against Heresies 3.9.2",
-        "Origen, Against Celsus 1.59–60"
-      ],
       "id": "numbers-24-17-star-out-of-jacob",
       "mt_reference": "Numbers 24:17",
       "name": "Balaam's Oracle of a Star and Scepter From Jacob",
@@ -1850,19 +1699,19 @@
         "quotes": [
           {
             "father": "Justin Martyr",
+            "death_year": 165,
             "work": "Dialogue with Trypho",
-            "quote": "And that He should arise like a star from the seed of Abraham, Moses showed before hand when he thus said, 'A star shall arise from Jacob, and a leader from Israel;' Numbers 24:17 and another Scripture says, 'Behold a man; the East is His name.' Accordingly, when a star rose in heaven at the time of His birth, as is recorded in the memoirs of His apostles, the Magi from Arabia, recognising the sign by this, came and worshipped Him.",
+            "quote": "And that He should arise like a star from the seed of Abraham, Moses showed before hand when he thus said, 'A star shall arise from Jacob, and a leader from Israel;' and another Scripture says, 'Behold a man; the East is His name.' Accordingly, when a star rose in heaven at the time of His birth, as is recorded in the memoirs of His apostles, the Magi from Arabia, recognising the sign by this, came and worshipped Him.",
             "url": "https://www.newadvent.org/fathers/01287.htm",
-            "chunk_id": "01287_p02",
-            "year": 165
+            "chunk_id": "01287_p02"
           },
           {
             "father": "Irenaeus of Lyons",
+            "death_year": 202,
             "work": "Against Heresies",
-            "quote": "Therefore there is one and the same God, who was proclaimed by the prophets and announced by the Gospel; and His Son, who was of the fruit of David's body, that is, of the virgin of [the house of] David, and Emmanuel; whose star also Balaam thus prophesied: There shall come a star out of Jacob, and a leader shall rise in Israel. Numbers 24:17",
+            "quote": "Therefore there is one and the same God, who was proclaimed by the prophets and announced by the Gospel; and His Son, who was of the fruit of David's body, that is, of the virgin of [the house of] David, and Emmanuel; whose star also Balaam thus prophesied: There shall come a star out of Jacob, and a leader shall rise in Israel.",
             "url": "https://www.newadvent.org/fathers/0103309.htm",
-            "chunk_id": "0103_g017",
-            "year": 202
+            "chunk_id": "0103_g017"
           }
         ]
       }
@@ -1878,12 +1727,6 @@
         "universal_canonical_weight_20": 17
       },
       "date": "Traditional: c. 1446 or 1260s BC (Moses); modern critical consensus: compiled 6th–5th century BC from earlier and Priestly traditions; earliest MSS of vv. 5, 46: 4QpaleoGen-Exodˡ (c. 100–25 BC, Exod 12:5, 46) and 4QExodᶜ (c. 50–25 BC, v. 46; earliest Exodus MS overall is 4QExod-Levᶠ, c. 250 BC, preserving chs. 38–40); LXX c. 3rd century BC",
-      "early_church_witness": [
-        "Justin Martyr, Dialogue with Trypho",
-        "Origen of Alexandria, Commentary on the Gospel of John",
-        "Melito of Sardis, On Pascha",
-        "Irenaeus, Against Heresies"
-      ],
       "id": "exodus-12-passover-lamb",
       "mt_reference": "Exodus 12:5, 46 (cf. Numbers 9:12)",
       "name": "The Unblemished Passover Lamb or Young Goat With Unbroken Bones",
@@ -1921,19 +1764,19 @@
         "quotes": [
           {
             "father": "Justin Martyr",
+            "death_year": 165,
             "work": "Dialogue with Trypho",
             "quote": "The mystery, then, of the lamb which God enjoined to be sacrificed as the passover, was a type of Christ; with whose blood, in proportion to their faith in Him, they anoint their houses, i.e., themselves, who believe in Him.",
             "url": "https://www.newadvent.org/fathers/01283.htm",
-            "chunk_id": "01283_p01",
-            "year": 165
+            "chunk_id": "01283_p01"
           },
           {
             "father": "Origen of Alexandria",
+            "death_year": 254,
             "work": "Commentary on the Gospel of John",
             "quote": "The sentence, A bone of it you shall not break, John appears to have made use of in his Gospel, as applying to the transactions connected with Christ, and connecting with them the occasion spoken of in the law when those eating the sheep are bidden not to break a bone of it.",
             "url": "https://www.newadvent.org/fathers/101510.htm",
-            "chunk_id": "101510_p02",
-            "year": 254
+            "chunk_id": "101510_p02"
           }
         ]
       }
@@ -1949,12 +1792,6 @@
         "universal_canonical_weight_20": 14
       },
       "date": "c. 15th–13th c. BC (traditional) / 10th–5th c. BC (critical, monarchic-era tribal poetry); LXX c. 3rd c. BC; 4Q252 c. 50 BC–AD 25",
-      "early_church_witness": [
-        "Justin Martyr, Dialogue with Trypho",
-        "Origen of Alexandria, De Principiis (On First Principles)",
-        "Augustine of Hippo, Reply to Faustus the Manichaean (Contra Faustum)",
-        "Justin Martyr, First Apology"
-      ],
       "id": "genesis-49-10-scepter-of-judah",
       "mt_reference": "Genesis 49:10",
       "name": "The Scepter of Judah and the Obedience of the Peoples",
@@ -1993,19 +1830,19 @@
         "quotes": [
           {
             "father": "Justin Martyr",
+            "death_year": 165,
             "work": "Dialogue with Trypho",
-            "quote": "He speaks therefore in the passage relating to Judah: 'A prince shall not fail from Judah, nor a ruler from his thighs, till that which is laid up for him come; and He shall be the expectation of the nations.' Genesis 49:10 And it is plain that this was spoken not of Judah, but of Christ.",
+            "quote": "He speaks therefore in the passage relating to Judah: 'A prince shall not fail from Judah, nor a ruler from his thighs, till that which is laid up for him come; and He shall be the expectation of the nations.' And it is plain that this was spoken not of Judah, but of Christ.",
             "url": "https://www.newadvent.org/fathers/01288.htm",
-            "chunk_id": "01288_p01",
-            "year": 165
+            "chunk_id": "01288_p01"
           },
           {
             "father": "Origen of Alexandria",
+            "death_year": 254,
             "work": "De Principiis (On First Principles)",
-            "quote": "And since the prediction declares that the ruler shall not fail from Judah, and the leader from between his thighs, until what is reserved for Him shall come, it is manifest that He has come to whom (belongs) what is reserved — the expecta­tion of the Gentiles. And this is clear from the multitude of the heathen who have believed on God through Jesus Christ.",
+            "quote": "And since the prediction declares that the ruler shall not fail from Judah, and the leader from between his thighs, until what is reserved for Him shall come, it is manifest that He has come to whom (belongs) what is reserved — the expectation of the Gentiles. And this is clear from the multitude of the heathen who have believed on God through Jesus Christ.",
             "url": "https://www.newadvent.org/fathers/04124.htm",
-            "chunk_id": "04124_p02",
-            "year": 254
+            "chunk_id": "04124_p02"
           }
         ]
       }
@@ -2021,13 +1858,6 @@
         "universal_canonical_weight_20": 15
       },
       "date": "Traditional: 8th c. BC (c. 740–680 BC); critical consensus: late exilic Deutero-Isaiah (c. 545–539 BC); earliest manuscript: Great Isaiah Scroll (1QIsaᵃ, c. 125 BC)",
-      "early_church_witness": [
-        "Justin Martyr, Dialogue with Trypho",
-        "Tertullian of Carthage, Against Praxeas",
-        "Epistle of Barnabas",
-        "Tertullian, Of Patience",
-        "Tertullian, An Answer to the Jews"
-      ],
       "id": "isaiah-42-1-6-gentle-servant-nations",
       "mt_reference": "Isaiah 42:1–4, 6",
       "name": "The Gentle Servant Bringing Justice and Light to the Nations",
@@ -2070,19 +1900,19 @@
         "quotes": [
           {
             "father": "Justin Martyr",
+            "death_year": 165,
             "work": "Dialogue with Trypho",
-            "quote": "And again in other words He cries: 'I the Lord have called You in righteousness, and will hold Your hand, and will strengthen You, and will give You for a covenant of the people, for a light of the Gentiles, to open the eyes of the blind, to bring out the prisoners from their bonds.' Isaiah 42:6 These words, indeed, sirs, refer also to Christ, and concern the enlightened nations; or will you say again, He speaks to them of the law and the proselytes?",
+            "quote": "And again in other words He cries: 'I the Lord have called You in righteousness, and will hold Your hand, and will strengthen You, and will give You for a covenant of the people, for a light of the Gentiles, to open the eyes of the blind, to bring out the prisoners from their bonds.' These words, indeed, sirs, refer also to Christ, and concern the enlightened nations; or will you say again, He speaks to them of the law and the proselytes?",
             "url": "https://www.newadvent.org/fathers/01288.htm",
-            "chunk_id": "01288_p02",
-            "year": 165
+            "chunk_id": "01288_p02"
           },
           {
             "father": "Tertullian of Carthage",
+            "death_year": 220,
             "work": "Against Praxeas",
-            "quote": "Hear, then, other utterances also of the Father concerning the Son by the mouth of Isaiah: Behold my Son, whom I have chosen; my beloved, in whom I am well pleased: I will put my Spirit upon Him, and He shall bring forth judgment to the Gentiles. Isaiah 42:1",
+            "quote": "Hear, then, other utterances also of the Father concerning the Son by the mouth of Isaiah: Behold my Son, whom I have chosen; my beloved, in whom I am well pleased: I will put my Spirit upon Him, and He shall bring forth judgment to the Gentiles.",
             "url": "https://www.newadvent.org/fathers/0317.htm",
-            "chunk_id": "0317_p02",
-            "year": 220
+            "chunk_id": "0317_p02"
           }
         ]
       }
@@ -2098,13 +1928,6 @@
         "universal_canonical_weight_20": 13
       },
       "date": "Traditional: c. 520–480 BC; critical consensus (Zech 9–14): 5th–3rd century BC (earliest manuscript with Zech 12 fragments: 4QXIIᵉ / 4Q80, c. 75–50 BC, fragmentary at v. 10; Old Greek LXX c. 2nd century BC)",
-      "early_church_witness": [
-        "Irenaeus of Lyons, Against Heresies",
-        "Tertullian of Carthage, On the Resurrection of the Flesh",
-        "Justin Martyr, First Apology",
-        "Justin Martyr, Dialogue with Trypho",
-        "Tertullian, Against Marcion"
-      ],
       "id": "zechariah-12-10-pierced-one",
       "mt_reference": "Zechariah 12:10",
       "name": "Mourning Over the Pierced One in Zechariah",
@@ -2141,19 +1964,19 @@
         "quotes": [
           {
             "father": "Irenaeus of Lyons",
+            "death_year": 202,
             "work": "Against Heresies",
-            "quote": "For some of them, beholding Him in glory, saw His glorious life (conversationem) at the Father's right hand; others beheld Him coming on the clouds as the Son of man; Daniel 7:13 and those who declared regarding Him, They shall look on Him whom they have pierced, Zechariah 12:10 indicated His [second] advent, concerning which He Himself says, Do you think that when the Son of man comes, He shall find faith on the earth?",
+            "quote": "For some of them, beholding Him in glory, saw His glorious life (conversationem) at the Father's right hand; others beheld Him coming on the clouds as the Son of man; and those who declared regarding Him, They shall look on Him whom they have pierced, indicated His [second] advent, concerning which He Himself says, Do you think that when the Son of man comes, He shall find faith on the earth?",
             "url": "https://www.newadvent.org/fathers/0103433.htm",
-            "chunk_id": "0103_g031",
-            "year": 202
+            "chunk_id": "0103_g031"
           },
           {
             "father": "Tertullian of Carthage",
+            "death_year": 220,
             "work": "On the Resurrection of the Flesh",
-            "quote": "Who has yet beheld Jesus descending from heaven in like manner as the apostles saw Him ascend, according to the appointment of the two angels? Acts 1:11 Up to the present moment they have not, tribe by tribe, smitten their breasts, looking on Him whom they pierced.",
+            "quote": "Who has yet beheld Jesus descending from heaven in like manner as the apostles saw Him ascend, according to the appointment of the two angels? Up to the present moment they have not, tribe by tribe, smitten their breasts, looking on Him whom they pierced.",
             "url": "https://www.newadvent.org/fathers/0316.htm",
-            "chunk_id": "0316_p03",
-            "year": 220
+            "chunk_id": "0316_p03"
           }
         ]
       }
@@ -2169,10 +1992,6 @@
         "universal_canonical_weight_20": 14
       },
       "date": "Traditional: about 1446–1406 BC. Critical consensus: sixth to fifth century BC. For the book of Leviticus, the earliest Hebrew copy is a Qumran Exodus–Leviticus scroll (4QExod-Levᶠ, about 250 BC, preserving only parts of Exodus 38–40 and Leviticus 1–2). For this passage, the earliest Hebrew witness is a Qumran Leviticus–Numbers scroll (4QLev-Numᵃ, about 150 BC, from verse 15). A Qumran Aramaic scroll (4QtgLev, second century BC) preserves verses 12–15 and 18–21 of chapter 16.",
-      "early_church_witness": [
-        "John Chrysostom, Homilies on the Epistle to the Hebrews",
-        "Origen, Homilies on Leviticus"
-      ],
       "id": "leviticus-16-day-of-atonement",
       "mt_reference": "Leviticus 16:14–16",
       "name": "Day of Atonement High Priest Entering the Sanctuary With Blood",
@@ -2206,11 +2025,11 @@
         "quotes": [
           {
             "father": "John Chrysostom",
+            "death_year": 407,
             "work": "Homilies on the Epistle to the Hebrews",
             "quote": "Nor yet that He should offer Himself often, as the High Priest enters into the Holy place every year with blood of others. Seest Thou how many are the differences? The often for the once; the blood of others, for His own. Great is the distance. He is Himself then both victim and Priest and sacrifice.",
             "url": "https://www.newadvent.org/fathers/240217.htm",
-            "chunk_id": "2402_g016",
-            "year": 407
+            "chunk_id": "2402_g016"
           }
         ]
       }
@@ -2226,11 +2045,6 @@
         "universal_canonical_weight_20": 13
       },
       "date": "Traditional: Davidic, about 1000 BC. Critical consensus: 9th–5th century BC (Hebrew 41:10). Septuagint Psalter: about 2nd century BC. Echoed in the Thanksgiving Hymns (1QHᵃ, about 1st century BC). Earliest full Greek copies: Codex Vaticanus and Codex Sinaiticus (4th century AD).",
-      "early_church_witness": [
-        "Tertullian of Carthage, Against Marcion",
-        "Origen, Commentary on the Gospel of John",
-        "Augustine of Hippo, City of God"
-      ],
       "id": "psalm-41-9-betrayed-by-table-companion",
       "mt_reference": "Psalm 41:9 (Hebrew 41:10)",
       "name": "Betrayed by a Table Companion Who Lifts His Heel",
@@ -2260,11 +2074,11 @@
         "quotes": [
           {
             "father": "Tertullian of Carthage",
+            "death_year": 220,
             "work": "Against Marcion",
             "quote": "He might also have been betrayed by any stranger, did I not find that even here too He fulfilled a Psalm: He who ate bread with me has lifted up his heel against me.",
             "url": "https://www.newadvent.org/fathers/03124.htm",
-            "chunk_id": "03124_p11",
-            "year": 220
+            "chunk_id": "03124_p11"
           }
         ]
       }
@@ -2280,9 +2094,6 @@
         "universal_canonical_weight_20": 10
       },
       "date": "Traditional: reign of Zedekiah (about 597–586 BC); critical scholars debate a pre-586 core versus exilic or post-exilic editing. Earliest witness to this passage: the Greek Septuagint (second century BC).",
-      "early_church_witness": [
-        "Augustine of Hippo, City of God"
-      ],
       "id": "jeremiah-23-5-6-righteous-branch",
       "mt_reference": "Jeremiah 23:5–6",
       "name": "A Righteous Davidic Branch Executing Justice and Righteousness",
@@ -2320,11 +2131,11 @@
         "quotes": [
           {
             "father": "Augustine of Hippo",
+            "death_year": 430,
             "work": "City of God",
             "quote": "Again the same prophet says concerning Him, Behold the days come, says the Lord, that I will raise up unto David a righteous shoot, and a King shall reign and shall be wise, and shall do judgment and justice in the earth. In those days Judah shall be saved, and Israel shall dwell confidently: and this is the name which they shall call Him, Our righteous Lord.",
             "url": "https://www.newadvent.org/fathers/120118.htm",
-            "chunk_id": "120118_p03",
-            "year": 430
+            "chunk_id": "120118_p03"
           }
         ]
       }
@@ -2340,12 +2151,6 @@
         "universal_canonical_weight_20": 15
       },
       "date": "About 705–701 BC (traditional and critical: First Isaiah, Assyrian crisis; minor later editing possible). Earliest manuscript: Great Isaiah Scroll (1QIsaᵃ, about 125 BC).",
-      "early_church_witness": [
-        "Irenaeus of Lyons, Against Heresies",
-        "Tertullian of Carthage, Against Marcion",
-        "Epistle of Barnabas",
-        "Irenaeus, Against Heresies"
-      ],
       "id": "isaiah-28-16-precious-cornerstone",
       "mt_reference": "Isaiah 28:16",
       "name": "The Tested, Precious Cornerstone in Zion",
@@ -2377,19 +2182,19 @@
         "quotes": [
           {
             "father": "Irenaeus of Lyons",
+            "death_year": 202,
             "work": "Against Heresies",
-            "quote": "For this stone from the earth derives existence from both the power and the wisdom of God. Wherefore also Isaiah says: Thus says the Lord, Behold, I deposit in the foundations of Zion a stone, precious, elect, the chief, the corner-one, to be had in honour. Isaiah 28:16 So, then, we understand that His advent in human nature was not by the will of a man, but by the will of God.",
+            "quote": "For this stone from the earth derives existence from both the power and the wisdom of God. Wherefore also Isaiah says: Thus says the Lord, Behold, I deposit in the foundations of Zion a stone, precious, elect, the chief, the corner-one, to be had in honour. So, then, we understand that His advent in human nature was not by the will of a man, but by the will of God.",
             "url": "https://www.newadvent.org/fathers/0103321.htm",
-            "chunk_id": "0103_g023",
-            "year": 202
+            "chunk_id": "0103_g023"
           },
           {
             "father": "Tertullian of Carthage",
+            "death_year": 220,
             "work": "Against Marcion",
-            "quote": "And was it not Paul himself who was there foretold, destined to be taken away from Judah — that is, from Judaism — for the erection of Christianity, in order to lay that only foundation, which is Christ? 1 Corinthians 3:11 Of this work the Creator also by the same prophet says, Behold, I lay in Sion for a foundation a precious stone and honourable; and he that rests thereon shall not be confounded.",
+            "quote": "And was it not Paul himself who was there foretold, destined to be taken away from Judah — that is, from Judaism — for the erection of Christianity, in order to lay that only foundation, which is Christ? Of this work the Creator also by the same prophet says, Behold, I lay in Sion for a foundation a precious stone and honourable; and he that rests thereon shall not be confounded.",
             "url": "https://www.newadvent.org/fathers/03125.htm",
-            "chunk_id": "03125_p02",
-            "year": 220
+            "chunk_id": "03125_p02"
           }
         ]
       }
@@ -2405,12 +2210,6 @@
         "universal_canonical_weight_20": 15
       },
       "date": "Traditional: about 1000 BC. Critical consensus: tenth to fourth century BC. Earliest witnesses: the Greek Septuagint Psalter (second century BC) and a Qumran Psalms scroll (4QPsᶜ, about AD 50–68, preserving verses 7–9).",
-      "early_church_witness": [
-        "Origen of Alexandria, Against Celsus (Contra Celsum)",
-        "Cyprian of Carthage, Three Books of Testimonies Against the Jews",
-        "Irenaeus of Lyons, Against Heresies",
-        "John Chrysostom, Homilies on the First Epistle to the Corinthians"
-      ],
       "id": "psalm-16-8-11-not-abandoned-to-sheol",
       "mt_reference": "Psalm 16:8–11",
       "name": "God's Faithful One Not Abandoned to Sheol or the Pit",
@@ -2451,19 +2250,19 @@
         "quotes": [
           {
             "father": "Origen of Alexandria",
+            "death_year": 254,
             "work": "Against Celsus (Contra Celsum)",
             "quote": "And He took His life, when He manifested Himself to His disciples, having in their presence foretold to the unbelieving Jews, Destroy this temple, and in three days I will raise it up again, and He spoke this of the temple of His body; the prophets, moreover, having predicted such a result in many other passages of their writings, and in this, My flesh also shall rest in hope: for You will not leave my soul in hell, neither will You suffer Your Holy One to see corruption.",
             "url": "https://www.newadvent.org/fathers/04163.htm",
-            "chunk_id": "04163_p02",
-            "year": 254
+            "chunk_id": "04163_p02"
           },
           {
             "father": "Cyprian of Carthage",
+            "death_year": 258,
             "work": "Three Books of Testimonies Against the Jews",
             "quote": "24. That He was not to be overcome of death, nor should remain in Hades In the twenty-ninth Psalm: O Lord, You have brought back my soul from hell. Also in the fifteenth Psalm: You will not leave my soul in hell, neither will You suffer Your Holy One to see corruption.",
             "url": "https://www.newadvent.org/fathers/050712b.htm",
-            "chunk_id": "050712b_p02",
-            "year": 258
+            "chunk_id": "050712b_p02"
           }
         ]
       }
@@ -2479,11 +2278,6 @@
         "universal_canonical_weight_20": 13
       },
       "date": "Traditional: about 733–732 BC (Isaiah of Jerusalem); critical consensus: late eighth century BC, with some proposing later editing. Earliest manuscript: the Great Isaiah Scroll (1QIsaᵃ, about 125 BC).",
-      "early_church_witness": [
-        "Tertullian of Carthage, Against Marcion",
-        "Cyprian of Carthage, Three Books of Testimonies Against the Jews",
-        "Tertullian, Against Marcion"
-      ],
       "id": "isaiah-9-1-2-galilee-great-light",
       "mt_reference": "Isaiah 9:1–2 (Hebrew 8:23–9:1)",
       "name": "A Great Light Dawning in Galilee of the Gentiles",
@@ -2517,19 +2311,19 @@
         "quotes": [
           {
             "father": "Tertullian of Carthage",
+            "death_year": 220,
             "work": "Against Marcion",
             "quote": "Then, what had he to do with Galilee, if he did not belong to the Creator by whom that region was destined (for His Christ) when about to enter on His ministry? As Isaiah says: Drink in this first, and be prompt, O region of Zabulon and land of Nephthalim, and you others who (inhabit) the sea-coast, and that of Jordan, Galilee of the nations, you people who sit in darkness, behold a great light",
             "url": "https://www.newadvent.org/fathers/03124.htm",
-            "chunk_id": "03124_p02",
-            "year": 220
+            "chunk_id": "03124_p02"
           },
           {
             "father": "Cyprian of Carthage",
+            "death_year": 258,
             "work": "Three Books of Testimonies Against the Jews",
             "quote": "The land of Zebulon, and the land of Nephtalim, by the way of the sea, and you others who inhabit the maritime places, and beyond Jordan of the nations. People that walk in darkness, behold yea great light; you who dwell in the region of the shadow of death, the light shall shine upon you.",
             "url": "https://www.newadvent.org/fathers/050712a.htm",
-            "chunk_id": "050712a",
-            "year": 258
+            "chunk_id": "050712a"
           }
         ]
       }
@@ -2545,10 +2339,6 @@
         "universal_canonical_weight_20": 15
       },
       "date": "Traditional: Mosaic, about 15th–13th century BC; critical consensus: pre-exilic core edited about 6th–5th century BC. Earliest manuscripts: Exodus–Leviticus scroll (4QExod-Levᶠ, about 250 BC) and Paleo-Exodus scroll (4QpaleoExodᵐ, about 100–25 BC).",
-      "early_church_witness": [
-        "Victorinus of Pettau, Commentary on the Apocalypse",
-        "John Chrysostom, Homilies on the Epistle to the Hebrews"
-      ],
       "id": "exodus-24-8-blood-of-the-covenant",
       "mt_reference": "Exodus 24:8",
       "name": "The 'Blood of the Covenant' Ceremony at Sinai",
@@ -2587,11 +2377,11 @@
           },
           {
             "father": "John Chrysostom",
+            "death_year": 407,
             "work": "Homilies on the Epistle to the Hebrews",
             "quote": "For (he says) when Moses had spoken every precept to all the people according to the law, he took the blood of calves, with water, and scarlet wool, and hyssop, and sprinkled both the book itself and all the people, saying, This is the blood of the testament, which God has enjoined unto you. Tell me then why is the book of the testament sprinkled, and also the people, except on account of the precious blood, figured from the first?",
             "url": "https://www.newadvent.org/fathers/240216.htm",
-            "chunk_id": "2402_g015",
-            "year": 407
+            "chunk_id": "2402_g015"
           }
         ]
       }
@@ -2607,10 +2397,6 @@
         "universal_canonical_weight_20": 13
       },
       "date": "Traditional: about 520–480 BC (Zechariah son of Berechiah). Critical consensus: fifth to third century BC, assigning chapters 9–14 to a later prophetic section (often called Deutero-Zechariah). Earliest witnesses for the book include a Qumran Minor Prophets Dead Sea Scroll (4QXIIᵉ, about 75–50 BC) and the Greek Septuagint (about second century BC). Verse 7 is absent from surviving Dead Sea Scrolls biblical manuscripts.",
-      "early_church_witness": [
-        "Epistle of Barnabas, Epistle of Barnabas",
-        "Justin Martyr, Dialogue with Trypho"
-      ],
       "id": "zechariah-13-7-strike-the-shepherd",
       "mt_reference": "Zechariah 13:7",
       "name": "Striking the Shepherd and Scattering the Flock",
@@ -2642,17 +2428,17 @@
           {
             "father": "Epistle of Barnabas",
             "work": "Epistle of Barnabas",
-            "quote": "For this purpose, then, He endured. For God says, The stroke of his flesh is from them; and when I shall smite the Shepherd, then the sheep of the flock shall be scattered. Zechariah 13:7 He himself willed thus to suffer, for it was necessary that He should suffer on the tree.",
+            "quote": "For this purpose, then, He endured. For God says, The stroke of his flesh is from them; and when I shall smite the Shepherd, then the sheep of the flock shall be scattered. He himself willed thus to suffer, for it was necessary that He should suffer on the tree.",
             "url": "https://www.newadvent.org/fathers/0124.htm",
             "chunk_id": "0124_p01"
           },
           {
             "father": "Justin Martyr",
+            "death_year": 165,
             "work": "Dialogue with Trypho",
             "quote": "Hence also we are strong in His faith and doctrine, since we have [this our] persuasion both from the prophets, and from those who throughout the world are seen to be worshippers of God in the name of that crucified One. The following is said, too, by Zechariah: 'O sword, rise up against My Shepherd, and against the man of My people, says the Lord of hosts. Smite the Shepherd, and His flock shall be scattered.'",
             "url": "https://www.newadvent.org/fathers/01284.htm",
-            "chunk_id": "01284",
-            "year": 165
+            "chunk_id": "01284"
           }
         ]
       }
@@ -2668,10 +2454,6 @@
         "universal_canonical_weight_20": 13
       },
       "date": "Traditional dating places Amos around 760–750 BC under Kings Uzziah and Jeroboam II. Most critical scholars date the book's core to the mid-eighth century BC and verses 11–15 to the exilic or post-exilic sixth or fifth century BC. The Qumran Florilegium (4Q174, late first century BC) quotes verse 11, and the Damascus Document (CD 7:16) also cites it. The Wadi Murabba'at Minor Prophets Scroll (MurXII, late first or early second century AD) is the earliest Hebrew copy preserving verses 11–12. Earlier Qumran Minor Prophets scrolls (4QXIIᶜ and 4QXIIᵍ) lack these verses. The Greek Septuagint dates to about the second century BC.",
-      "early_church_witness": [
-        "Irenaeus of Lyons, Against Heresies",
-        "Anonymous (On Re-Baptism), A Treatise on Re-Baptism"
-      ],
       "id": "amos-9-11-12-tabernacle-of-david",
       "mt_reference": "Amos 9:11–12",
       "name": "Rebuilding David's Fallen House and the Nations",
@@ -2703,19 +2485,19 @@
         "quotes": [
           {
             "father": "Irenaeus of Lyons",
+            "death_year": 202,
             "work": "Against Heresies",
             "quote": "And thus do the words of the prophets agree, as it is written, After this I will return, and will build again the tabernacle of David, which is fallen down; and I will build the ruins thereof, and I will set it up: that the residue of men may seek after the Lord, and all the Gentiles, among whom my name has been invoked, says the Lord, doing these things.",
             "url": "https://www.newadvent.org/fathers/0103312.htm",
-            "chunk_id": "0103312",
-            "year": 202
+            "chunk_id": "0103312"
           },
           {
             "father": "Anonymous (On Re-Baptism)",
+            "death_year": 300,
             "work": "A Treatise on Re-Baptism",
             "quote": "Therefore also the residue of men, that is, some of the Jews and all the Gentiles upon whom the name of the Lord is called, may and of necessity must seek the Lord, because that very invocation of the name affords them the opportunity, or even imposes on them the necessity, of seeking the Lord.",
             "url": "https://www.newadvent.org/fathers/0515.htm",
-            "chunk_id": "0515_p02",
-            "year": 300
+            "chunk_id": "0515_p02"
           }
         ]
       }
@@ -2731,10 +2513,6 @@
         "universal_canonical_weight_20": 14
       },
       "date": "Traditional: about 1446–1406 BC (Mosaic). Critical consensus: edited into the Pentateuch around the sixth to fifth century BC, with verses 18–20 often viewed as a later insertion. Scholars debate whether the chapter's independent source is monarchic or post-exilic. Earliest witnesses for the book include the Greek Septuagint (about third century BC) and a Paleo-Hebrew Genesis Dead Sea Scroll (6QpaleoGen, about 250–150 BC). The Aramaic Genesis Apocryphon Dead Sea Scroll (1QapGen, column 22, about first century BC to first century AD) paraphrases this scene.",
-      "early_church_witness": [
-        "Justin Martyr, Dialogue with Trypho",
-        "Cyprian of Carthage, Epistles of Cyprian"
-      ],
       "id": "genesis-14-18-melchizedek-priest-king",
       "mt_reference": "Genesis 14:18–20",
       "name": "Melchizedek, Priest-King of Salem Who Blessed Abraham",
@@ -2769,19 +2547,19 @@
         "quotes": [
           {
             "father": "Justin Martyr",
+            "death_year": 165,
             "work": "Dialogue with Trypho",
             "quote": "Melchizedek, the priest of the Most High, was uncircumcised; to whom also Abraham the first who received circumcision after the flesh, gave tithes, and he blessed him: after whose order God declared, by the mouth of David, that He would establish the everlasting priest.",
             "url": "https://www.newadvent.org/fathers/01282.htm",
-            "chunk_id": "01282_p01",
-            "year": 165
+            "chunk_id": "01282_p01"
           },
           {
             "father": "Cyprian of Carthage",
+            "death_year": 258,
             "work": "Epistles of Cyprian",
-            "quote": "Also in the priest Melchizedek we see prefigured the sacrament of the sacrifice of the Lord, according to what divine Scripture testifies, and says, And Melchizedek, king of Salem, brought forth bread and wine. Genesis 14:18 Now he was a priest of the most high God, and blessed Abraham.",
+            "quote": "Also in the priest Melchizedek we see prefigured the sacrament of the sacrifice of the Lord, according to what divine Scripture testifies, and says, And Melchizedek, king of Salem, brought forth bread and wine. Now he was a priest of the most high God, and blessed Abraham.",
             "url": "https://www.newadvent.org/fathers/050662.htm",
-            "chunk_id": "0506_g012",
-            "year": 258
+            "chunk_id": "0506_g012"
           }
         ]
       }
@@ -2797,13 +2575,6 @@
         "universal_canonical_weight_20": 13
       },
       "date": "Traditional: about 700 BC (Isaiah of Jerusalem); critical consensus: about 550–539 BC (exilic Deutero-Isaiah). Earliest manuscript: Great Isaiah Scroll (1QIsaᵃ, about 125 BC).",
-      "early_church_witness": [
-        "Justin Martyr, First Apology",
-        "Tertullian of Carthage, Against Marcion",
-        "Athanasius the Apostolic, Letter to Epictetus (Letter 59)",
-        "Epistle of Barnabas",
-        "Irenaeus, Against Heresies"
-      ],
       "id": "isaiah-50-6-servant-mocked-struck",
       "mt_reference": "Isaiah 50:6",
       "name": "Isaiah's Obedient Servant Struck and Spat Upon",
@@ -2835,19 +2606,19 @@
         "quotes": [
           {
             "father": "Justin Martyr",
+            "death_year": 165,
             "work": "First Apology",
-            "quote": "And when the Spirit of prophecy speaks from the person of Christ, the utterances are of this sort: I have spread out My hands to a disobedient and gainsaying people, to those who walk in a way that is not good. Isaiah 65:2 And again: I gave My back to the scourges, and My cheeks to the buffetings; I turned not away My face from the shame of spittings",
+            "quote": "And when the Spirit of prophecy speaks from the person of Christ, the utterances are of this sort: I have spread out My hands to a disobedient and gainsaying people, to those who walk in a way that is not good. And again: I gave My back to the scourges, and My cheeks to the buffetings; I turned not away My face from the shame of spittings",
             "url": "https://www.newadvent.org/fathers/0126.htm",
-            "chunk_id": "0126_p02",
-            "year": 165
+            "chunk_id": "0126_p02"
           },
           {
             "father": "Tertullian of Carthage",
+            "death_year": 220,
             "work": "Against Marcion",
             "quote": "As for instance, in Isaiah: I gave my back to the smiters, and my cheeks (I exposed) to their hands. I hid not my face from shame and spitting. For whether it was Christ even then, as we hold, or the prophet, as the Jews say, who pronounced these words concerning himself, in either case, that which as yet had not happened sounded as if it had been already accomplished.",
             "url": "https://www.newadvent.org/fathers/03123.htm",
-            "chunk_id": "03123_p01",
-            "year": 220
+            "chunk_id": "03123_p01"
           }
         ]
       }
@@ -2868,14 +2639,6 @@
         "universal_canonical_weight_20": 14
       },
       "date": "c. 539 BC (traditional) / c. 167–164 BC (critical consensus); earliest Qumran Daniel scrolls: 4QDanᶜ (about 125–100 BC) and 4QDanᵃ (about 75–50 BC)",
-      "early_church_witness": [
-        "Clement of Alexandria, The Stromata (Miscellanies)",
-        "Tertullian of Carthage, An Answer to the Jews",
-        "Clement of Alexandria, Stromata 1.21 (ends 70 weeks in AD 70)",
-        "Tertullian, An Answer to the Jews 8 (ends 70 weeks in AD 70)",
-        "Irenaeus, Against Heresies 5.25 (defers 9:27 half-week to future Antichrist)",
-        "Hippolytus of Rome, Commentary on Daniel 4.35 (splits off 70th week for future Antichrist)"
-      ],
       "id": "daniel-9-24-27-seventy-weeks",
       "mt_reference": "Daniel 9:24–27",
       "name": "The Seventy Weeks, an Anointed One, and Temple Crisis",
@@ -2916,19 +2679,19 @@
         "quotes": [
           {
             "father": "Clement of Alexandria",
+            "death_year": 215,
             "work": "The Stromata (Miscellanies)",
             "quote": "And Christ our Lord, the Holy of Holies, having come and fulfilled the vision and the prophecy, was anointed in His flesh by the Holy Spirit of His Father. In those sixty and two weeks, as the prophet said, and in the one week, was He Lord.",
             "url": "https://www.newadvent.org/fathers/02101.htm",
-            "chunk_id": "02101_p05",
-            "year": 215
+            "chunk_id": "02101_p05"
           },
           {
             "father": "Tertullian of Carthage",
+            "death_year": 220,
             "work": "An Answer to the Jews",
-            "quote": "For, after His advent, we read, according to Daniel, that the city itself had to be exterminated; and we recognise that so it has befallen. For the Scripture says thus, that the city and the holy place are simultaneously exterminated together with the leader, Daniel 9:26 — undoubtedly (that Leader) who was to proceed from Bethlehem, and from the tribe of Judah.",
+            "quote": "For, after His advent, we read, according to Daniel, that the city itself had to be exterminated; and we recognise that so it has befallen. For the Scripture says thus, that the city and the holy place are simultaneously exterminated together with the leader, — undoubtedly (that Leader) who was to proceed from Bethlehem, and from the tribe of Judah.",
             "url": "https://www.newadvent.org/fathers/0308.htm",
-            "chunk_id": "0308_p03",
-            "year": 220
+            "chunk_id": "0308_p03"
           }
         ]
       }
@@ -2944,15 +2707,6 @@
         "universal_canonical_weight_20": 13
       },
       "date": "Traditional dating is Mosaic (about 1450–1400 BC), while critical scholars date the strand to the eighth through sixth centuries BC, finalized in the Persian period. Early witnesses include the Greek Septuagint Pentateuch (third century BC) and a Dead Sea Genesis fragment (1QGen, about 30 BC–AD 50) covering verses 13–15. Pseudo-Jubilees (4Q225, about 30 BC–AD 20) also retells the scene.",
-      "early_church_witness": [
-        "Irenaeus of Lyons, Against Heresies",
-        "Tertullian of Carthage, An Answer to the Jews",
-        "Irenaeus, Against Heresies",
-        "Tertullian, Against Marcion",
-        "Origen, Homilies on Genesis",
-        "Augustine of Hippo, City of God",
-        "Cyril of Alexandria, Commentary on the Gospel of Luke"
-      ],
       "id": "genesis-22-8-lord-provides-lamb",
       "mt_reference": "Genesis 22:2, 8",
       "name": "Abraham's Binding of Isaac and the Provided Offering",
@@ -2984,19 +2738,19 @@
         "quotes": [
           {
             "father": "Irenaeus of Lyons",
+            "death_year": 202,
             "work": "Against Heresies",
             "quote": "For Abraham, according to his faith, followed the command of the Word of God, and with a ready mind delivered up, as a sacrifice to God, his only-begotten and beloved son, in order that God also might be pleased to offer up for all his seed His own beloved and only-begotten Son, as a sacrifice for our redemption.",
             "url": "https://www.newadvent.org/fathers/0103405.htm",
-            "chunk_id": "0103_g025",
-            "year": 202
+            "chunk_id": "0103_g025"
           },
           {
             "father": "Tertullian of Carthage",
+            "death_year": 220,
             "work": "An Answer to the Jews",
             "quote": "But, because these had been mysteries which were being kept for perfect fulfilment in the times of Christ, Isaac, on the one hand, with his wood, was reserved, the ram being offered which was caught by the horns in the bramble; Christ, on the other hand, in His times, carried His wood on His own shoulders, adhering to the horns of the cross, with a thorny crown encircling His head.",
             "url": "https://www.newadvent.org/fathers/0308.htm",
-            "chunk_id": "0308_p03",
-            "year": 220
+            "chunk_id": "0308_p03"
           }
         ]
       }
@@ -3012,14 +2766,6 @@
         "universal_canonical_weight_20": 12
       },
       "date": "Traditional and critical dating both place the core oracle around 735–732 BC, with later editorial framing in critical views. Earliest manuscripts are the Great Isaiah Scroll (1QIsaᵃ, about 125 BC) and a Qumran fragment (4QIsaˡ, about 100–50 BC).",
-      "early_church_witness": [
-        "Justin Martyr, Dialogue with Trypho",
-        "Irenaeus of Lyons, Against Heresies",
-        "Justin Martyr, First Apology",
-        "Cyril of Jerusalem, Catechetical Lectures",
-        "John Chrysostom, Homilies on the Gospel of Matthew",
-        "John Cassian, On the Incarnation of the Lord, Against Nestorius"
-      ],
       "id": "isaiah-7-14-immanuel-sign",
       "mt_reference": "Isaiah 7:14",
       "name": "The Immanuel Sign: God With Us for the House of David",
@@ -3056,19 +2802,19 @@
         "quotes": [
           {
             "father": "Justin Martyr",
+            "death_year": 165,
             "work": "Dialogue with Trypho",
             "quote": "But since you and your teachers venture to affirm that in the prophecy of Isaiah it is not said, 'Behold, the virgin shall conceive,' but, 'Behold, the young woman shall conceive, and bear a son;' and [since] you explain the prophecy as if [it referred] to Hezekiah, who was your king, I shall endeavour to discuss shortly this point in opposition to you, and to show that reference is made to Him who is acknowledged by us as Christ.",
             "url": "https://www.newadvent.org/fathers/01283.htm",
-            "chunk_id": "01283_p01",
-            "year": 165
+            "chunk_id": "01283_p01"
           },
           {
             "father": "Irenaeus of Lyons",
+            "death_year": 202,
             "work": "Against Heresies",
             "quote": "Carefully, then, has the Holy Ghost pointed out, by what has been said, His birth from a virgin, and His essence, that He is God (for the name Emmanuel indicates this). And He shows that He is a man, when He says, Butter and honey shall He eat; and in that He terms Him a child also, [in saying,] before He knows good and evil; for these are all the tokens of a human infant.",
             "url": "https://www.newadvent.org/fathers/0103321.htm",
-            "chunk_id": "0103_g023",
-            "year": 202
+            "chunk_id": "0103_g023"
           }
         ]
       }
@@ -3084,13 +2830,6 @@
         "universal_canonical_weight_20": 16
       },
       "date": "Traditional dating assigns the psalm to David (about 1000 BC), while critical scholars date its final form to the sixth or fifth century BC in verses 35–36. A Dead Sea Psalms scroll (4QPsᵃ, about 175–125 BC) preserves Hebrew verses 1–19, and the Greek Septuagint dates to the second century BC. Verse 21 appears in Codex Vaticanus and Codex Sinaiticus from the fourth century AD.",
-      "early_church_witness": [
-        "Hippolytus of Rome, Expository Treatise Against the Jews",
-        "Origen of Alexandria, Against Celsus (Contra Celsum)",
-        "Irenaeus, Against Heresies",
-        "Tertullian, Against Marcion",
-        "Origen, Commentary on the Gospel of John"
-      ],
       "id": "psalm-69-hated-and-zeal-for-house",
       "mt_reference": "Psalm 69:4, 9, 21 (Hebrew 69:5, 10, 22)",
       "name": "Psalm 69: Hated Without Cause and Consumed by Zeal",
@@ -3131,19 +2870,19 @@
         "quotes": [
           {
             "father": "Hippolytus of Rome",
+            "death_year": 235,
             "work": "Expository Treatise Against the Jews",
             "quote": "Then, in what next follows, Christ speaks, as it were, in His own person: Then I restored that, says He, which I took not away; that is, on account of the sin of Adam I endured the death which was not mine by sinning.",
             "url": "https://www.newadvent.org/fathers/0503.htm",
-            "chunk_id": "0503",
-            "year": 235
+            "chunk_id": "0503"
           },
           {
             "father": "Origen of Alexandria",
+            "death_year": 254,
             "work": "Against Celsus (Contra Celsum)",
             "quote": "Now this matter admits of an explanation of a peculiar and figurative kind; but on the present occasion, the statement that the prophets predicted this very incident may be accepted as the more common answer to the objection. For in the sixty-ninth Psalm there is written, with reference to Christ: And they gave me gall for my meat, and in my thirst they gave me vinegar to drink.",
             "url": "https://www.newadvent.org/fathers/04162.htm",
-            "chunk_id": "04162_p03",
-            "year": 254
+            "chunk_id": "04162_p03"
           }
         ]
       }
@@ -3159,14 +2898,6 @@
         "universal_canonical_weight_20": 11
       },
       "date": "Traditional: Sons of Korah, about 970–600 BC. Critical consensus: pre-exilic royal wedding psalm. Early Hebrew fragments appear in a Dead Sea Scroll of Psalms (11QPsᵈ, late 1st century BC to mid-1st century AD) and a second Qumran Psalms scroll (4QPsᶜ, mid-1st century AD). The Greek Septuagint dates to about the 2nd century BC, copied early in an Oxyrhynchus papyrus (P.Oxy. 5101, 1st–2nd century AD).",
-      "early_church_witness": [
-        "Justin Martyr, Dialogue with Trypho",
-        "Tertullian of Carthage, Against Praxeas",
-        "Irenaeus, Against Heresies",
-        "Athanasius the Apostolic, Four Discourses Against the Arians",
-        "Hilary of Poitiers, On the Trinity (De Trinitate)",
-        "Cyril of Alexandria, Commentary on the Gospel of John"
-      ],
       "id": "psalm-45-6-7-royal-throne-anointing",
       "mt_reference": "Psalm 45:6–7 (Hebrew 45:7–8)",
       "name": "The Anointed King's Eternal, Righteous Throne",
@@ -3198,19 +2929,19 @@
         "quotes": [
           {
             "father": "Justin Martyr",
+            "death_year": 165,
             "work": "Dialogue with Trypho",
             "quote": "And again, in other words: 'Your throne, O God, is for ever and ever. A sceptre of equity is the sceptre of Your kingdom: You have loved righteousness and hated iniquity: therefore God, even Your God, has anointed You with the oil of gladness above Your fellows.' If, therefore, you assert that the Holy Spirit calls some other one God and Lord, besides the Father of all things and His Christ, answer me;",
             "url": "https://www.newadvent.org/fathers/01285.htm",
-            "chunk_id": "01285_p01",
-            "year": 165
+            "chunk_id": "01285_p01"
           },
           {
             "father": "Tertullian of Carthage",
+            "death_year": 220,
             "work": "Against Praxeas",
             "quote": "Your throne, O God, is for ever and ever; the sceptre of Your kingdom is a sceptre of righteousness. You have loved righteousness, and hated iniquity: therefore God, even Your God, has anointed You or made You His Christ. Now, since He here speaks to God, and affirms that God is anointed by God, He must have affirmed that Two are God, by reason of the sceptre's royal power.",
             "url": "https://www.newadvent.org/fathers/0317.htm",
-            "chunk_id": "0317_p02",
-            "year": 220
+            "chunk_id": "0317_p02"
           }
         ]
       }
@@ -3226,14 +2957,6 @@
         "universal_canonical_weight_20": 10
       },
       "date": "Traditional: Mosaic, about 15th–13th century BC. Critical consensus: older traditions edited in the 6th–5th century BC. Earliest book witnesses are a Leviticus-Numbers scroll (4QLev-Numᵃ, about 150–100 BC) and a Numbers scroll (4QNumᵇ, about 30 BC–AD 20), though neither preserves verses 8–9.",
-      "early_church_witness": [
-        "Epistle of Barnabas, Epistle of Barnabas",
-        "Irenaeus of Lyons, Against Heresies",
-        "Epistle of Barnabas",
-        "Justin Martyr, First Apology",
-        "Justin Martyr, Dialogue with Trypho",
-        "Irenaeus, Against Heresies"
-      ],
       "id": "numbers-21-8-9-bronze-serpent",
       "mt_reference": "Numbers 21:8–9",
       "name": "The Bronze Serpent and Saving Faith in John",
@@ -3266,17 +2989,17 @@
           {
             "father": "Epistle of Barnabas",
             "work": "Epistle of Barnabas",
-            "quote": "And Moses spoke unto them, saying, When any one of you is bitten, let him come to the serpent placed on the pole; and let him hope and believe, that even though dead, it is able to give him life, and immediately he shall be restored. Numbers 21:9 And they did so. You have in this also [an indication of] the glory of Jesus; for in Him and to Him are all things.",
+            "quote": "And Moses spoke unto them, saying, When any one of you is bitten, let him come to the serpent placed on the pole; and let him hope and believe, that even though dead, it is able to give him life, and immediately he shall be restored. And they did so. You have in this also [an indication of] the glory of Jesus; for in Him and to Him are all things.",
             "url": "https://www.newadvent.org/fathers/0124.htm",
             "chunk_id": "0124_p01"
           },
           {
             "father": "Irenaeus of Lyons",
+            "death_year": 202,
             "work": "Against Heresies",
-            "quote": "For the law never hindered them from believing in the Son of God; nay, but it even exhorted them Numbers 21:8 so to do, saying that men can be saved in no other way from the old wound of the serpent than by believing in Him who, in the likeness of sinful flesh, is lifted up from the earth upon the tree of martyrdom, and draws all things to Himself, John 12:32, John 3:14 and vivifies the dead.",
+            "quote": "For the law never hindered them from believing in the Son of God; nay, but it even exhorted them so to do, saying that men can be saved in no other way from the old wound of the serpent than by believing in Him who, in the likeness of sinful flesh, is lifted up from the earth upon the tree of martyrdom, and draws all things to Himself, and vivifies the dead.",
             "url": "https://www.newadvent.org/fathers/0103402.htm",
-            "chunk_id": "0103_g024",
-            "year": 202
+            "chunk_id": "0103_g024"
           }
         ]
       }
@@ -3292,12 +3015,6 @@
         "universal_canonical_weight_20": 10
       },
       "date": "Traditional: c. 10th century BC (Solomonic era); Critical: debated, either pre-exilic royal liturgy or early post-exilic compilation (most scholars date it prior to 2 Chr 6:41–42, which adapts vv. 8–10); LXX Psalter c. 2nd century BC; earliest MS: 11QPsᵃ (11Q5, vv. 8–18) c. AD 30–50",
-      "early_church_witness": [
-        "Irenaeus of Lyons, Against Heresies",
-        "Tertullian of Carthage, An Answer to the Jews",
-        "Irenaeus, Against Heresies",
-        "Cyril of Jerusalem, Catechetical Lectures"
-      ],
       "id": "psalm-132-11-17-davidic-descendant",
       "mt_reference": "Psalm 132:11, 17",
       "name": "The Lord's Sworn Oath to Seat David's Descendant on His Throne",
@@ -3330,19 +3047,19 @@
         "quotes": [
           {
             "father": "Irenaeus of Lyons",
+            "death_year": 202,
             "work": "Against Heresies",
             "quote": "David likewise speaks of Him who, from the virgin, is Emmanuel: Turn not away the face of Your anointed. The Lord has sworn a truth to David, and will not turn from him. Of the fruit of your body will I set upon your seat.",
             "url": "https://www.newadvent.org/fathers/0103309.htm",
-            "chunk_id": "0103_g017",
-            "year": 202
+            "chunk_id": "0103_g017"
           },
           {
             "father": "Tertullian of Carthage",
+            "death_year": 220,
             "work": "An Answer to the Jews",
             "quote": "For the same John is called not merely an angel of Christ, but withal a lamp shining before Christ: for David predicts, I have prepared the lamp for my Christ; and him Christ Himself, coming to fulfil the prophets, called so to the Jews.",
             "url": "https://www.newadvent.org/fathers/0308.htm",
-            "chunk_id": "0308_p02",
-            "year": 220
+            "chunk_id": "0308_p02"
           }
         ]
       }
@@ -3358,13 +3075,6 @@
         "universal_canonical_weight_20": 10
       },
       "date": "Hebrew and Greek Jonah 2:1 (English 1:17). Traditional: 8th century BC (reign of Jeroboam II). Critical consensus: 5th–4th century BC. Earliest Hebrew witness: a Dead Sea Scroll of the Twelve Prophets (4QXIIᵃ, about 150–125 BC).",
-      "early_church_witness": [
-        "Justin Martyr, Dialogue with Trypho",
-        "Origen of Alexandria, Commentary on the Gospel of Matthew",
-        "Irenaeus, Against Heresies",
-        "Augustine of Hippo, Letters of St. Augustine",
-        "Augustine of Hippo, City of God"
-      ],
       "id": "jonah-1-17-three-days-sign",
       "mt_reference": "Jonah 1:17 (Hebrew 2:1)",
       "name": "Jonah's Three Days and Matthew's Burial Sign",
@@ -3395,19 +3105,19 @@
         "quotes": [
           {
             "father": "Justin Martyr",
+            "death_year": 165,
             "work": "Dialogue with Trypho",
             "quote": "And that He would rise again on the third day after the crucifixion, it is written in the memoirs that some of your nation, questioning Him, said, 'Show us a sign;' and He replied to them, 'An evil and adulterous generation seeks after a sign; and no sign shall be given them, save the sign of Jonah.' And since He spoke this obscurely, it was to be understood by the audience that after His crucifixion He should rise again on the third day.",
             "url": "https://www.newadvent.org/fathers/01287.htm",
-            "chunk_id": "01287_p02",
-            "year": 165
+            "chunk_id": "01287_p02"
           },
           {
             "father": "Origen of Alexandria",
+            "death_year": 254,
             "work": "Commentary on the Gospel of Matthew",
             "quote": "For if, as Jonah passed three days and three nights in the whale's belly, so the Son of man did in the heart of the earth, and after this rose up from it — whence but from heaven shall we say that the sign of the resurrection of Christ came?",
             "url": "https://www.newadvent.org/fathers/101612.htm",
-            "chunk_id": "101612_p01",
-            "year": 254
+            "chunk_id": "101612_p01"
           }
         ]
       }
@@ -3423,11 +3133,6 @@
         "universal_canonical_weight_20": 10
       },
       "date": "Traditional: about 755–715 BC (Hosea). Critical consensus: 8th-century BC northern core with 7th–6th century BC Judean editing. The Greek Septuagint dates to about the 2nd century BC. Two Qumran Minor Prophets scrolls preserve Hosea (4QXIIᶜ, about 75 BC; 4QXIIᵍ, about 25 BC), though verse 1 is missing.",
-      "early_church_witness": [
-        "Irenaeus of Lyons, Against Heresies",
-        "John Chrysostom, Homilies on the Gospel of Matthew",
-        "Irenaeus, Against Heresies"
-      ],
       "id": "hosea-11-1-out-of-egypt",
       "mt_reference": "Hosea 11:1",
       "name": "Out of Egypt I Called My Son: Israel and Jesus",
@@ -3458,11 +3163,11 @@
         "quotes": [
           {
             "father": "Irenaeus of Lyons",
+            "death_year": 202,
             "work": "Against Heresies",
-            "quote": "Then again Matthew, when speaking of the angel, says, The angel of the Lord appeared to Joseph in sleep. Matthew 1:20 Of what Lord he does himself interpret: That it may be fulfilled which was spoken of the Lord by the prophet, Out of Egypt have I called my son.",
+            "quote": "Then again Matthew, when speaking of the angel, says, The angel of the Lord appeared to Joseph in sleep. Of what Lord he does himself interpret: That it may be fulfilled which was spoken of the Lord by the prophet, Out of Egypt have I called my son.",
             "url": "https://www.newadvent.org/fathers/0103309.htm",
-            "chunk_id": "0103_g017",
-            "year": 202
+            "chunk_id": "0103_g017"
           }
         ]
       }
@@ -3478,10 +3183,6 @@
         "universal_canonical_weight_20": 4
       },
       "date": "Traditional: about 520–480 BC (Zechariah). Critical consensus: 5th–3rd century BC (later chapters, often called Deutero-Zechariah). The Greek Septuagint dates to about the 2nd century BC. Two Qumran Minor Prophets scrolls preserve other verses (4QXIIᵉ, about 75–50 BC; 4QXIIᵍ, about 50–25 BC), while verses 12–13 do not survive.",
-      "early_church_witness": [
-        "Tertullian of Carthage, Against Marcion",
-        "Tertullian of Carthage, On the Resurrection of the Flesh"
-      ],
       "id": "zechariah-11-12-13-thirty-pieces-silver",
       "mt_reference": "Zechariah 11:12–13",
       "name": "The Shepherd Valued at Thirty Pieces of Silver",
@@ -3510,23 +3211,23 @@
       "cuj_score": 28,
       "rank": 48,
       "early_church_reading": {
-        "summary": "In the early third century, Tertullian cited the thirty silver coins against rivals like Marcion as literal prophecy of Jesus's betrayal. Following Matthew, he attributed the passage to Jeremiah. Later writers traced the text to Zechariah and engaged textual differences. Cyril of Jerusalem harmonized the Septuagint reading \"foundry\" with Matthew's \"potter's field\" in catechesis. Jerome treated the differing Hebrew, Septuagint, and Gospel texts as conveying meaning over literal wording, while Augustine linked the Jeremiah label to prophetic unity and Jeremiah's field purchase.",
+        "summary": "In the early third century, Tertullian cited the thirty silver coins against rivals like Marcion as literal prophecy of Jesus's betrayal. Following Matthew, he attributed the passage to Jeremiah. Fourth- and fifth-century writers traced the text to Zechariah and engaged textual differences. Cyril of Jerusalem harmonized the Septuagint reading \"foundry\" with Matthew's \"potter's field\" in catechesis. Jerome treated the differing Hebrew, Septuagint, and Gospel texts as conveying meaning over literal wording, while Augustine linked the Jeremiah label to prophetic unity and Jeremiah's field purchase.",
         "quotes": [
           {
             "father": "Tertullian of Carthage",
+            "death_year": 220,
             "work": "Against Marcion",
             "quote": "The very amount and the destination of the money, which on Judas' remorse was recalled from its first purpose of a fee, and appropriated to the purchase of a potter's field, as narrated in the Gospel of Matthew, were clearly foretold by Jeremiah: And they took the thirty pieces of silver, the price of Him who was valued and gave them for the potter's field.",
             "url": "https://www.newadvent.org/fathers/03124.htm",
-            "chunk_id": "03124_p11",
-            "year": 220
+            "chunk_id": "03124_p11"
           },
           {
-            "father": "Tertullian of Carthage",
-            "work": "On the Resurrection of the Flesh",
-            "quote": "He was numbered with the transgressors; Isaiah 53:12 He was pierced in His hands and His feet; they cast lots for his raiment; they gave Him gall, and made Him drink vinegar; they shook their heads, and mocked Him; He was appraised by the traitor in thirty pieces of silver. Zechariah 11:12 What figures of speech does Isaiah here give us? What tropes does David? What allegories does Jeremiah?",
-            "url": "https://www.newadvent.org/fathers/0316.htm",
-            "chunk_id": "0316_p02",
-            "year": 220
+            "father": "Cyril of Jerusalem",
+            "death_year": 386,
+            "work": "Catechetical Lectures",
+            "quote": "The Prophet says then, And I took the thirty pieces of silver, and cast them into the house of the Lord, into the foundry. Compare the Gospel with the Prophecy: Judas, it says, repented himself, and cast down the pieces of silver in the temple, and departed.",
+            "url": "https://www.newadvent.org/fathers/310113.htm",
+            "chunk_id": "310113_p01"
           }
         ]
       }

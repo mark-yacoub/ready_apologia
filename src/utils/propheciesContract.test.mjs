@@ -65,19 +65,26 @@ test('prophecies.json v2 schema, ranking, referential integrity, and attribution
       assert.ok(typeof w.label === 'string' && w.label.trim().length > 0);
     });
 
-    if (p.early_church_reading) {
-      assert.ok(
-        typeof p.early_church_reading.summary === 'string' && p.early_church_reading.summary.trim().length > 0,
-        `missing early_church_reading.summary in ${p.id}`
-      );
-      assert.ok(Array.isArray(p.early_church_reading.quotes), `expected quotes array in ${p.id}`);
-      p.early_church_reading.quotes.forEach((q, qIdx) => {
-        assert.ok(typeof q.father === 'string' && q.father.trim().length > 0, `missing father on ${p.id}[${qIdx}]`);
-        assert.ok(typeof q.work === 'string' && q.work.trim().length > 0, `missing work on ${p.id}[${qIdx}]`);
-        assert.ok(typeof q.quote === 'string' && q.quote.trim().length > 0, `missing quote on ${p.id}[${qIdx}]`);
-        assert.ok(typeof q.url === 'string' && q.url.startsWith('https://'), `invalid url on ${p.id}[${qIdx}]`);
-      });
-    }
+    assert.ok(!('early_church_witness' in p), `unexpected legacy early_church_witness in ${p.id}`);
+    assert.ok(p.early_church_reading && typeof p.early_church_reading === 'object', `missing early_church_reading in ${p.id}`);
+    assert.ok(
+      typeof p.early_church_reading.summary === 'string' && p.early_church_reading.summary.trim().length > 0,
+      `missing early_church_reading.summary in ${p.id}`
+    );
+    assert.ok(
+      Array.isArray(p.early_church_reading.quotes) && p.early_church_reading.quotes.length <= 2,
+      `expected quotes array of length <= 2 in ${p.id}`
+    );
+    p.early_church_reading.quotes.forEach((q, qIdx) => {
+      assert.ok(typeof q.father === 'string' && q.father.trim().length > 0, `missing father on ${p.id}[${qIdx}]`);
+      assert.ok(typeof q.work === 'string' && q.work.trim().length > 0, `missing work on ${p.id}[${qIdx}]`);
+      assert.ok(typeof q.quote === 'string' && q.quote.trim().length > 0, `missing quote on ${p.id}[${qIdx}]`);
+      assert.ok(typeof q.url === 'string' && q.url.startsWith('https://'), `invalid url on ${p.id}[${qIdx}]`);
+      assert.ok(!('year' in q), `legacy year key present on ${p.id}[${qIdx}]`);
+      if ('death_year' in q) {
+        assert.ok(Number.isInteger(q.death_year), `expected integer death_year on ${p.id}[${qIdx}]`);
+      }
+    });
   });
 
   assert.equal(
