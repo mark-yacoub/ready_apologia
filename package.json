@@ -55,6 +55,7 @@
     "ci:unit": "node scripts/ci_checks.mjs unit",
     "ci:dist": "node scripts/ci_checks.mjs dist",
     "audit:internal-links": "node scripts/test_internal_links.mjs",
+    "audit:home-link": "node scripts/test_home_link.mjs",
     "test:quick-points": "node --test src/utils/quickPoints/loader.test.mjs",
     "test:quick-points-flows": "node scripts/test_quick_points_flows.mjs",
     "audit:quick-points": "node scripts/test_quick_points.mjs",

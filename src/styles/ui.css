@@ -38,3 +38,12 @@
   width: auto;
   height: var(--ra-bar-size, 3px);
 }
+
+/* --------------------------------------------------------------------------
+   Focus ring: keyboard focus outline in the section accent.
+   Usage: <a class="ra-focus-ring">
+   -------------------------------------------------------------------------- */
+:where(.ra-focus-ring):focus-visible {
+  outline: 2px solid var(--ra-accent);
+  outline-offset: 2px;
+}

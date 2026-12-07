@@ -4,6 +4,8 @@ import { NT_TRANSLATION_NAME } from '../utils/bible_config.js';
 import { getQuranSections } from '../utils/quran_config.js';
 import { getHadithNavSections } from '../utils/hadith_config.js';
 import { getBaseUrl } from '../utils/urlFactory.js';
+import { HOME_PATH } from '../utils/routes.js';
+import { SITE_NAME, LOGO_PATH, HOME_LINK_LABEL } from '../utils/site.js';
 import { NAV_TABS, useNavTabs } from './navTabs.js';
 
 const OVERVIEW_ROUTES = {
@@ -231,9 +233,9 @@ export default function ScriptureNav() {
     <div className="nav-sidebar-inner">
       {/* 1. Header Brand */}
       <div className="sidebar-header">
-        <a href={`${getBaseUrl()}/`} className="sidebar-home-link">
-          <img src={`${getBaseUrl()}/assets/logo.png`} alt="" className="sidebar-home-logo" />
-          <span>Ready Apologia</span>
+        <a href={`${getBaseUrl()}${HOME_PATH}`} className="sidebar-home-link ra-focus-ring" aria-label={HOME_LINK_LABEL}>
+          <img src={`${getBaseUrl()}${LOGO_PATH}`} alt="" className="sidebar-home-logo" />
+          <span>{SITE_NAME}</span>
         </a>
         <h3 className="sidebar-desktop-title">Navigation</h3>
       </div>
@@ -404,10 +406,6 @@ export default function ScriptureNav() {
         }
         .sidebar-home-link:hover span {
           color: var(--ra-accent);
-        }
-        .sidebar-home-link:focus-visible {
-          outline: 2px solid var(--ra-accent);
-          outline-offset: 2px;
         }
         .sidebar-home-logo {
           height: 26px;

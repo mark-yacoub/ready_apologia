@@ -10,7 +10,9 @@ import '../styles/ui.css';
 import '../styles/markdown-exegesis.css';
 import '../styles/evidence-badges.css';
 import OnboardingBanner from '../components/OnboardingBanner.jsx';
-import { generateArticleSchema, safeJsonStringify, SITE_NAME, DEFAULT_LOGO_URL } from '../utils/seoFactory.js';
+import { generateArticleSchema, safeJsonStringify, DEFAULT_LOGO_URL } from '../utils/seoFactory.js';
+import { SITE_NAME, LOGO_PATH, HOME_LINK_LABEL } from '../utils/site.js';
+import { HOME_PATH } from '../utils/routes.js';
 import { resolveSectionTheme } from '../utils/sectionTheme.js';
 
 interface Props {
@@ -209,13 +211,14 @@ const serializedSchema = typeof resolvedSchema === 'string'
 							</svg>
 						</button>
 
-						<!-- Brand Logo Crest + Typography (Brand ID swap on scroll). Links to the homepage;
-						     while the text shows the page title, clicking the text scrolls to top instead. -->
-						<div class="brand-container">
-							<a href={`${base}/`} class="brand-home-link" aria-label="Ready Apologia home">
-								<img src={`${base}/assets/logo.png`} alt="" class="header-shield-logo" />
+						<!-- Brand: one link home (logo + name). After the page title scrolls out of view, the name is
+						     swapped for a separate "back to top" button showing the title, so each control does one thing. -->
+						<div class="brand-container" id="header-brand">
+							<a href={`${base}${HOME_PATH}`} class="brand-home-link ra-focus-ring" aria-label={HOME_LINK_LABEL}>
+								<img src={`${base}${LOGO_PATH}`} alt="" class="header-shield-logo" />
+								<span class="brand-text">{SITE_NAME}</span>
 							</a>
-							<a href={`${base}/`} class="brand-text" id="header-brand-text" data-original="Ready Apologia">Ready Apologia</a>
+							<button type="button" class="brand-page-title ra-focus-ring" id="header-page-title" hidden></button>
 						</div>
 					</div>
 
@@ -301,51 +304,51 @@ const serializedSchema = typeof resolvedSchema === 'string'
 			};
 
 			let activeScrollHandler = null;
-			let activeBrandClickHandler = null;
+			let activeScrollTarget = null;
+			let activeTitleClickHandler = null;
+			let activeTitleBtn = null;
 
 			const setupScrollHeader = () => {
-				const headerBrand = document.getElementById('header-brand-text');
+				const brand = document.getElementById('header-brand');
+				const titleBtn = document.getElementById('header-page-title');
 				const mainContent = document.querySelector('.main-content');
 				const pageTitle = document.querySelector('.book-title') || document.querySelector('.verse-quote-box');
 
-				if (activeScrollHandler && mainContent) {
-					mainContent.removeEventListener('scroll', activeScrollHandler);
+				if (activeScrollHandler && activeScrollTarget) {
+					activeScrollTarget.removeEventListener('scroll', activeScrollHandler);
 					activeScrollHandler = null;
+					activeScrollTarget = null;
 				}
-				if (activeBrandClickHandler && headerBrand) {
-					headerBrand.removeEventListener('click', activeBrandClickHandler);
-					activeBrandClickHandler = null;
+				if (activeTitleClickHandler && activeTitleBtn) {
+					activeTitleBtn.removeEventListener('click', activeTitleClickHandler);
+					activeTitleClickHandler = null;
+					activeTitleBtn = null;
 				}
 
-				if (!headerBrand || !mainContent || !pageTitle) return;
-
-				const originalText = headerBrand.getAttribute('data-original') || '';
+				if (!brand || !titleBtn || !mainContent || !pageTitle) return;
 
 				const handleScroll = () => {
-					const titleRect = pageTitle.getBoundingClientRect();
-					if (titleRect.bottom < 52) {
-						const docTitle = document.title.split('|')[0].trim();
-						const cleanTitle = docTitle.replace(/^Evidence:\s*/i, '').trim();
-
-						headerBrand.innerText = cleanTitle;
-						headerBrand.classList.add('chapter-active');
-					} else {
-						headerBrand.innerText = originalText;
-						headerBrand.classList.remove('chapter-active');
+					const showTitle = pageTitle.getBoundingClientRect().bottom < 52;
+					if (showTitle === brand.classList.contains('is-title-active')) return;
+					if (showTitle) {
+						const t = document.title.split('|')[0].trim().replace(/^Evidence:\s*/i, '').trim();
+						titleBtn.textContent = t;
+						titleBtn.setAttribute('aria-label', `Back to top: ${t}`);
 					}
+					brand.classList.toggle('is-title-active', showTitle);
+					titleBtn.hidden = !showTitle;
 				};
 
 				mainContent.addEventListener('scroll', handleScroll);
 				activeScrollHandler = handleScroll;
+				activeScrollTarget = mainContent;
 
-				const handleBrandClick = (e) => {
-					if (headerBrand.classList.contains('chapter-active')) {
-						e.preventDefault();
-						mainContent.scrollTo({ top: 0, behavior: 'smooth' });
-					}
+				const handleTitleClick = () => {
+					mainContent.scrollTo({ top: 0, behavior: 'smooth' });
 				};
-				headerBrand.addEventListener('click', handleBrandClick);
-				activeBrandClickHandler = handleBrandClick;
+				titleBtn.addEventListener('click', handleTitleClick);
+				activeTitleClickHandler = handleTitleClick;
+				activeTitleBtn = titleBtn;
 
 				// Run once immediately to sync header state with initial scroll position
 				handleScroll();
@@ -652,20 +655,20 @@ const serializedSchema = typeof resolvedSchema === 'string'
 	.brand-home-link {
 		display: flex;
 		align-items: center;
+		gap: 8px;
 		min-height: 44px;
-		flex-shrink: 0;
+		min-width: 0;
+		flex-shrink: 1;
+		text-decoration: none;
+		color: inherit;
 		border-radius: 6px;
-	}
-	.brand-home-link:focus-visible,
-	.brand-text:focus-visible {
-		outline: 2px solid var(--ra-accent);
-		outline-offset: 2px;
 	}
 
 	.header-shield-logo {
 		height: 26px !important;
 		width: auto !important;
 		display: block;
+		flex-shrink: 0;
 	}
 
 	.brand-text {
@@ -674,26 +677,39 @@ const serializedSchema = typeof resolvedSchema === 'string'
 		font-size: 15px;
 		letter-spacing: 0.3px;
 		color: var(--ra-ink);
-		transition: color 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-		cursor: pointer;
-		text-decoration: none;
-		display: block;
-		line-height: 44px;
 		white-space: nowrap;
 		overflow: hidden;
 		text-overflow: ellipsis;
 	}
 
-	/* Morphing Active State */
-	.brand-text.chapter-active {
-		color: var(--ra-accent) !important; /* Indigo highlighted scroll target */
+	.brand-container.is-title-active .brand-text {
+		display: none;
+	}
+
+	/* Separate back-to-top button shown after the page title scrolls out of view. */
+	.brand-page-title {
+		display: block;
+		flex: 1;
+		min-width: 0;
+		min-height: 44px;
+		padding: 0;
+		border: 0;
+		background: none;
+		text-align: left;
 		cursor: pointer;
-		font-family: var(--ra-display); /* Fades into script font! */
+		color: var(--ra-accent);
+		font-family: var(--ra-display);
 		font-weight: 700;
 		font-size: 16px;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
 	}
-	.brand-text.chapter-active:hover {
+	.brand-page-title:hover {
 		opacity: 0.75;
+	}
+	.brand-page-title[hidden] {
+		display: none;
 	}
 
 	.header-right-spacer {

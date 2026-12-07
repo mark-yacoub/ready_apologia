@@ -169,10 +169,11 @@ const schemaObj = {
   <!--
     Standalone-PWA resume redirect (placed in <head> via slot="head" so it runs before stylesheets
     and <body> render, preventing a header flash).
-    Only an installed app (display-mode: standalone, or iOS navigator.standalone) is sent on to the
-    last page the reader had open (lastVisitedAppUrl, then lastVisitedUrl, then defaultRedirectUrl).
-    A normal browser visit to "/" always renders the homepage, even for returning visitors, so the
-    homepage stays reachable from the logo, bookmarks and search results.
+    Only an installed app (display-mode: standalone, or iOS navigator.standalone) on a cold
+    launch (no same-origin document.referrer) is sent on to the last page the reader had open
+    (lastVisitedAppUrl, then lastVisitedUrl, then defaultRedirectUrl).
+    A normal browser visit to "/", or an in-app navigation to "/" (e.g. from the header logo),
+    renders the homepage so it stays reachable from the logo, bookmarks and search results.
     ClientRouter (astro:transitions) behaviour:
       1. On initial full-page load of "/", Astro's router records this inline script's textContent
          in `scriptsAlreadyRan` and skips scripts without `data-astro-rerun` on subsequent swaps
@@ -186,7 +187,11 @@ const schemaObj = {
       const isStandalone =
         (typeof window.matchMedia === 'function' && window.matchMedia('(display-mode: standalone)').matches) ||
         window.navigator.standalone === true;
-      if (!document.body && isStandalone) {
+      // Arriving from another page of this site (the header logo, an in-page link) means the reader
+      // asked for the homepage; only a cold launch of the app resumes the last page.
+      let cameFromThisSite = false;
+      try { cameFromThisSite = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch (e) {}
+      if (!document.body && isStandalone && !cameFromThisSite) {
         const isSafeInternalPath = (u) =>
           typeof u === 'string' && u.startsWith('/') && !u.startsWith('//') && u !== '/';
         const lastVisitedAppUrl = localStorage.getItem('lastVisitedAppUrl');

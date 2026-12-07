@@ -1,4 +1,5 @@
 import booksMeta from '../data/books_meta.json' with { type: 'json' };
+import { SITE_NAME, LOGO_PATH } from './site.js';
 import { hasLxxEquivalent, mapMtToLxx } from './scripture_mapper.js';
 import { SEO_DRAWER } from './quranSources/drawerCopy.js';
 import { DEBUNKING_KIND } from './quran_debunking_kind.js';
@@ -32,8 +33,8 @@ export {
 };
 
 export const SITE_ORIGIN = (typeof process !== 'undefined' && process.env?.SITE_URL) ? process.env.SITE_URL.replace(/\/$/, '') : 'https://readyapologia.com';
-export const DEFAULT_LOGO_URL = `${SITE_ORIGIN}/assets/logo.png`;
-export const SITE_NAME = 'Ready Apologia';
+export const DEFAULT_LOGO_URL = `${SITE_ORIGIN}${LOGO_PATH}`;
+export { SITE_NAME };
 
 /** Nickel footnotes open with a heading line ("10.71 – Recite to them the story of Noah"),
  *  separated by a real or literal "\\n". Drop it so descriptions don't read "Noah Noah". */

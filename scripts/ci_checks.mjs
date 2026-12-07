@@ -46,6 +46,7 @@ const STAGES = {
   dist: [
     { name: 'audit:seo', cmd: 'node scripts/test_seo_titles.mjs' },
     { name: 'audit:internal-links', cmd: 'node scripts/test_internal_links.mjs --strict-anchors' },
+    { name: 'audit:home-link', cmd: 'node scripts/test_home_link.mjs' },
     { name: 'audit:convenient-revelations', cmd: 'node scripts/test_convenient_revelations.mjs' },
     { name: 'audit:mecca-to-medina', cmd: 'node scripts/test_mecca_to_medina.mjs' },
     { name: 'audit:discover-audio', cmd: 'node scripts/test_discover_audio.mjs' },
