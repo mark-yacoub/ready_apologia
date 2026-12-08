@@ -48,6 +48,7 @@ export const DISCOVER_AUDIO = {
   'origins-of-revelation': { durationSec: 2651, version: 1, cover: '/media/demonic_revelation/cover.jpg' },
   'quran-preservation': { durationSec: 2267, version: 1, cover: '/media/quran_preservation/cover.jpg' },
   'trustworthiness-of-the-bible': { durationSec: 2918, version: 1, cover: '/media/trustworthiness_bible/cover.jpg' },
+  'wives-of-muhammad': { durationSec: 2999, version: 1, cover: '/media/wives_of_muhammad/cover.jpg' },
   // @audio-entries-end
 };
 
