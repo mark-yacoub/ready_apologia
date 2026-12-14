@@ -72,5 +72,8 @@
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-zoom-pan-pinch": "^3.4.4"
+  },
+  "resolutions": {
+    "sharp": "^0.35.4"
   }
 }
