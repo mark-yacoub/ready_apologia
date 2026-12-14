@@ -1,5 +1,6 @@
 import { memo, useEffect, useRef, useState } from 'react';
 import { PLAYER_STATE } from '../../utils/youtubeIframeApi.js';
+import { markVideoWatched } from '../../utils/watchedVideos.js';
 import useYouTubePlayer from './useYouTubePlayer.js';
 import useFeedScroll from './useFeedScroll.js';
 import ProgressBar from './ProgressBar.jsx';
@@ -214,6 +215,8 @@ export default function ReelPlayer({ items, startIndex = 0, onIndexChange, onReq
 
   /** The active clip finished (ENDED, or the loop-back watchdog): advance unless the reader is busy. */
   function onClipEnded() {
+    const finishedId = items[activeRef.current]?.videoId;
+    if (finishedId) markVideoWatched(finishedId);
     endedWhileBusyRef.current = false;
     setPlaying(false);
     const p = getPlayer();
