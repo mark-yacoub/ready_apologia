@@ -89,3 +89,31 @@ test('resolveLinkTarget mirrors Markdown link rules and rejects unsafe schemes',
   assert.equal(resolveLinkTarget('javascript:alert(1)'), null);
   assert.equal(resolveLinkTarget('data:text/html,x'), null);
 });
+
+test('scriptureRegex handles cross-chapter ranges, numbered books after semicolons, and non-book stopwords', () => {
+  const pill = (text) => `<span class="exegesis-scripture-pill">${text}</span>`;
+
+  // Cross-chapter ranges stay intact in one pill, and cross-book ranges split cleanly
+  const crossChapter = parseMarkdown('See John 7:53-8:11, John 5:1-8:18, and Mark 14:54-Luke 1:56.');
+  assert.ok(crossChapter.includes(pill('John 7:53-8:11')));
+  assert.ok(crossChapter.includes(pill('John 5:1-8:18')));
+  assert.ok(crossChapter.includes(pill('Mark 14:54')));
+  assert.ok(crossChapter.includes(pill('Luke 1:56')));
+
+  // Numbered books after semicolons split into two pills while multi-verse lists stay grouped
+  const numberedSplit = parseMarkdown('Compare John 16:13; 1 Timothy 3:15 and 1 John 5:7; 2 John 1:7.');
+  assert.ok(numberedSplit.includes(`${pill('John 16:13')}; ${pill('1 Timothy 3:15')}`));
+  assert.ok(numberedSplit.includes(`${pill('1 John 5:7')}; ${pill('2 John 1:7')}`));
+
+  const multiVerse = parseMarkdown('See Acts 2:4; 3:6-8; 16:18; 28:3-6, 8 and John 14:26; 16:13.');
+  assert.ok(multiVerse.includes(pill('Acts 2:4; 3:6-8; 16:18; 28:3-6, 8')));
+  assert.ok(multiVerse.includes(pill('John 14:26; 16:13')));
+
+  // Common English capitalized lead words never become bogus Scripture pills
+  const nonBooks = parseMarkdown('Why 16:9-20 matters: In 16:8, Chapter 8:1, and Verse 16:9 vs Tafsīr al-Ṭabarī 2:22, Surah 2:255, Matt. 5:17, and 1 Cor. 15:3.');
+  assert.doesNotMatch(nonBooks, /exegesis-scripture-pill">(?:Why|In|Chapter|Verse)\b/);
+  assert.ok(nonBooks.includes(pill('Tafsīr al-Ṭabarī 2:22')));
+  assert.ok(nonBooks.includes(pill('Surah 2:255')));
+  assert.ok(nonBooks.includes(pill('Matt. 5:17')));
+  assert.ok(nonBooks.includes(pill('1 Cor. 15:3')));
+});

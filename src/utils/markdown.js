@@ -215,7 +215,9 @@ export function parseMarkdown(text, { sourceUrl, hadithPages } = {}) {
   const anchorTokens = [];
   // Unicode-aware (\p{Lu}/\p{Ll}) so transliterations like "Tafsīr al-Ṭabarī 2:22" are styled too.
   // Lookarounds replace \b, which is ASCII-only and fails next to letters such as "ī".
-  const scriptureRegex = /(?<![\p{L}\p{N}])((?:Tafs[iī]r\s+(?:Ibn\s+|al-)?|(?:[123]\s+)?)\p{Lu}[\p{Ll}\p{M}]+\.?\s+\d+:\d+(?:[-–—]\d+)?(?:(?:[;,]\s+)(?:\d+:)?\d+(?:[-–—]\d+)?)*)(?![\p{L}\p{N}])/gu;
+  // Guards prevent English lead words ("Why 16:9", "In 16:8"), support cross-chapter ranges
+  // ("John 7:53-8:11"), and stop before numbered books after ";" ("John 16:13; 1 Timothy 3:15").
+  const scriptureRegex = /(?<![\p{L}\p{N}])((?:Tafs[iī]r\s+(?:Ibn\s+|al-)?|[123]\s+|(?!(?:Why|What|When|Where|How|Who|Which|In|On|At|By|From|For|To|Of|As|With|And|But|Or|If|The|See|Compare|Verse|Verses|Chapter|Book|Section|Part|Page|Note|Line|Between|Through|After|Before|Around|About|Only|Both|Also|Here|There|This|That|These|Those)\b))\p{Lu}[\p{Ll}\p{M}]+\.?\s+\d+:\d+(?:[-–—](?:\d+:)?\d+)?(?:[;,]\s+(?:\d+:\d+|\d+(?!\s+\p{Lu}))(?:[-–—](?:\d+:)?\d+)?)*)(?![\p{L}\p{N}])/gu;
 
   html = html.replace(new RegExp(MD_LINK_SOURCE, 'g'), (_, labelText, url) => {
     const target = resolveLinkWithOrigin(url, sourceOrigin, hadithPages);
