@@ -64,8 +64,9 @@ function collectArticlePages(slug) {
     if (!fs.existsSync(d)) return;
     for (const entry of fs.readdirSync(d, { withFileTypes: true })) {
       const p = path.join(d, entry.name);
-      if (entry.isDirectory()) walk(p);
-      else if (entry.isFile() && entry.name.endsWith('.html')) pages.push(p);
+      if (entry.isDirectory()) {
+        if (entry.name !== 'videos') walk(p);
+      } else if (entry.isFile() && entry.name.endsWith('.html')) pages.push(p);
     }
   }
   walk(dir);

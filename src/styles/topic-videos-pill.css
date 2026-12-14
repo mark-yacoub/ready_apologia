@@ -1,0 +1,69 @@
+/* Videos pill + hub header row shown on Discover dossiers (kept apart from the /videos page CSS). */
+
+/* Quiet secondary outline pill linking from a Discover dossier to /discover/<slug>/videos */
+.dtv-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--ra-line-strong, #d8d0c4);
+  background: var(--ra-surface, #ffffff);
+  color: var(--ra-ink-2, #57514a) !important;
+  font-family: var(--ra-sans, 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none !important;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.dtv-pill:hover {
+  border-color: var(--ra-ink-2, #57514a);
+  color: var(--ra-ink, #1b1917) !important;
+  background: var(--ra-paper, #fbf9f5);
+}
+
+.dtv-pill:focus-visible {
+  outline: 2px solid var(--ra-verify, #0e5e6f);
+  outline-offset: 2px;
+}
+
+.dtv-pill__icon {
+  width: 13px;
+  height: 13px;
+  flex: none;
+  fill: currentColor;
+  opacity: 0.85;
+}
+
+.dtv-pill__sep {
+  opacity: 0.55;
+  margin: 0 -1px;
+}
+
+.dtv-pill__count {
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+}
+
+/* Hub header row pairing AudioListen + TopicVideosPill under <h1> */
+.dtv-hub-media {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 16px;
+}
+
+.dtv-hub-media:empty {
+  display: none;
+}
+
+.dtv-hub-media .rap-listen-row {
+  margin: 0;
+}

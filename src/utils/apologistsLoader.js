@@ -92,7 +92,7 @@ export function resolveVerse(verseId) {
   };
 }
 
-const cmpSort = (a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2];
+export const cmpSort = (a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2];
 
 function truncate(text, max) {
   const s = String(text || '').replace(/\s+/g, ' ').trim();

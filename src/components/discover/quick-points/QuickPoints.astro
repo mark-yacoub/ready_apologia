@@ -7,15 +7,18 @@
  * keeping all point statements out of rendered article text for crawlers and prose/tone audits.
  */
 import { loadQuickPoints } from '../../../utils/quickPoints/loader.js';
+import TopicVideosPill from '../topic-videos/TopicVideosPill.astro';
 import '../../../styles/quick-points.css';
 
 interface Props {
   slug: string;
   /** Set on articles whose own `client.js` handles initial `#anchor` reveal into closed `<details>`. */
   revealOwn?: boolean;
+  /** Render a quiet companion Videos pill alongside the Quick Points toggle. */
+  showVideos?: boolean;
 }
 
-const { slug, revealOwn = false } = Astro.props;
+const { slug, revealOwn = false, showVideos = false } = Astro.props;
 const data = loadQuickPoints(slug);
 
 const safeJson = data
@@ -46,6 +49,7 @@ const safeJson = data
         <span class="qk-seg__count">{data.total}</span>
       </button>
     </div>
+    {showVideos && <TopicVideosPill slug={slug} />}
     <dialog class="qk-sheet" data-qk-dialog aria-label="Quick points"></dialog>
     <script type="application/json" data-qk-data set:html={safeJson} />
   </div>

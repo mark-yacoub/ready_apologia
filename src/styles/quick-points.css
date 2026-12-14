@@ -67,7 +67,9 @@
 .qk-entry {
   margin: 14px 0 4px;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  gap: 8px;
 }
 
 /* Tighten vertical rhythm when placed immediately before article headers */

@@ -33,9 +33,10 @@ function resolveSitemapMetadata(pathname) {
     return { changefreq: 'monthly', priority: segments.length === 2 ? 0.9 : 0.8 };
   }
 
-  // Discover deep-dive articles & Quran Codices / Variants
+  // Discover deep-dive articles, topic videos & Quran Codices / Variants
   if (rootSection === 'discover' || (rootSection === 'quran' && (segments[1] === 'codex' || segments[1] === 'variant'))) {
-    return { changefreq: 'monthly', priority: 0.8 };
+    const isDiscoverVideos = rootSection === 'discover' && segments[segments.length - 1] === 'videos';
+    return { changefreq: 'monthly', priority: isDiscoverVideos ? 0.5 : 0.8 };
   }
 
   // Bible / Quran Scripture hierarchy

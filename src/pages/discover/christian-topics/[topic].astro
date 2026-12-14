@@ -1,0 +1,12 @@
+---
+import TopicVideosPage from '../../../components/discover/topic-videos/TopicVideosPage.astro';
+import { CHRISTIAN_VIDEO_TOPICS } from '../../../utils/topicVideos/config.js';
+
+export function getStaticPaths() {
+  return CHRISTIAN_VIDEO_TOPICS.map((t) => ({ params: { topic: t.slug } }));
+}
+
+const { topic } = Astro.params;
+---
+
+<TopicVideosPage slug={topic} />

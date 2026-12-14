@@ -351,7 +351,8 @@ export async function loadHomeStats() {
   const evidenceDetail = computeEvidenceDetailCounts(allEvidence, readJson('../data/quran/sources/index.json'));
 
   // 5. Discover deep-dive counts
-  const discoverArticlesCount = discoverCatalog.length;
+  // The Christian Topics video hub is a catalog card, not a written dossier.
+  const discoverArticlesCount = discoverCatalog.filter((e) => e.slug !== 'christian-topics').length;
   const hrvModel = loadHadithReliability();
   const hrvCasesCount = hrvModel.cases?.length;
   const hrvSectionsCount = hrvModel.questions?.length;

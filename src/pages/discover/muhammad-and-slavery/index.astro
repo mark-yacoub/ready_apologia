@@ -10,6 +10,7 @@ import AudioListen from '../../../components/audio/AudioListen.astro';
 import Layout from '../../../layouts/Layout.astro';
 import RouteAnalytics from '../../../components/common/RouteAnalytics.astro';
 import QuickPoints from '../../../components/discover/quick-points/QuickPoints.astro';
+import TopicVideosPill from '../../../components/discover/topic-videos/TopicVideosPill.astro';
 import Icon from '../../../components/discover/hadith-reliability/Icon.astro';
 import Showcase from '../../../components/discover/hadith-reliability/showcase/Showcase.astro';
 import CaseRow from '../../../components/discover/hadith-reliability/CaseRow.astro';
@@ -48,7 +49,10 @@ const start = hub.startHere;
         <a class="hrv-crumb" href={`${BASE}/discover`}><Icon name="chevronLeft" />{LABELS.back}</a>
         <QuickPoints slug="muhammad-and-slavery" />
         <h1 class="hrv-h1" set:html={tl(hub.h1)} />
-        <AudioListen />
+        <div class="dtv-hub-media">
+          <AudioListen />
+          <TopicVideosPill slug="muhammad-and-slavery" />
+        </div>
         <p class="hrv-intro" set:html={hub.introHtml} />
       </header>
 

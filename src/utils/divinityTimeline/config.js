@@ -166,6 +166,7 @@ export const BUILT_QURAN_SURAHS = new Set(['1', '4', '5', '9']);
 export const ALLOWED_DISCOVER_PATHS = new Set([
   '/discover',
   '/discover/divinity-timeline',
+  '/discover/divinity-timeline/videos',
   '/discover/extrabiblical-evidence-for-jesus',
   '/discover/trustworthiness-of-the-bible',
   '/discover/islamic-dilemma',

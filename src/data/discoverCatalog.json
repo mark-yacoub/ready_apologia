@@ -9,6 +9,14 @@
   },
   {
     "category": "Christianity",
+    "subcategory": "Start Here",
+    "slug": "christian-topics",
+    "title": "Explore Christian Topics",
+    "description": "Short video discussions on foundational Christian beliefs including the Incarnation, the Trinity, Salvation and the Cross, the Resurrection, the Existence of God, and the Problem of Evil.",
+    "thumbnail": "/media/christian_topics/cover.jpg"
+  },
+  {
+    "category": "Christianity",
     "subcategory": "History",
     "slug": "divinity-timeline",
     "title": "Archaeological Evidence of the Divine Christ",

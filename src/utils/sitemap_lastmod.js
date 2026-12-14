@@ -17,6 +17,16 @@
  */
 import { execFileSync } from 'node:child_process';
 
+/** Content sources of every topic-video feed (/discover/<slug>/videos and /discover/christian-topics/*). */
+const TOPIC_VIDEO_SOURCES = [
+  'src/utils/topicVideos',
+  'src/components/discover/topic-videos',
+  'src/styles/topic-videos.css',
+  'src/data/apologists.js',
+  'src/utils/apologistsLoader.js',
+  'data.db',
+];
+
 /** Discover article slug → extra content sources (page dir/file and
  *  src/components/discover/<slug> are added automatically). */
 export const DISCOVER_SOURCES = {
@@ -45,6 +55,7 @@ export const DISCOVER_SOURCES = {
     'src/components/discover/extrabiblical-evidence',
     'src/styles/extrabiblical-evidence.css',
   ],
+  'christian-topics': TOPIC_VIDEO_SOURCES,
   'statistics': ['src/utils/statisticsLoader.js', 'data.db', 'src/data/quran', 'src/data/hadith'],
 };
 
@@ -103,6 +114,12 @@ export const LASTMOD_RULES = [
       'src/data/discoverCatalog.json',
       'src/utils/discoverCatalogOverrides.ts',
       'src/utils/discoverService.ts',
+    ] },
+  { id: 'discover-topic-videos', match: (s) => s[0] === 'discover' && s.length === 3 && s[2] === 'videos' && s[1] in DISCOVER_SOURCES,
+    sources: (s) => [
+      'src/pages/discover/[topic]/videos.astro',
+      `src/pages/discover/${s[1]}/videos.astro`,
+      ...TOPIC_VIDEO_SOURCES,
     ] },
   { id: 'discover-article', match: (s) => s[0] === 'discover' && s.length >= 2 && s[1] in DISCOVER_SOURCES,
     sources: (s) => [

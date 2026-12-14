@@ -58,7 +58,7 @@ const pages = [
   { route: BASE_PATH, seo: HUB.seo, kind: 'hub' },
   ...model.parts.map(p => ({ route: p.href, seo: p.seo, kind: 'part', part: p })),
 ];
-const articleRoutes = new Set(pages.map(p => p.route));
+const articleRoutes = new Set([...pages.map(p => p.route), `${BASE_PATH}/videos`]);
 console.log(`Auditing ${pages.length} pages in ${DIST}${SLICED ? ' (sliced build: internal links to other pages not resolved)' : ''}`);
 
 const datasetProse = data.flatMap(t => ['the_claim', 'standard_apologetic_defense', 'the_devastating_counter'].map(f => [`${t.theme}.${f}`, t[f].slice(0, 60)]));

@@ -9,6 +9,7 @@
  * filters, and null-safe sorting.
  */
 import AudioListen from '../../../components/audio/AudioListen.astro';
+import TopicVideosPill from '../../../components/discover/topic-videos/TopicVideosPill.astro';
 import Layout from '../../../layouts/Layout.astro';
 import RouteAnalytics from '../../../components/common/RouteAnalytics.astro';
 import Icon from '../../../components/discover/hadith-reliability/Icon.astro';
@@ -70,7 +71,10 @@ const pad = (n) => String(n).padStart(2, '0');
       <header class="hrv-hero wiv-hero">
         <a class="hrv-crumb" href={`${BASE}/discover`}><Icon name="chevronLeft" />Discover</a>
         <h1 class="hrv-h1" set:html={tl(HUB_COPY.h1)} />
-        <AudioListen />
+        <div class="dtv-hub-media">
+          <AudioListen />
+          <TopicVideosPill slug="wives-of-muhammad" />
+        </div>
         <p class="hrv-intro" set:html={tl(HUB_COPY.intro)} />
       </header>
 

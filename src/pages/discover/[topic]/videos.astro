@@ -1,0 +1,12 @@
+---
+import TopicVideosPage from '../../../components/discover/topic-videos/TopicVideosPage.astro';
+import { SINGLE_PAGE_DISCOVER_SLUGS } from '../../../utils/topicVideos/config.js';
+
+export function getStaticPaths() {
+  return SINGLE_PAGE_DISCOVER_SLUGS.map((topic) => ({ params: { topic } }));
+}
+
+const { topic } = Astro.params;
+---
+
+<TopicVideosPage slug={topic} />

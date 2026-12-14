@@ -73,7 +73,7 @@ const pad = n => String(n).padStart(2, '0');
     <div class="hrv-toast" role="status" aria-live="polite" data-hrv-toast>{LABELS.copied}</div>
 
     <div class="hrv-wrap">
-      <QuickPoints slug="quran-preservation" />
+      <QuickPoints slug="quran-preservation" showVideos />
       <header class="hrv-hero qp-hero" id="intro">
         {m.intro.legacy.map(a => <span id={a} class="qp-legacy" aria-hidden="true" />)}
         <h1 class="hrv-h1" set:html={m.intro.h1Html} />

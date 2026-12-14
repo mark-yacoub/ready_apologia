@@ -63,7 +63,7 @@ const pages = [
   { route: `${BASE_PATH}/${model.meta.seo.glance.slug}`, seo: model.meta.seo.glance, kind: 'glance' },
   ...model.cases.map(c => ({ route: c.href, seo: c.seo, kind: 'case', c })),
 ];
-const articleRoutes = new Set(pages.map(p => p.route));
+const articleRoutes = new Set([...pages.map(p => p.route), `${BASE_PATH}/videos`]);
 
 console.log(`Auditing ${pages.length} pages in ${DIST}${verdicts.size ? ` (verification report: ${verdicts.size} URLs)` : ' (no verification report imported)'}`);
 
