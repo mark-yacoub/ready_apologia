@@ -60,6 +60,7 @@ export const CHANNELS = {
   anandaapologetics: { name: 'Anandaapologetics', handle: 'Anandaapologetics' },
   orthodoxshahada: { name: 'Orthodox Shahada', handle: 'OrthodoxShahada' },
   pfanderfilms: { name: 'PfanderFilms', handle: 'pfanderfilms' },
+  fullarmorapologetics: { name: 'Full Armor Apologetics', handle: 'FullArmorApologetics' },
 };
 
 const P = (slug, name, aliases = [name], channels = [], extra = {}) => ({ slug, name, aliases, channels, ...extra });
@@ -174,6 +175,9 @@ export const APOLOGISTS = [
   P('bible-illustrated', 'Bible Illustrated', ['Bible Illustrated'], ['bibleillustrated'], ORG),
   P('anandaapologetics', 'Anandaapologetics', ['Anandaapologetics', 'Ananda Apologetics', 'Nectarios'], ['anandaapologetics']),
   P('orthodox-shahada', 'Orthodox Shahada', ['Orthodox Shahada'], ['orthodoxshahada'], ORG),
+  P('full-armor-apologetics', 'Full Armor Apologetics', ['Full Armor Apologetics', 'FullArmorApologetics'], ['fullarmorapologetics'], ORG),
+  P('dj-bolger', 'DJ Bolger'),
+  P('life-rants', 'Life Rants'),
 ];
 
 /**

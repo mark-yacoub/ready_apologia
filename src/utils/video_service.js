@@ -103,6 +103,7 @@ const TIER_1 = new Set([
   'theoria', 'frandrewstephendamick', 'frpaul', 'stsachurch', 'cycnow',
   'stpaulhouston', 'rootsoforthodoxy', 'bibleillustrated',
   'patristicnectarfilms', 'anandaapologetics', 'orthodoxshahada',
+  'fullarmorapologetics',
 ]);
 const TIER_2 = new Set(['inspiringphilosophy', 'capturingchristianity', 'testifyapologetics', 'weshuff']);
 const TIER_3 = new Set(['davidwood', 'cirainternational', 'crossexamined', 'redpenlogic', 'givemeananswer', 'mikewinger', 'livingwaters', 'apologeticsroadshow', 'oneforisrael', 'pfanderfilms']);
