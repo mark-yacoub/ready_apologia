@@ -4,7 +4,7 @@ import RouteAnalytics from '../../components/common/RouteAnalytics.astro';
 import QuranPageHeader from '../../components/QuranPageHeader.astro';
 import VariantCard from '../../components/VariantCard.astro';
 import VideosCarousel from '../../components/VideosCarousel.astro';
-import { loadLostVersesPageData, GENERAL_VARIANT_IDS } from '../../utils/nonUthmanicLoader.js';
+import { loadLostVersesPageData, GENERAL_VARIANT_IDS, CODEX_VERSE_IDS } from '../../utils/nonUthmanicLoader.js';
 import { query } from '../../db.js';
 import { enrichVideosWithVerses } from '../../utils/video_service.js';
 
@@ -20,7 +20,7 @@ const { lostPassages, featuredVerseVariants, allCompanions, totalVariantsCount }
 // Load general lost verses / companion codex videos from SQLite using parameterized bindings
 let videos = [];
 try {
-  const videoTags = [...GENERAL_VARIANT_IDS, 'ibnmasud_0', 'ubayy_0', 'aisha_0', 'abumusa_0', 'hafsa_0'];
+  const videoTags = [...new Set([...GENERAL_VARIANT_IDS, ...CODEX_VERSE_IDS])];
   const tagParams = Object.fromEntries(videoTags.map((id, idx) => [`tag${idx}`, id]));
   const placeholders = videoTags.map((_, idx) => `:tag${idx}`).join(', ');
   const rawVideos = query(`

@@ -4,7 +4,7 @@ import path from 'node:path';
 import { loadEnglishData } from './quran_loader.js';
 
 export const GENERAL_VARIANT_IDS = [
-  "variantcodices_0", "lostverses_0", "abumusa_0", "ibnumar_0",
+  "variantcodices_0", "lostverses_0", "abumusa_0", "ibnumar_0", "umar_0",
   "satanic_0", "sanaa_0", "fatima_0", "khalifa_0",
   "12thimam_0", "khuzaymahibnthabit_0", "khuzaimah_0",
   "abualansari_0", "companions_0", "muhammad_0"
@@ -17,13 +17,16 @@ const COMPANION_VERSE_ID_MAP = {
   "Abu Musa Al-Ashari": "abumusa_0",
   "Abu Musa al-Ashari": "abumusa_0",
   "Ibn Abbas": null,
-  "Umar bin Al-Khattab": null,
+  "Umar bin Al-Khattab": "umar_0",
   "Hafsa": "hafsa_0",
   "Ali bin Abi Talib": "ali_0",
   "Abu Ad-Darda": null,
   "Anas bin Malik": null,
   "Ibn Az-Zubair": null
 };
+
+/** Companion codex verse ids (`aisha_0`, `ibnmasud_0`, ...), each also listed on /quran/0. */
+export const CODEX_VERSE_IDS = [...new Set(Object.values(COMPANION_VERSE_ID_MAP).filter(Boolean))];
 
 export function companionToSlug(name) {
   if (!name) return '';

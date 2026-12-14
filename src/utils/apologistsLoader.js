@@ -21,6 +21,7 @@ import path from 'node:path';
 import { query } from '../db.js';
 import { getBibleUrl, getQuranUrl } from './urlFactory.js';
 import { readerRouteForMt } from './verseRouting.js';
+import { hasQuranAyah, hasReaderChapter } from './path_generator.js';
 import {
   APOLOGIST_BY_SLUG, CHANNELS, FEATURED_APOLOGISTS, FEATURED_BY_SLUG, channelKey, channelUrl, pageSlugFor,
   resolveApologistLabel, resolveSpeakerSlugs,
@@ -57,10 +58,10 @@ export function resolveVerse(verseId) {
   if (id === 'gospels') {
     return { id, book: 'gospels', label: 'The Gospels', href: `${getBibleUrl({})}/gospels/videos`, scripture: 'bible', sort: [catalog.get('gospels').order, 0, 0] };
   }
-  let m = id.match(/^(\d+)_(\d+)$/);
+  let m = id.match(/^([1-9]\d*)_([1-9]\d*)$/);
   if (m) {
+    if (!hasQuranAyah(id)) return null;
     const book = `q${Number(m[1])}`;
-    if (!catalog.has(book)) return null;
     return {
       id, book, scripture: 'quran',
       label: `Qurʾān ${Number(m[1])}:${Number(m[2])}`,
@@ -76,10 +77,12 @@ export function resolveVerse(verseId) {
   if (entry.group === 'ot') {
     // Same placement as the verse /videos tabs (verseRouting.js): LXX equivalent, the MT number
     // for verses the LXX lacks, or the host verse page.
-    const route = readerRouteForMt(String(verseId));
+    const route = readerRouteForMt(id);
     if (!route) return null;
     [book, chapter, verse] = route.split('_');
   }
+  // Same guard as the /videos tab paths (path_generator.js): no link to a chapter the reader lacks.
+  if (!hasReaderChapter(`${book}_${chapter}_${verse}`)) return null;
   const bookEntry = catalog.get(book) || entry;
   return {
     id, book: bookEntry.key, scripture: 'bible',

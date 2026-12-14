@@ -129,10 +129,10 @@ export const LASTMOD_RULES = [
   { id: 'quran-tafsir', match: (s) => s[0] === 'quran' && s[3] === 'tafsir',
     sources: ['src/data/quran/commentary', 'src/utils/tafseer_config.js', 'src/pages/quran/[surah]/[ayah]'] },
   { id: 'quran-codex', match: (s) => s[0] === 'quran' && s[1] === 'codex',
-    sources: ['src/pages/quran/codex', 'src/data/quran/non_uthmanic', 'src/components/QuranSpecial.astro'] },
+    sources: ['src/pages/quran/codex', 'src/data/quran/non_uthmanic', 'src/components/QuranSpecial.astro', 'src/utils/nonUthmanicLoader.js', 'data.db'] },
   { id: 'quran-variant', match: (s) => s[0] === 'quran' && s[1] === 'variant',
     sources: ['src/pages/quran/variant', 'src/data/quran/qiraat'] },
-  { id: 'quran', match: (s) => s[0] === 'quran', sources: ['src/pages/quran', 'src/data/quran', 'data.db'] },
+  { id: 'quran', match: (s) => s[0] === 'quran', sources: ['src/pages/quran', 'src/data/quran', 'src/utils/nonUthmanicLoader.js', 'data.db'] },
 
   { id: 'bible', match: (s) => s[0] === 'bible', sources: ['src/pages/bible', 'src/data/scripture', 'data.db'] },
 ];

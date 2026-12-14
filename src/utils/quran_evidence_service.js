@@ -5,6 +5,8 @@ import { loadScientificErrors } from './quran_scientific_errors_loader.js';
 import { loadIslamicCommentaries } from './islamic_commentaries_loader.js';
 import { loadDebunkingMiracles } from './quran_debunking_loader.js';
 import { getQuranSourcesVerseSet } from './quranSources/loader.js';
+import { quranVerseIdSql } from './verseIdSql.js';
+import { hasQuranAyah } from './path_generator.js';
 
 // Memoized Sets of verse IDs for fast O(1) lookup during SSG build
 let memoizedSets = null;
@@ -22,9 +24,12 @@ export function getEvidenceSets() {
   const debunkingSet = new Set(Object.keys(loadDebunkingMiracles()));
   const sourcesSet = getQuranSourcesVerseSet();
 
+  // Only real ayahs get a /quran/S/A/videos page (path_generator.test.mjs fails CI on bad rows).
   const videosSet = new Set(
-    query("SELECT DISTINCT verse_id FROM short_per_verse WHERE verse_id LIKE '%\\_%' ESCAPE '\\' AND verse_id NOT LIKE '%\\_%\\_%' ESCAPE '\\'")
-      .map(r => r.verse_id.replace('_', ':'))
+    query(`SELECT DISTINCT verse_id FROM short_per_verse WHERE ${quranVerseIdSql()}`)
+      .map((r) => r.verse_id)
+      .filter(hasQuranAyah)
+      .map((id) => id.replace('_', ':'))
   );
   memoizedSets = {
     msQuranSet,

@@ -218,6 +218,14 @@ test('client verse labels/links match the build-time resolver', async () => {
   assert.equal(resolveVerse('4_157').label, 'Qurʾān 4:157');
   assert.equal(resolveVerse('gospels').href, '/bible/gospels/videos');
   assert.equal(resolveVerse('nope'), null);
+  // Only real ayahs get a /quran/S/A/videos link.
+  assert.equal(resolveVerse('2_0'), null);
+  assert.equal(resolveVerse('1_8'), null, 'Al-Fatihah has 7 ayahs');
+  assert.equal(resolveVerse('1_7').href, '/quran/1/7/videos');
+  assert.equal(resolveVerse('01_07'), null, 'zero-padded ids get no tab from quranVerseIdSql');
+  // Bible: no link to a chapter the reader lacks, and ids are normalized before LXX routing.
+  for (const bad of ['jn_0_0', 'jn_1_0', '1jn_10_30', 'lv_40_1']) assert.equal(resolveVerse(bad), null, bad);
+  assert.equal(resolveVerse('PS_23_1').href, '/bible/ps/22/1/videos');
   // OT ids are Masoretic/English; links go where verseRouting.js puts the /videos tab.
   assert.equal(resolveVerse('ps_23_1').href, '/bible/ps/22/1/videos');
   assert.equal(resolveVerse('jon_1_17').href, '/bible/jon/2/1/videos');

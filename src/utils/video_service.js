@@ -27,6 +27,7 @@ const CODEX_MAPPINGS = {
   aisha: { name: "Aisha Codex", path: "/quran/codex/aisha" },
   abumusa: { name: "Abu Musa al-Ashari Codex", path: "/quran/codex/abu-musa-al-ashari" },
   ibnumar: { name: "Abdullah bin Umar Codex", path: "/quran/0" },
+  umar: { name: "Umar's Lost Verses", path: "/quran/0" },
   satanic: { name: "The Satanic Verses", path: "/quran/0" },
   sanaa: { name: "Sana'a Palimpsest", path: "/quran/0" },
   fatima: { name: "Mushaf Fatima", path: "/quran/0" },
@@ -38,6 +39,7 @@ const CODEX_MAPPINGS = {
   khuzaimah: { name: "Khuzaimah's Verse", path: "/quran/0" },
   abualansari: { name: "Abu Al-Ansari's Verse", path: "/quran/0" },
   variantcodices: { name: "Variant Codices", path: "/quran/0" },
+  lostverses: { name: "Lost Verses", path: "/quran/0" },
   companions: { name: "Companion Codices", path: "/quran/0" },
   muhammad: { name: "Muhammad's Forgotten Verses", path: "/quran/0" }
 };

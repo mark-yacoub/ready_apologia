@@ -1,5 +1,6 @@
 import { query } from '../db.js';
 import booksMeta from '../data/books_meta.json' with { type: 'json' };
+import quranMeta from '../data/quran/arabic/meta.json' with { type: 'json' };
 import { readerRouteForMt } from './verseRouting.js';
 
 /**
@@ -46,6 +47,14 @@ export function hasReaderChapter(id) {
   if (!p || !POSITIVE_INT.test(p.chapter) || !POSITIVE_INT.test(p.verse)) return false;
   const chapters = CHAPTER_COUNTS.get(p.book);
   return chapters !== undefined && Number(p.chapter) <= chapters;
+}
+
+const AYAH_COUNTS = new Map(quranMeta.map((s) => [s.id, s.total_verses]));
+
+/** True when a Qurʾān verse id `S_A` names a real ayah (positive integers, no zero padding, in range). */
+export function hasQuranAyah(id) {
+  const m = /^([1-9]\d*)_([1-9]\d*)$/.exec(String(id));
+  return Boolean(m) && Number(m[2]) <= (AYAH_COUNTS.get(Number(m[1])) ?? 0);
 }
 
 let evidenceSetsCache = null;
