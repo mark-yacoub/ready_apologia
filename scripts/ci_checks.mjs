@@ -23,7 +23,7 @@ const STAGES = {
     { name: 'test:shared-utils', cmd: 'node --test src/utils/markdown.test.mjs src/utils/urlFactory.test.mjs src/utils/scripture_mapper.test.mjs src/utils/discoverService.test.mjs src/utils/sectionTheme.test.mjs src/utils/onboardingRoutes.test.mjs' },
     { name: 'test:quran-debunking', cmd: 'node --test src/utils/quran_debunking.test.mjs' },
     { name: 'test:path-generator', cmd: 'node --test src/utils/path_generator.test.mjs src/utils/verseRouting.test.mjs', env: SQLITE },
-    { name: 'test:history', cmd: 'node scripts/test_history_api.mjs' },
+    { name: 'test:history', cmd: 'node scripts/test_history_api.mjs && node --test src/utils/historyGuard.test.mjs src/utils/scroll_restoration.test.mjs' },
     { name: 'test:reel', cmd: 'node --test src/components/reel/reelItems.test.mjs' },
     { name: 'test:og-image', cmd: 'node --test src/utils/ogImageResolver.test.mjs', env: SQLITE },
     { name: 'test:verse-response', cmd: 'node --test src/utils/verseResponse/labels.test.mjs src/utils/verseResponse/data_contract.test.mjs', env: SQLITE },

@@ -13,7 +13,7 @@
  * - ClientRouter: the reel is torn down on `astro:before-swap`, and a stale `#play=N` (Back/Forward
  *   onto that entry, or a shared URL) is stripped instead of auto-playing.
  */
-import { pushHash, replaceUrl } from '../../utils/url_history.js';
+import { onPopState, pushHash, replaceUrl } from '../../utils/url_history.js';
 
 const PLAY_HASH = /^#play=\d+$/;
 const isPlayHash = () => PLAY_HASH.test(location.hash);
@@ -215,7 +215,7 @@ if (typeof window !== 'undefined' && !window.__reelControllerBound) {
 
   // Back (or Forward) off the #play entry closes the reel; landing on a #play entry with no reel
   // open (Back from another page, Forward after closing) just tidies the URL — nothing autoplays.
-  window.addEventListener('popstate', () => {
+  onPopState(() => {
     if (session && !isPlayHash()) teardown({ reveal: true });
     else if (!session && isPlayHash()) replaceUrl(location.pathname + location.search);
   });
@@ -226,4 +226,5 @@ if (typeof window !== 'undefined' && !window.__reelControllerBound) {
     if (!session && isPlayHash()) replaceUrl(location.pathname + location.search);
   };
   document.addEventListener('astro:page-load', stripStaleHash);
+  stripStaleHash(); // cold reload onto a #play entry, or this module loading after page-load
 }

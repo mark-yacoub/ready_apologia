@@ -184,6 +184,82 @@ const serializedSchema = typeof resolvedSchema === 'string'
 
 		{serializedSchema && <script type="application/ld+json" set:html={serializedSchema} />}
 		<slot name="head" />
+		<script is:inline>
+			if (!window.__raPopGuard) {
+				// On a local #hash entry only while the entry says so and still has its hash (a stripped stale
+				// #play entry is a normal entry again).
+				const onLocalEntry = () => Boolean(history.state && history.state.raLocalHash && location.hash);
+				window.__raPopGuard = {
+					pathname: location.pathname,
+					search: location.search,
+					onLocalHash: onLocalEntry(),
+					pendingSwap: false,
+					signal: null,
+					listeners: new Set(),
+				};
+				let swapping = null;
+				document.addEventListener('astro:before-swap', (ev) => { swapping = { signal: ev.signal, to: ev.to }; });
+				document.addEventListener('astro:after-swap', () => {
+					const swap = swapping;
+					swapping = null;
+					// A navigation aborted by a newer one still swaps (router.js updateDOM). Track the swapped
+					// page, but the newer fetch stays in flight: keep pendingSwap so pops still reach Astro.
+					if (swap && swap.signal && swap.signal.aborted && swap.to) {
+						window.__raPopGuard.pathname = swap.to.pathname;
+						window.__raPopGuard.search = swap.to.search;
+						// The URL may have moved on (e.g. a same-page #hash Forward): local only if it is still swap.to's entry.
+						window.__raPopGuard.onLocalHash = location.pathname === swap.to.pathname && location.search === swap.to.search && onLocalEntry();
+						return;
+					}
+					window.__raPopGuard.pathname = location.pathname;
+					window.__raPopGuard.search = location.search;
+					window.__raPopGuard.onLocalHash = onLocalEntry();
+					window.__raPopGuard.pendingSwap = false;
+					window.__raPopGuard.signal = null;
+				});
+				// Any Astro fetch (link click, same-path ?search pop) is in flight until astro:after-swap, or
+				// until Astro aborts it without swapping (e.g. a newer same-page #hash navigation).
+				document.addEventListener('astro:before-preparation', (ev) => {
+					const g = window.__raPopGuard;
+					const signal = (ev && ev.signal) || null;
+					g.pendingSwap = true;
+					g.signal = signal;
+					if (signal) {
+						signal.addEventListener('abort', () => {
+							if (g.signal === signal) {
+								g.pendingSwap = false;
+								g.signal = null;
+							}
+						}, { once: true });
+					}
+				});
+				window.addEventListener('popstate', (ev) => {
+					const g = window.__raPopGuard;
+					// Cross-page pop: Astro fetches and swaps; astro:after-swap resyncs the guard.
+					if (location.pathname !== g.pathname) {
+						// Astro ignores null-state pops (router.js onPopState): no fetch, no astro:after-swap.
+						if (ev.state !== null) g.pendingSwap = true;
+						return;
+					}
+					const entering = Boolean(ev.state && ev.state.raLocalHash && location.hash);
+					// A pop while an Astro fetch is in flight: Astro must see it to abort that fetch.
+					if (g.pendingSwap) {
+						// Astro ignores null-state pops (router.js onPopState), so its fetch is still in flight then.
+						if (ev.state !== null) g.pendingSwap = false;
+						g.onLocalHash = entering;
+						return;
+					}
+					const leaving = g.onLocalHash;
+					g.onLocalHash = entering;
+					if (leaving || entering) {
+						ev.stopImmediatePropagation();
+						g.listeners.forEach((fn) => {
+							try { fn(ev); } catch (err) { console.error(err); }
+						});
+					}
+				});
+			}
+		</script>
 		<ClientRouter />
 		<GoogleAnalytics />
 		<MicrosoftClarity />

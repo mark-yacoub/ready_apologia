@@ -13,7 +13,7 @@ import {
   loadApologists, buildIndexPayload, buildPagePayload, clipCredits, creditLinks, creditedPeople, prunePayload, resolveVerse,
 } from './apologistsLoader.js';
 import {
-  ALL_OPEN_MAX, computeIndexRows, computePageView, initialOpenSections, parseFilters, serializeFilters, verseHref,
+  ALL_OPEN_MAX, computeIndexRows, computePageView, initialOpenSections, parseFilters, serializeFilters, syncedOpenSections, verseHref,
   verseLabel, reelItems, INDEX_SORTS, PAGE_SORTS,
 } from '../components/apologists/apologistView.js';
 import { query } from '../db.js';
@@ -258,6 +258,19 @@ test('page view: every clip placed once; filters match the header counts', async
     const shown = (d, v) => v.sections.map((s) => [s.b, s.n, s.verses.map((g) => [verseLabel(d.books, d.verses[g.v]), g.clips.map((ci) => d.clips[ci].v)])]);
     assert.deepEqual(shown(ssr, ssrView), shown(payload, { sections: all.sections.filter((s) => open.has(s.b)) }), p.slug);
   }
+
+  // Filter change: keep the open sections while one stays visible, else open the new first ones.
+  const p = data.people.find((x) => x.bible > 0 && x.quran > 0);
+  const payload = buildPagePayload(p);
+  const bibleKey = payload.books.find((b) => b.g !== 'quran' && computePageView(payload, { s: 'all', b: [b.k], sort: 'verse' }).total)?.k;
+  assert.ok(bibleKey, p.slug);
+  const cur = new Set([bibleKey]);
+  assert.equal(syncedOpenSections(payload, { s: 'bible', b: [], sort: 'verse' }, cur), cur);
+  const quranView = computePageView(payload, { s: 'quran', b: [], sort: 'verse' });
+  assert.deepEqual(
+    syncedOpenSections(payload, { s: 'quran', b: [], sort: 'verse' }, cur),
+    new Set(initialOpenSections(quranView.sections).map((s) => payload.books[s.b].k)),
+  );
 });
 
 test('index view: counts per filter match the person data', async () => {

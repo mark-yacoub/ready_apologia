@@ -7,9 +7,22 @@
  * the user returns to that entry from another page, the URL changes but the page is never rendered.
  *
  * Never call `history.pushState` / `history.replaceState` directly — `npm run test:history` fails the
- * build on any call outside this file.
+ * build on any call outside this file. The writes themselves live in historyGuard.js (this file's
+ * only helper, kept free of Astro imports so Node can unit-test it).
  */
 import { navigate } from 'astro:transitions/client';
+import { applyPushHash, applyReplaceUrl, subscribePopState } from './historyGuard.js';
+
+const getGuard = () => (typeof window !== 'undefined' ? window.__raPopGuard || null : null);
+
+/**
+ * Subscribe to `popstate` transitions (including local hash entries intercepted before Astro).
+ * @param {(ev: PopStateEvent) => void} fn
+ * @returns {() => void}
+ */
+export function onPopState(fn) {
+  return typeof window === 'undefined' ? () => {} : subscribePopState(window, getGuard(), fn);
+}
 
 /**
  * Rewrite the current entry's URL (e.g. to reflect a tab/filter) without adding a Back step.
@@ -17,7 +30,7 @@ import { navigate } from 'astro:transitions/client';
  * @param {string} url - Absolute, relative, or `#hash` URL on the current page.
  */
 export function replaceUrl(url) {
-  history.replaceState(history.state, '', url);
+  applyReplaceUrl(history, getGuard(), url);
 }
 
 /**
@@ -31,10 +44,13 @@ export function mergeHistoryState(patch) {
 }
 
 /**
- * Add a Back step to an in-page `#id`. Goes through the router so the new entry gets its own history
- * index (copying the current state would duplicate the index and make Forward re-fetch the page).
+ * Add a Back step to an in-page `#id`. Goes through the router unless client filters changed
+ * `location.search` since Astro last swapped, or the current entry is already a local hash entry;
+ * then it pushes a state-preserving local entry (see `applyPushHash` in historyGuard.js), so changing
+ * `?speaker=` / `?s=` / `?unwatched=1` client filters never makes Astro reload the page.
  * @param {string} id - Element id, without the leading `#`.
  */
 export function pushHash(id) {
-  navigate(`#${id}`);
+  const step = applyPushHash(history, getGuard(), location, id);
+  if (!step.local) navigate(step.url);
 }

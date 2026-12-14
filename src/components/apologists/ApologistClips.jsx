@@ -1,10 +1,10 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import ApologistFilters from './ApologistFilters.jsx';
 import {
   PAGE_SORTS, computePageView, initialOpenSections, isDefaultFilter, parseFilters, reelItems, serializeFilters,
-  verseHref, verseLabel,
+  syncedOpenSections, verseHref, verseLabel,
 } from './apologistView.js';
-import { replaceUrl } from '../../utils/url_history.js';
+import { onPopState, replaceUrl } from '../../utils/url_history.js';
 
 // Reel player (owned by src/components/reel/**). Optional at build time: when the module is absent
 // the glob is empty, cards fall back to opening the Short on YouTube and no "Play all" is shown.
@@ -35,6 +35,8 @@ export default function ApologistClips({ ssr, ssrSections, dataId, scriptureCoun
   const [full, setFull] = useState(null);
   const [state, setState] = useState(DEFAULTS);
   const [open, setOpen] = useState(() => initialOpen(ssr.books, ssrSections));
+  const stateRef = useRef(state);
+  stateRef.current = state;
 
   useEffect(() => {
     const el = document.getElementById(dataId);
@@ -46,6 +48,23 @@ export default function ApologistClips({ ssr, ssrSections, dataId, scriptureCoun
       setOpen(initialOpen(data.books, computePageView(data, parsed).sections));
     }
   }, [dataId, ssr]);
+
+  // Back/Forward between entries of this page that differ only in the query (no swap): follow the URL.
+  // Ignore the popstate of a Back to another page (it fires before Astro swaps this DOM out).
+  useEffect(() => {
+    if (!full) return undefined;
+    const pagePath = window.location.pathname;
+    return onPopState(() => {
+      if (window.location.pathname !== pagePath) return;
+      const next = parseFilters(window.location.search, { books: full.books, sorts: PAGE_SORTS });
+      const key = (s) => serializeFilters(s, { sorts: PAGE_SORTS });
+      // Same filter (e.g. closing the reel): keep the sections the reader opened or closed.
+      if (key(stateRef.current) === key(next)) return;
+      stateRef.current = next; // a second pop before React re-renders compares against this one
+      setState(next);
+      setOpen((cur) => syncedOpenSections(full, next, cur));
+    });
+  }, [full]);
 
   const data = full || ssr;
   const view = useMemo(() => {
@@ -68,12 +87,9 @@ export default function ApologistClips({ ssr, ssrSections, dataId, scriptureCoun
   }, [data]);
 
   const update = (next) => {
+    stateRef.current = next;
     setState(next);
-    if (full) {
-      const sections = computePageView(full, next).sections;
-      const visible = new Set(sections.map((s) => data.books[s.b].k));
-      if (![...open].some((k) => visible.has(k))) setOpen(initialOpen(data.books, sections));
-    }
+    if (full) setOpen((cur) => syncedOpenSections(full, next, cur));
     replaceUrl(`${window.location.pathname}${serializeFilters(next, { sorts: PAGE_SORTS })}${window.location.hash}`);
   };
 

@@ -62,6 +62,13 @@ export function initialOpenSections(sections) {
   return total <= ALL_OPEN_MAX ? sections : sections.slice(0, 1);
 }
 
+/** Open book keys after a filter change to `next`: keep `cur` when one is still visible, else open the new first ones. */
+export function syncedOpenSections(data, next, cur) {
+  const sections = computePageView(data, next).sections;
+  const visible = new Set(sections.map((s) => data.books[s.b].k));
+  return [...cur].some((k) => visible.has(k)) ? cur : new Set(initialOpenSections(sections).map((s) => data.books[s.b].k));
+}
+
 function baseUrl() {
   const raw = (typeof import.meta !== 'undefined' && import.meta.env && import.meta.env.BASE_URL) || '';
   return raw === '/' ? '' : raw.replace(/\/$/, '');
